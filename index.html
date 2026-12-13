@@ -435,6 +435,32 @@
       border-top: 1px dashed var(--border-light);
     }
 
+    .sim-action-row {
+      margin-bottom: 10px;
+    }
+
+    .btn-calc-remain {
+      width: 100%;
+      background: linear-gradient(135deg, var(--navy-800) 0%, #1F4E5F 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(27, 54, 93, 0.2);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-calc-remain:active {
+      transform: scale(0.98);
+      filter: brightness(1.08);
+    }
+
     .sim-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -446,6 +472,12 @@
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
       padding: 10px;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .sim-item.sim-highlight {
+      border-color: var(--green-500);
+      box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.25);
     }
 
     .sim-item.sleep-warn {
@@ -482,6 +514,61 @@
       color: var(--text-muted);
     }
 
+    .clear-time-card {
+      margin-top: 9px;
+      background: #F4F9F4;
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .clear-time-card.sim-highlight {
+      box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.25);
+    }
+
+    .clear-time-card.after-bedtime {
+      background: #FFF7ED;
+      border-color: #FDBA74;
+    }
+
+    .clear-time-left {
+      min-width: 0;
+    }
+
+    .clear-time-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .clear-time-sub {
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .clear-time-card.after-bedtime .clear-time-sub {
+      color: #9A3412;
+      font-weight: 700;
+    }
+
+    .clear-time-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2E7D32;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .clear-time-card.after-bedtime .clear-time-value {
+      color: #C2410C;
+    }
+
     .sleep-alert {
       margin-top: 8px;
       padding: 9px 11px;
@@ -497,6 +584,54 @@
 
     .sleep-alert.visible {
       display: block;
+    }
+
+    .section-head-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-cycle-reset {
+      background: #FFFFFF;
+      color: #B91C1C;
+      border: 1px solid #FCA5A5;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn-cycle-reset:active {
+      background: #FEE2E2;
+    }
+
+    .past-history-details {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    .past-history-summary {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-800);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+    }
+
+    .past-history-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .past-history-list {
+      margin-top: 8px;
     }
 
     /* ワンタップ記録エリア */
@@ -1177,7 +1312,7 @@
     <!-- 1. ダッシュボード -->
     <section class="card dashboard-card level-safe" id="dashboardCard" aria-label="今日の摂取状況ダッシュボード">
       <div class="dash-top-row">
-        <span class="dash-label">今日のカフェイン摂取量</span>
+        <span class="dash-label">現在サイクルの摂取量（5:00〜翌4:59）</span>
         <span class="dash-basis" id="basisBadge">EFSA基準: 体重65.0kg × 5.7mg</span>
       </div>
 
@@ -1213,8 +1348,14 @@
       </div>
 
       <div class="sim-box">
+        <div class="sim-action-row">
+          <button type="button" class="btn-calc-remain" id="calcRemainBtn">
+            <span aria-hidden="true">⚡</span>
+            <span>今の体内残存量を計算</span>
+          </button>
+        </div>
         <div class="sim-grid">
-          <div class="sim-item">
+          <div class="sim-item" id="currentSimCard">
             <div class="sim-item-label">
               <span>現在残存(推定)</span>
               <span class="tabular" id="halfLifeBadge">半減期 5h</span>
@@ -1228,11 +1369,18 @@
               <span class="tabular" id="bedtimeLabel">23:00</span>
             </div>
             <div class="sim-item-value tabular"><span id="bedtimeRemainMg">0</span> <span style="font-size:12px;font-weight:700;">mg</span></div>
-            <div class="sim-item-sub" id="bedtimeStatusSub">睡眠影響の目安: 50mg未満</div>
+            <div class="sim-item-sub" id="bedtimeStatusSub">睡眠影響の目安: 30mg未満</div>
           </div>
         </div>
+        <div class="clear-time-card" id="clearTimeCard">
+          <div class="clear-time-left">
+            <div class="clear-time-label">🌙 20mg未満の目安（寝つきやすい時刻）</div>
+            <div class="clear-time-sub" id="clearTimeSub">現在すでに20mg未満です</div>
+          </div>
+          <div class="clear-time-value tabular" id="clearTimeValue">20mg未満</div>
+        </div>
         <div class="sleep-alert" id="sleepAlert" role="alert">
-          🌙 就寝時刻時点の推定残存量が50mg以上です。入眠しにくくなったり、睡眠の質が低下する可能性があります。
+          🌙 就寝時刻時点の推定残存量が30mg以上です。入眠しにくくなったり、睡眠の質が低下する可能性があります。
         </div>
       </div>
     </section>
@@ -1286,10 +1434,13 @@
     </section>
 
     <!-- 3. 今日の摂取履歴 -->
-    <section class="card" aria-label="今日の摂取履歴">
+    <section class="card" aria-label="現在サイクルの摂取履歴">
       <div class="section-head">
-        <h2 class="section-title">📋 今日の摂取履歴</h2>
-        <span class="section-badge tabular" id="todayCountBadge">0件</span>
+        <h2 class="section-title">📋 現在サイクルの履歴</h2>
+        <div class="section-head-right">
+          <span class="section-badge tabular" id="todayCountBadge">0件</span>
+          <button type="button" class="btn-cycle-reset" id="resetCycleBtn">今すぐリセット</button>
+        </div>
       </div>
       <ul class="history-list" id="historyList"></ul>
     </section>
@@ -1297,12 +1448,12 @@
     <!-- 4. 過去7日間の日別合計チャート -->
     <section class="card" aria-label="過去7日間の推移グラフ">
       <div class="section-head">
-        <h2 class="section-title">📊 過去7日間の摂取推移</h2>
+        <h2 class="section-title">📊 過去7サイクルの摂取推移</h2>
         <span class="section-badge tabular" id="weekAvgBadge">平均 0mg</span>
       </div>
       <div class="chart-wrap" id="chartContainer"></div>
       <div class="chart-legend">
-        <span>点線: 1日の上限目安</span>
+        <span>点線: 1日の上限目安（毎朝5:00切替）</span>
         <div class="legend-dots">
           <span class="legend-dot"><span class="dot-swatch" style="background:#4CAF50;"></span>安全</span>
           <span class="legend-dot"><span class="dot-swatch" style="background:#EAB308;"></span>注意</span>
@@ -1310,6 +1461,13 @@
           <span class="legend-dot"><span class="dot-swatch" style="background:#DC2626;"></span>超過</span>
         </div>
       </div>
+      <details class="past-history-details" id="pastHistoryDetails">
+        <summary class="past-history-summary">
+          <span>🗂 過去のサイクル履歴（前サイクル以前）</span>
+          <span class="section-badge tabular" id="pastCountBadge">0件</span>
+        </summary>
+        <ul class="history-list past-history-list" id="pastHistoryList"></ul>
+      </details>
     </section>
 
     <!-- 5. プロフィール＆設定パネル -->
@@ -1381,6 +1539,10 @@
       'use strict';
 
       var STORAGE_KEY = 'caffeine_checker_data_v1';
+      var CYCLE_RESET_HOUR = 5;
+      var REMAIN_WINDOW_HOURS = 36;
+      var SLEEP_WARN_THRESHOLD_MG = 30;
+      var CLEAR_THRESHOLD_MG = 20;
 
       var DEFAULT_SETTINGS = {
         category: 'adult',
@@ -1507,6 +1669,8 @@
         activeChainId: 'starbucks',
         selectedSizes: {},
         lastAddedRecordId: null,
+        lastRenderedCycleKey: null,
+        simHighlightTimer: null,
         toastTimer: null
       };
 
@@ -1531,6 +1695,8 @@
         statusMessage: document.getElementById('statusMessage'),
         singleAlertBanner: document.getElementById('singleAlertBanner'),
         singleAlertText: document.getElementById('singleAlertText'),
+        calcRemainBtn: document.getElementById('calcRemainBtn'),
+        currentSimCard: document.getElementById('currentSimCard'),
         halfLifeBadge: document.getElementById('halfLifeBadge'),
         currentRemainMg: document.getElementById('currentRemainMg'),
         currentTimeSub: document.getElementById('currentTimeSub'),
@@ -1538,6 +1704,9 @@
         bedtimeLabel: document.getElementById('bedtimeLabel'),
         bedtimeRemainMg: document.getElementById('bedtimeRemainMg'),
         bedtimeStatusSub: document.getElementById('bedtimeStatusSub'),
+        clearTimeCard: document.getElementById('clearTimeCard'),
+        clearTimeValue: document.getElementById('clearTimeValue'),
+        clearTimeSub: document.getElementById('clearTimeSub'),
         sleepAlert: document.getElementById('sleepAlert'),
         singleLimitHint: document.getElementById('singleLimitHint'),
         chainTabs: document.getElementById('chainTabs'),
@@ -1552,9 +1721,12 @@
         customMg: document.getElementById('customMg'),
         saveFavoriteBtn: document.getElementById('saveFavoriteBtn'),
         todayCountBadge: document.getElementById('todayCountBadge'),
+        resetCycleBtn: document.getElementById('resetCycleBtn'),
         historyList: document.getElementById('historyList'),
         weekAvgBadge: document.getElementById('weekAvgBadge'),
         chartContainer: document.getElementById('chartContainer'),
+        pastCountBadge: document.getElementById('pastCountBadge'),
+        pastHistoryList: document.getElementById('pastHistoryList'),
         settingsSection: document.getElementById('settingsSection'),
         settingCategory: document.getElementById('settingCategory'),
         settingWeight: document.getElementById('settingWeight'),
@@ -1590,13 +1762,51 @@
         return date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate());
       }
 
+      // 毎朝 5:00〜翌朝 4:59 を1サイクルとした日付キーを返す
+      function getCycleDateObj(date) {
+        var d = date instanceof Date ? date : new Date(date);
+        return new Date(d.getTime() - CYCLE_RESET_HOUR * 3600000);
+      }
+
+      function getCycleDateKey(date) {
+        return getDateKey(getCycleDateObj(date));
+      }
+
+      function getRecordCycleKey(rec) {
+        if (rec && Number.isFinite(Number(rec.timestamp))) {
+          return getCycleDateKey(new Date(Number(rec.timestamp)));
+        }
+        if (rec && typeof rec.dateKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rec.dateKey)) {
+          return rec.dateKey;
+        }
+        return getCycleDateKey(new Date());
+      }
+
       function formatTimeHHMM(date) {
         return pad2(date.getHours()) + ':' + pad2(date.getMinutes());
       }
 
+      function formatTimeHHMMSS(date) {
+        return pad2(date.getHours()) + ':' + pad2(date.getMinutes()) + ':' + pad2(date.getSeconds());
+      }
+
       function formatHeaderDate(date) {
         var weekdays = ['日', '月', '火', '水', '木', '金', '土'];
-        return date.getFullYear() + '年' + (date.getMonth() + 1) + '月' + date.getDate() + '日（' + weekdays[date.getDay()] + '）';
+        var cycleDate = getCycleDateObj(date);
+        var isLateNight = date.getHours() < CYCLE_RESET_HOUR;
+        return cycleDate.getFullYear() + '年' + (cycleDate.getMonth() + 1) + '月' + cycleDate.getDate() +
+          '日（' + weekdays[cycleDate.getDay()] + '）5:00基準' + (isLateNight ? '・深夜帯' : '');
+      }
+
+      function buildCycleTimestamp(cycleKey, timeStr) {
+        var dParts = cycleKey.split('-').map(Number);
+        var tParts = normalizeTimeStr(timeStr, '12:00').split(':').map(Number);
+        var dt = new Date(dParts[0], dParts[1] - 1, dParts[2], tParts[0], tParts[1], 0, 0);
+        // 0:00〜4:59 は現サイクルの翌日深夜帯に属する
+        if (tParts[0] < CYCLE_RESET_HOUR) {
+          dt.setDate(dt.getDate() + 1);
+        }
+        return dt.getTime();
       }
 
       function generateId(prefix) {
@@ -1725,10 +1935,10 @@
         };
       }
 
-      // 残存カフェイン推定計算
-      function computeRemainingAt(targetMs, halfLifeHours) {
+      // 残存カフェイン推定計算（前サイクル深夜帯含む直近36時間分を対象）
+      function computeRemainingExactAt(targetMs, halfLifeHours) {
         var total = 0;
-        var windowMs = 48 * 3600 * 1000; // 直近48時間の摂取を対象
+        var windowMs = REMAIN_WINDOW_HOURS * 3600 * 1000;
         for (var i = 0; i < state.records.length; i++) {
           var rec = state.records[i];
           var diffMs = targetMs - rec.timestamp;
@@ -1737,19 +1947,73 @@
             total += rec.mg * Math.pow(0.5, dtHours / halfLifeHours);
           }
         }
-        return Math.round(total);
+        return total;
       }
 
+      function computeRemainingAt(targetMs, halfLifeHours) {
+        return Math.round(computeRemainingExactAt(targetMs, halfLifeHours));
+      }
+
+      // 現サイクル（5:00〜翌4:59）基準の就寝目標時刻を算出
       function getTargetBedtimeMs(now, bedtimeStr) {
-        var parts = normalizeTimeStr(bedtimeStr, '23:00').split(':').map(Number);
-        var h = parts[0];
-        var m = parts[1];
-        var target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0, 0);
-        // 0:00〜5:59の設定で現在が6:00以降なら翌日の深夜とみなす
-        if (h < 6 && now.getHours() >= 6) {
-          target.setDate(target.getDate() + 1);
+        var cycleKey = getCycleDateKey(now);
+        return buildCycleTimestamp(cycleKey, bedtimeStr);
+      }
+
+      // 体内残存量が thresholdMg（20mg）を下回る推定時刻を算出
+      function computeClearTimeInfo(nowMs, thresholdMg, halfLifeHours) {
+        var windowMs = REMAIN_WINDOW_HOURS * 3600 * 1000;
+        var futureMaxTs = nowMs;
+        for (var i = 0; i < state.records.length; i++) {
+          var recTs = state.records[i].timestamp;
+          if (recTs > futureMaxTs && recTs - nowMs <= windowMs) {
+            futureMaxTs = recTs;
+          }
         }
-        return target.getTime();
+
+        // 現在時刻（または未来入力があればその最終摂取時刻）時点の残存を確認
+        var baseMs = nowMs;
+        var baseRemain = computeRemainingExactAt(nowMs, halfLifeHours);
+        if (futureMaxTs > nowMs) {
+          var futureRemain = computeRemainingExactAt(futureMaxTs, halfLifeHours);
+          if (futureRemain >= thresholdMg) {
+            baseMs = futureMaxTs;
+            baseRemain = futureRemain;
+          }
+        }
+
+        if (baseRemain < thresholdMg) {
+          return { alreadyClear: true, clearMs: nowMs, diffMinutes: 0 };
+        }
+
+        // baseMs 以降に新規摂取がなければ指数減衰の解析解で厳密に求める
+        var deltaHours = halfLifeHours * Math.log(baseRemain / thresholdMg) / Math.LN2;
+        var clearMs = baseMs + Math.ceil(deltaHours * 60) * 60000;
+        var diffMinutes = Math.max(1, Math.round((clearMs - nowMs) / 60000));
+        return {
+          alreadyClear: false,
+          clearMs: clearMs,
+          diffMinutes: diffMinutes
+        };
+      }
+
+      function formatClearDateTime(clearMs, now) {
+        var target = new Date(clearMs);
+        var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        var targetStart = new Date(target.getFullYear(), target.getMonth(), target.getDate()).getTime();
+        var dayDiff = Math.round((targetStart - todayStart) / 86400000);
+        var hhmm = formatTimeHHMM(target);
+        if (dayDiff === 0) return '今日 ' + hhmm + '頃';
+        if (dayDiff === 1) return '翌 ' + hhmm + '頃';
+        return (target.getMonth() + 1) + '/' + target.getDate() + ' ' + hhmm + '頃';
+      }
+
+      function formatDurationJp(totalMinutes) {
+        var h = Math.floor(totalMinutes / 60);
+        var m = totalMinutes % 60;
+        if (h > 0 && m > 0) return 'あと約' + h + '時間' + m + '分';
+        if (h > 0) return 'あと約' + h + '時間';
+        return 'あと約' + m + '分';
       }
 
       // データ永続化
@@ -1775,16 +2039,17 @@
         var mg = Math.round(clampNumber(raw.mg, 0, 5000, NaN));
         if (!Number.isFinite(mg)) return null;
         var now = new Date();
-        var dateKey = typeof raw.dateKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.dateKey)
+        var rawDateKey = typeof raw.dateKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.dateKey)
           ? raw.dateKey
-          : getDateKey(now);
+          : getCycleDateKey(now);
         var time = normalizeTimeStr(raw.time, formatTimeHHMM(now));
         var ts = Number.isFinite(Number(raw.timestamp))
           ? Number(raw.timestamp)
-          : buildTimestampFromDateAndTime(dateKey, time);
+          : buildTimestampFromDateAndTime(rawDateKey, time);
+        var cycleKey = getCycleDateKey(new Date(ts));
         return {
           id: typeof raw.id === 'string' && raw.id ? raw.id : generateId('rec'),
-          dateKey: dateKey,
+          dateKey: cycleKey,
           time: time,
           timestamp: ts,
           chain: typeof raw.chain === 'string' ? raw.chain.slice(0, 40) : '',
@@ -1859,15 +2124,16 @@
       // 記録追加・削除
       function addRecord(params) {
         var now = new Date();
-        var todayKey = getDateKey(now);
+        var currentCycleKey = getCycleDateKey(now);
         var timeStr = params.time ? normalizeTimeStr(params.time, formatTimeHHMM(now)) : formatTimeHHMM(now);
         var ts = params.time
-          ? buildTimestampFromDateAndTime(todayKey, timeStr)
+          ? buildCycleTimestamp(currentCycleKey, timeStr)
           : now.getTime();
+        var recordCycleKey = getCycleDateKey(new Date(ts));
 
         var rec = {
           id: generateId('rec'),
-          dateKey: todayKey,
+          dateKey: recordCycleKey,
           time: timeStr,
           timestamp: ts,
           chain: params.chain || '',
@@ -1910,22 +2176,51 @@
         }
       }
 
-      // 今日の記録取得（新しい順）
-      function getTodayRecords() {
-        var todayKey = getDateKey(new Date());
+      // 現在サイクル（毎朝5:00〜翌朝4:59）の記録取得（新しい順）
+      function getCurrentCycleRecords(now) {
+        var refDate = now || new Date();
+        var currentCycleKey = getCycleDateKey(refDate);
         return state.records
-          .filter(function (r) { return r.dateKey === todayKey; })
+          .filter(function (r) { return getRecordCycleKey(r) === currentCycleKey; })
           .sort(function (a, b) { return b.timestamp - a.timestamp; });
       }
 
+      // 過去サイクル（現サイクル以外）の記録取得（新しい順）
+      function getPastCycleRecords(now) {
+        var refDate = now || new Date();
+        var currentCycleKey = getCycleDateKey(refDate);
+        return state.records
+          .filter(function (r) { return getRecordCycleKey(r) !== currentCycleKey; })
+          .sort(function (a, b) { return b.timestamp - a.timestamp; });
+      }
+
+      function triggerSimHighlight() {
+        var targets = [el.currentSimCard, el.bedtimeSimCard, el.clearTimeCard];
+        if (state.simHighlightTimer) {
+          clearTimeout(state.simHighlightTimer);
+          state.simHighlightTimer = null;
+        }
+        targets.forEach(function (node) {
+          if (node) node.classList.add('sim-highlight');
+        });
+        state.simHighlightTimer = setTimeout(function () {
+          targets.forEach(function (node) {
+            if (node) node.classList.remove('sim-highlight');
+          });
+        }, 1200);
+      }
+
       // 描画: ダッシュボード
-      function renderDashboard() {
+      function renderDashboard(options) {
+        var opts = options || {};
         var now = new Date();
+        var currentCycleKey = getCycleDateKey(now);
+        state.lastRenderedCycleKey = currentCycleKey;
         el.headerDateLabel.textContent = formatHeaderDate(now);
 
         var limits = computeLimits(state.settings);
-        var todayRecords = getTodayRecords();
-        var todayTotal = todayRecords.reduce(function (sum, r) { return sum + r.mg; }, 0);
+        var cycleRecords = getCurrentCycleRecords(now);
+        var todayTotal = cycleRecords.reduce(function (sum, r) { return sum + r.mg; }, 0);
         var level = getWarningLevel(todayTotal, limits.dailyLimit);
         var ratio = limits.dailyLimit > 0 ? (todayTotal / limits.dailyLimit) : 0;
         var percent = Math.round(ratio * 100);
@@ -1952,8 +2247,8 @@
         el.statusIcon.textContent = level.icon;
         el.statusMessage.textContent = level.message;
 
-        // 今日の記録で1回推奨上限を超えたドリンクがあれば注意バナー表示
-        var overSingleRecs = todayRecords.filter(function (r) { return r.mg > limits.singleLimit; });
+        // 現サイクルの記録で1回推奨上限を超えたドリンクがあれば注意バナー表示
+        var overSingleRecs = cycleRecords.filter(function (r) { return r.mg > limits.singleLimit; });
         if (overSingleRecs.length > 0) {
           var latestOver = overSingleRecs[0];
           el.singleAlertText.textContent =
@@ -1964,27 +2259,59 @@
           el.singleAlertBanner.classList.remove('visible');
         }
 
-        // 残存シミュレーション
-        var currentRemain = computeRemainingAt(now.getTime(), limits.halfLifeHours);
+        // 残存シミュレーション（前サイクル深夜帯も含む直近36時間分）
+        var nowMs = now.getTime();
+        var currentRemain = computeRemainingAt(nowMs, limits.halfLifeHours);
         var bedtimeMs = getTargetBedtimeMs(now, state.settings.bedtime);
         var bedtimeRemain = computeRemainingAt(bedtimeMs, limits.halfLifeHours);
+        var clearInfo = computeClearTimeInfo(nowMs, CLEAR_THRESHOLD_MG, limits.halfLifeHours);
 
         el.halfLifeBadge.textContent = '半減期 ' + limits.halfLifeHours + 'h';
         el.currentRemainMg.textContent = String(currentRemain);
-        el.currentTimeSub.textContent = formatTimeHHMM(now) + ' 時点の推定';
+        el.currentTimeSub.textContent = (opts.fromButton ? formatTimeHHMMSS(now) + ' 計算済' : formatTimeHHMM(now) + ' 時点の推定');
 
         el.bedtimeLabel.textContent = state.settings.bedtime;
         el.bedtimeRemainMg.textContent = String(bedtimeRemain);
 
-        if (bedtimeRemain >= 50) {
+        if (bedtimeRemain >= SLEEP_WARN_THRESHOLD_MG) {
           el.bedtimeSimCard.classList.add('sleep-warn');
-          el.bedtimeStatusSub.textContent = '50mg以上（睡眠注意）';
+          el.bedtimeStatusSub.textContent = SLEEP_WARN_THRESHOLD_MG + 'mg以上（睡眠注意）';
+          el.sleepAlert.textContent = '🌙 就寝目標（' + state.settings.bedtime + '）時点の推定残存量が ' +
+            bedtimeRemain + 'mg（' + SLEEP_WARN_THRESHOLD_MG + 'mg以上）です。入眠しにくくなったり、睡眠の質が低下する可能性があります。';
           el.sleepAlert.classList.add('visible');
         } else {
           el.bedtimeSimCard.classList.remove('sleep-warn');
-          el.bedtimeStatusSub.textContent = '睡眠影響の目安: 50mg未満';
+          el.bedtimeStatusSub.textContent = '睡眠影響の目安: ' + SLEEP_WARN_THRESHOLD_MG + 'mg未満';
           el.sleepAlert.classList.remove('visible');
         }
+
+        // 20mg未満になる推定時刻の表示
+        var clearSummaryText = '';
+        if (clearInfo.alreadyClear) {
+          el.clearTimeCard.classList.remove('after-bedtime');
+          el.clearTimeValue.textContent = '現在 20mg未満';
+          el.clearTimeSub.textContent = 'カフェインがほぼ抜けて寝つきやすい状態です';
+          clearSummaryText = '現在すでに20mg未満';
+        } else {
+          var clearTimeStr = formatClearDateTime(clearInfo.clearMs, now);
+          var isAfterBedtime = clearInfo.clearMs > bedtimeMs;
+          el.clearTimeCard.classList.toggle('after-bedtime', isAfterBedtime);
+          el.clearTimeValue.textContent = clearTimeStr;
+          el.clearTimeSub.textContent = formatDurationJp(clearInfo.diffMinutes) + '（就寝' +
+            state.settings.bedtime + (isAfterBedtime ? 'より後 ⚠）' : 'より前 ✓）');
+          clearSummaryText = clearTimeStr;
+        }
+
+        if (opts.highlightSim) {
+          triggerSimHighlight();
+        }
+
+        return {
+          currentRemain: currentRemain,
+          bedtimeRemain: bedtimeRemain,
+          clearSummaryText: clearSummaryText,
+          sleepWarn: bedtimeRemain >= SLEEP_WARN_THRESHOLD_MG
+        };
       }
 
       // 描画: チェーンタブ・サイズピル・メニューカード
@@ -2065,60 +2392,90 @@
         }).join('');
       }
 
-      // 描画: 今日の履歴
+      // 描画: 現在サイクルの履歴 & 過去サイクル履歴
       function renderHistory() {
-        var todayRecords = getTodayRecords();
+        var now = new Date();
+        var cycleRecords = getCurrentCycleRecords(now);
+        var pastRecords = getPastCycleRecords(now);
         var limits = computeLimits(state.settings);
-        el.todayCountBadge.textContent = todayRecords.length + '件';
+        el.todayCountBadge.textContent = cycleRecords.length + '件';
+        el.pastCountBadge.textContent = pastRecords.length + '件';
 
-        if (todayRecords.length === 0) {
-          el.historyList.innerHTML = '<li class="empty-note">今日の記録はまだありません。<br>上のメニューをタップしてワンタップで記録できます。</li>';
-          return;
-        }
-
-        el.historyList.innerHTML = todayRecords.map(function (rec) {
-          var subParts = [];
-          if (rec.chain) subParts.push(escapeHtml(rec.chain));
-          if (rec.size) subParts.push('サイズ: ' + escapeHtml(rec.size));
-          var overTag = rec.mg > limits.singleLimit
-            ? '<span class="single-over-tag">1回目安超</span>'
-            : '';
-          return '<li class="history-item">' +
-            '<div class="history-left">' +
-              '<span class="history-time tabular">' + escapeHtml(rec.time) + '</span>' +
-              '<div class="history-info">' +
-                '<div class="history-title">' + escapeHtml(rec.name) + '</div>' +
-                '<div class="history-sub">' +
-                  (subParts.length > 0 ? '<span>' + subParts.join(' / ') + '</span>' : '<span>カスタム</span>') +
-                  overTag +
+        if (cycleRecords.length === 0) {
+          el.historyList.innerHTML = '<li class="empty-note">現在サイクル（5:00〜翌4:59）の記録はまだありません。<br>上のメニューをタップしてワンタップで記録できます。</li>';
+        } else {
+          el.historyList.innerHTML = cycleRecords.map(function (rec) {
+            var subParts = [];
+            if (rec.chain) subParts.push(escapeHtml(rec.chain));
+            if (rec.size) subParts.push('サイズ: ' + escapeHtml(rec.size));
+            var overTag = rec.mg > limits.singleLimit
+              ? '<span class="single-over-tag">1回目安超</span>'
+              : '';
+            return '<li class="history-item">' +
+              '<div class="history-left">' +
+                '<span class="history-time tabular">' + escapeHtml(rec.time) + '</span>' +
+                '<div class="history-info">' +
+                  '<div class="history-title">' + escapeHtml(rec.name) + '</div>' +
+                  '<div class="history-sub">' +
+                    (subParts.length > 0 ? '<span>' + subParts.join(' / ') + '</span>' : '<span>カスタム</span>') +
+                    overTag +
+                  '</div>' +
                 '</div>' +
               '</div>' +
-            '</div>' +
-            '<div class="history-right">' +
-              '<span class="history-mg tabular">' + rec.mg + 'mg</span>' +
-              '<button type="button" class="btn-del" data-delete-id="' + escapeHtml(rec.id) + '" aria-label="' + escapeHtml(rec.name) + 'の記録を削除">削除</button>' +
-            '</div>' +
-          '</li>';
-        }).join('');
+              '<div class="history-right">' +
+                '<span class="history-mg tabular">' + rec.mg + 'mg</span>' +
+                '<button type="button" class="btn-del" data-delete-id="' + escapeHtml(rec.id) + '" aria-label="' + escapeHtml(rec.name) + 'の記録を削除">削除</button>' +
+              '</div>' +
+            '</li>';
+          }).join('');
+        }
+
+        if (pastRecords.length === 0) {
+          el.pastHistoryList.innerHTML = '<li class="empty-note">前サイクル以前の履歴はまだありません。毎朝5:00に前サイクル分が自動でこちらへ移ります。</li>';
+        } else {
+          el.pastHistoryList.innerHTML = pastRecords.slice(0, 30).map(function (rec) {
+            var cKey = getRecordCycleKey(rec);
+            var shortDate = cKey.slice(5).replace('-', '/');
+            var subParts = [];
+            if (rec.chain) subParts.push(escapeHtml(rec.chain));
+            if (rec.size) subParts.push('サイズ: ' + escapeHtml(rec.size));
+            return '<li class="history-item">' +
+              '<div class="history-left">' +
+                '<span class="history-time tabular">' + escapeHtml(shortDate + ' ' + rec.time) + '</span>' +
+                '<div class="history-info">' +
+                  '<div class="history-title">' + escapeHtml(rec.name) + '</div>' +
+                  '<div class="history-sub">' +
+                    (subParts.length > 0 ? '<span>' + subParts.join(' / ') + '</span>' : '<span>カスタム</span>') +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="history-right">' +
+                '<span class="history-mg tabular">' + rec.mg + 'mg</span>' +
+                '<button type="button" class="btn-del" data-delete-id="' + escapeHtml(rec.id) + '" aria-label="' + escapeHtml(rec.name) + 'の記録を削除">削除</button>' +
+              '</div>' +
+            '</li>';
+          }).join('');
+        }
       }
 
-      // 描画: 過去7日間の自前SVGバーチャート
+      // 描画: 過去7サイクルの自前SVGバーチャート（毎朝5:00基準）
       function renderWeeklyChart() {
         var limits = computeLimits(state.settings);
-        var now = new Date();
+        var cycleBase = getCycleDateObj(new Date());
         var days = [];
-        var totalsByDate = {};
+        var totalsByCycle = {};
 
         for (var i = 0; i < state.records.length; i++) {
           var r = state.records[i];
-          totalsByDate[r.dateKey] = (totalsByDate[r.dateKey] || 0) + r.mg;
+          var cKey = getRecordCycleKey(r);
+          totalsByCycle[cKey] = (totalsByCycle[cKey] || 0) + r.mg;
         }
 
         var sum7 = 0;
         for (var offset = 6; offset >= 0; offset--) {
-          var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset);
+          var d = new Date(cycleBase.getFullYear(), cycleBase.getMonth(), cycleBase.getDate() - offset);
           var key = getDateKey(d);
-          var total = totalsByDate[key] || 0;
+          var total = totalsByCycle[key] || 0;
           sum7 += total;
           days.push({
             key: key,
@@ -2349,7 +2706,39 @@
         showToast('「' + name + '」を★マイ定番に登録しました', { allowUndo: false, warn: false });
       });
 
+      // 今の体内残存量を計算ボタン
+      el.calcRemainBtn.addEventListener('click', function () {
+        var result = renderDashboard({ highlightSim: true, fromButton: true });
+        var msg = '現在残存: ' + result.currentRemain + 'mg ／ 就寝(' + state.settings.bedtime + ')時点: ' +
+          result.bedtimeRemain + 'mg ／ 20mg未満: ' + result.clearSummaryText;
+        showToast(msg, { allowUndo: false, warn: result.sleepWarn });
+      });
+
+      // 現サイクルのみ手動リセット
+      el.resetCycleBtn.addEventListener('click', function () {
+        var now = new Date();
+        var currentCycleKey = getCycleDateKey(now);
+        var currentRecs = getCurrentCycleRecords(now);
+        if (currentRecs.length === 0) {
+          showToast('現在サイクルにリセット対象の記録はありません', { allowUndo: false });
+          return;
+        }
+        var ok = window.confirm('現在サイクル（5:00〜翌4:59）の記録 ' + currentRecs.length + '件をリセットしますか？（過去のサイクル履歴や設定は保持されます）');
+        if (!ok) return;
+        state.records = state.records.filter(function (r) { return getRecordCycleKey(r) !== currentCycleKey; });
+        state.lastAddedRecordId = null;
+        saveState();
+        renderAll();
+        showToast('現在サイクルの記録をリセットしました', { allowUndo: false });
+      });
+
       el.historyList.addEventListener('click', function (e) {
+        var delBtn = e.target.closest('[data-delete-id]');
+        if (!delBtn) return;
+        deleteRecordById(delBtn.getAttribute('data-delete-id'), false);
+      });
+
+      el.pastHistoryList.addEventListener('click', function (e) {
         var delBtn = e.target.closest('[data-delete-id]');
         if (!delBtn) return;
         deleteRecordById(delBtn.getAttribute('data-delete-id'), false);
@@ -2470,10 +2859,23 @@
       el.customTime.value = formatTimeHHMM(new Date());
       renderAll();
 
-      // 1分ごとに残存シミュレーションと日付表示を更新
-      setInterval(function () {
-        renderDashboard();
-      }, 60000);
+      // 30秒ごとに残存シミュレーションと5:00サイクル切替をチェック
+      function checkCycleAndRefresh() {
+        var nowKey = getCycleDateKey(new Date());
+        if (state.lastRenderedCycleKey && nowKey !== state.lastRenderedCycleKey) {
+          renderAll();
+          showToast('朝5:00を過ぎたため新しい1日サイクルへ切り替わりました', { allowUndo: false });
+        } else {
+          renderDashboard();
+        }
+      }
+
+      setInterval(checkCycleAndRefresh, 30000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) {
+          checkCycleAndRefresh();
+        }
+      });
     })();
   </script>
 </body>
