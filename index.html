@@ -380,20 +380,46 @@
 
     .dash-top-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
-    .dash-label {
-      font-size: 12px;
+    .sleep-level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: var(--text-sub);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #E8F5E9;
+      color: #2E7D32;
+      border: 1px solid #A5D6A7;
+      white-space: nowrap;
+    }
+
+    .level-caution .sleep-level-pill {
+      background: #FEF3C7;
+      color: #92400E;
+      border-color: #FBBF24;
+    }
+
+    .level-warning .sleep-level-pill {
+      background: #FFEDD5;
+      color: #9A3412;
+      border-color: #FB923C;
+    }
+
+    .level-danger .sleep-level-pill {
+      background: #FEE2E2;
+      color: #991B1B;
+      border-color: #EF4444;
     }
 
     .dash-basis {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--navy-800);
       background: rgba(27, 54, 93, 0.08);
       padding: 3px 8px;
@@ -402,74 +428,138 @@
       max-width: 100%;
     }
 
-    .dash-figures {
+    /* 上部3指標（現在残存・本日摂取・1日上限） */
+    .metrics-3col {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1.24fr 1fr 1fr;
+      gap: 7px;
+      align-items: stretch;
+    }
+
+    .metric-box {
+      background: #F7F9FC;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 8px 7px;
       display: flex;
-      align-items: baseline;
+      flex-direction: column;
       justify-content: space-between;
-      margin-top: 8px;
-      gap: 8px;
-      flex-wrap: wrap;
+      min-width: 0;
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .dash-main-num {
-      display: flex;
-      align-items: baseline;
-      gap: 4px;
+    .metric-box.metric-primary {
+      background: #F1F8F1;
+      border-color: #4CAF50;
+      border-width: 2px;
+      padding: 8px 9px;
     }
 
-    .today-mg-value {
-      font-size: 40px;
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      color: var(--navy-800);
+    .level-caution .metric-box.metric-primary {
+      background: #FFFBEB;
+      border-color: #FBBF24;
     }
 
-    .level-safe .today-mg-value { color: #2E7D32; }
-    .level-caution .today-mg-value { color: #A16207; }
-    .level-warning .today-mg-value { color: #C2410C; }
-    .level-danger .today-mg-value { color: #DC2626; }
+    .level-warning .metric-box.metric-primary {
+      background: #FFF7ED;
+      border-color: #FB923C;
+    }
 
-    .today-mg-unit {
-      font-size: 15px;
+    .level-danger .metric-box.metric-primary {
+      background: #FEF2F2;
+      border-color: #EF4444;
+    }
+
+    .metric-box.sim-highlight {
+      box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.28);
+    }
+
+    .metric-label {
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--text-sub);
+      line-height: 1.25;
+      white-space: nowrap;
     }
 
-    .limit-mg-wrap {
-      font-size: 14px;
-      color: var(--text-sub);
-      font-weight: 700;
-    }
-
-    .remaining-pill {
-      font-size: 13px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--green-100);
+    .metric-primary .metric-label {
       color: #2E7D32;
     }
 
-    .level-caution .remaining-pill {
-      background: #FEF08A;
-      color: var(--warn-yellow-text);
+    .level-caution .metric-primary .metric-label { color: #B45309; }
+    .level-warning .metric-primary .metric-label { color: #C2410C; }
+    .level-danger .metric-primary .metric-label { color: #B91C1C; }
+
+    .metric-num-row {
+      margin-top: 4px;
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      white-space: nowrap;
     }
 
-    .level-warning .remaining-pill {
-      background: #FFEDD5;
-      color: var(--warn-orange-text);
+    .metric-val {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--navy-800);
+      letter-spacing: -0.02em;
     }
 
-    .level-danger .remaining-pill {
-      background: #FEE2E2;
-      color: var(--warn-red-text);
+    .metric-primary .metric-val {
+      font-size: 28px;
+      color: #2E7D32;
     }
 
-    /* プログレスバー */
+    .level-caution .metric-primary .metric-val { color: #D97706; }
+    .level-warning .metric-primary .metric-val { color: #EA580C; }
+    .level-danger .metric-primary .metric-val { color: #DC2626; }
+
+    .metric-unit {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .metric-sub {
+      margin-top: 3px;
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .metric-sub.over-limit-text {
+      color: #DC2626;
+      font-weight: 700;
+    }
+
+    /* プログレスバー（睡眠影響ゲージ） */
     .progress-wrap {
-      margin-top: 12px;
+      margin-top: 11px;
     }
+
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .progress-head-status {
+      color: #2E7D32;
+    }
+
+    .level-caution .progress-head-status { color: #B45309; }
+    .level-warning .progress-head-status { color: #C2410C; }
+    .level-danger .progress-head-status { color: #DC2626; }
 
     .progress-track {
       width: 100%;
@@ -480,23 +570,33 @@
       position: relative;
     }
 
+    .progress-tick {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: rgba(255, 255, 255, 0.72);
+      z-index: 2;
+      pointer-events: none;
+    }
+
     .progress-fill {
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
-      background: var(--green-500);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+      background: linear-gradient(90deg, #2E7D32, #4CAF50);
     }
 
-    .level-safe .progress-fill { background: linear-gradient(90deg, #43A047, #66BB6A); }
-    .level-caution .progress-fill { background: linear-gradient(90deg, #D97706, #FACC15); }
+    .level-safe .progress-fill { background: linear-gradient(90deg, #2E7D32, #4CAF50); }
+    .level-caution .progress-fill { background: linear-gradient(90deg, #D97706, #FBBF24); }
     .level-warning .progress-fill { background: linear-gradient(90deg, #EA580C, #FB923C); }
-    .level-danger .progress-fill { background: linear-gradient(90deg, #B91C1C, #EF4444); }
+    .level-danger .progress-fill { background: linear-gradient(90deg, #DC2626, #EF4444); }
 
     .progress-markers {
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       margin-top: 4px;
     }
@@ -1460,28 +1560,52 @@
       </div>
 
       <div class="dash-top-row">
-        <span class="dash-label">現在サイクルの摂取量（5:00〜翌4:59）</span>
+        <span class="sleep-level-pill" id="sleepLevelPill">✓ 安眠・影響小</span>
         <span class="dash-basis" id="basisBadge">EFSA基準: 体重65.0kg × 5.7mg</span>
       </div>
 
-      <div class="dash-figures">
-        <div class="dash-main-num tabular">
-          <span class="today-mg-value" id="todayTotalMg">0</span>
-          <span class="today-mg-unit">mg</span>
-          <span class="limit-mg-wrap">/ <span id="dailyLimitMg">371</span>mg</span>
+      <div class="metrics-3col" aria-label="主要3指標（現在残存・本日摂取・1日上限）">
+        <div class="metric-box metric-primary" id="topRemainBox">
+          <span class="metric-label">現在の残存量</span>
+          <div class="metric-num-row tabular">
+            <span class="metric-val" id="topCurrentRemainMg">0</span>
+            <span class="metric-unit">mg</span>
+          </div>
+          <span class="metric-sub tabular" id="topRemainSub">就寝予測 0mg</span>
         </div>
-        <span class="remaining-pill tabular" id="remainingPill">残り 371mg</span>
+        <div class="metric-box">
+          <span class="metric-label">本日の摂取量</span>
+          <div class="metric-num-row tabular">
+            <span class="metric-val" id="todayTotalMg">0</span>
+            <span class="metric-unit">mg</span>
+          </div>
+          <span class="metric-sub tabular" id="percentLabel">上限比 0%</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">1日の上限量</span>
+          <div class="metric-num-row tabular">
+            <span class="metric-val" id="dailyLimitMg">371</span>
+            <span class="metric-unit">mg</span>
+          </div>
+          <span class="metric-sub tabular" id="remainingPill">残り 371mg</span>
+        </div>
       </div>
 
       <div class="progress-wrap">
+        <div class="progress-head">
+          <span class="progress-head-status" id="sleepImpactLabel">睡眠への影響：穏やか</span>
+          <span class="tabular" id="sleepGaugeRatioLabel">残存目安 0 / 50mg</span>
+        </div>
         <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <span class="progress-tick" style="left:40%;" aria-hidden="true"></span>
+          <span class="progress-tick" style="left:60%;" aria-hidden="true"></span>
           <div class="progress-fill" id="progressFill"></div>
         </div>
         <div class="progress-markers tabular">
-          <span id="percentLabel">0%</span>
-          <span>50% 注意</span>
-          <span>80% 警戒</span>
-          <span>100% 上限</span>
+          <span>0mg 安眠</span>
+          <span>20mg 注意</span>
+          <span>30mg 警戒</span>
+          <span>50mg+ 影響大</span>
         </div>
       </div>
 
@@ -1899,10 +2023,16 @@
         charAvatarImg: document.getElementById('charAvatarImg'),
         charModeBadge: document.getElementById('charModeBadge'),
         charSpeech: document.getElementById('charSpeech'),
+        sleepLevelPill: document.getElementById('sleepLevelPill'),
         basisBadge: document.getElementById('basisBadge'),
+        topRemainBox: document.getElementById('topRemainBox'),
+        topCurrentRemainMg: document.getElementById('topCurrentRemainMg'),
+        topRemainSub: document.getElementById('topRemainSub'),
         todayTotalMg: document.getElementById('todayTotalMg'),
         dailyLimitMg: document.getElementById('dailyLimitMg'),
         remainingPill: document.getElementById('remainingPill'),
+        sleepImpactLabel: document.getElementById('sleepImpactLabel'),
+        sleepGaugeRatioLabel: document.getElementById('sleepGaugeRatioLabel'),
         progressTrack: document.getElementById('progressTrack'),
         progressFill: document.getElementById('progressFill'),
         percentLabel: document.getElementById('percentLabel'),
@@ -2148,6 +2278,60 @@
           icon: '✓',
           color: '#4CAF50',
           message: '安全圏です。現在のペースなら無理なく楽しめます。'
+        };
+      }
+
+      // 睡眠影響を最重視した4段階レベル判定（現在残存・就寝時予測・1日上限超過）
+      function getSleepImpactLevel(currentRemain, bedtimeRemain, todayTotal, dailyLimit, bedtimeStr) {
+        var isOverDaily = todayTotal > dailyLimit;
+        var peakRemain = Math.max(currentRemain, bedtimeRemain);
+
+        if (isOverDaily || currentRemain >= 50 || bedtimeRemain >= 50) {
+          return {
+            key: 'danger',
+            className: 'level-danger',
+            icon: '🚨',
+            pillText: isOverDaily ? '🚨 上限超過・影響大' : '🚨 睡眠影響大',
+            shortLabel: isOverDaily ? '睡眠への影響：大（1日上限超過）' : '睡眠への影響：大（50mg以上）',
+            color: '#DC2626',
+            message: isOverDaily
+              ? '過剰摂取警告：1日の上限目安（' + dailyLimit + 'mg）を超えています！睡眠にも大きく影響するため、これ以上の摂取は控えましょう。'
+              : '睡眠影響大：現在残存 ' + currentRemain + 'mg ／ 就寝（' + bedtimeStr + '）予測 ' + bedtimeRemain + 'mg。50mg以上のため、以降はノンカフェインをおすすめします。'
+          };
+        }
+
+        if (peakRemain >= 30) {
+          return {
+            key: 'warning',
+            className: 'level-warning',
+            icon: '⚠',
+            pillText: '⚠ 睡眠警戒',
+            shortLabel: '睡眠への影響：警戒（30〜49mg）',
+            color: '#EA580C',
+            message: '睡眠警戒：残存カフェインが30mg以上（現在 ' + currentRemain + 'mg ／ 就寝予測 ' + bedtimeRemain + 'mg）です。寝つきに影響しやすいため追加摂取に注意しましょう。'
+          };
+        }
+
+        if (peakRemain >= 20) {
+          return {
+            key: 'caution',
+            className: 'level-caution',
+            icon: '⚡',
+            pillText: '⚡ 睡眠注意（弱）',
+            shortLabel: '睡眠への影響：やや注意（20〜29mg）',
+            color: '#D97706',
+            message: '睡眠注意（弱）：残存カフェインが20mg以上（現在 ' + currentRemain + 'mg ／ 就寝予測 ' + bedtimeRemain + 'mg）です。就寝前の追加は控えめが安心です。'
+          };
+        }
+
+        return {
+          key: 'safe',
+          className: 'level-safe',
+          icon: '✓',
+          pillText: '✓ 安眠・影響小',
+          shortLabel: '睡眠への影響：穏やか（20mg未満）',
+          color: '#2E7D32',
+          message: '安眠・影響小：現在残存（' + currentRemain + 'mg）・就寝時予測（' + bedtimeRemain + 'mg）ともに20mg未満で穏やかな状態です。'
         };
       }
 
@@ -2469,7 +2653,7 @@
       }
 
       function triggerSimHighlight() {
-        var targets = [el.currentSimCard, el.bedtimeSimCard, el.clearTimeCard];
+        var targets = [el.topRemainBox, el.currentSimCard, el.bedtimeSimCard, el.clearTimeCard];
         if (state.simHighlightTimer) {
           clearTimeout(state.simHighlightTimer);
           state.simHighlightTimer = null;
@@ -2495,31 +2679,56 @@
         var limits = computeLimits(state.settings);
         var cycleRecords = getCurrentCycleRecords(now);
         var todayTotal = cycleRecords.reduce(function (sum, r) { return sum + r.mg; }, 0);
-        var level = getWarningLevel(todayTotal, limits.dailyLimit);
-        var ratio = limits.dailyLimit > 0 ? (todayTotal / limits.dailyLimit) : 0;
-        var percent = Math.round(ratio * 100);
-        var clampedPercent = Math.min(100, Math.max(0, percent));
 
-        el.dashboardCard.className = 'card dashboard-card ' + level.className;
+        // 残存シミュレーションを先に算出（上部バー・色変化に最優先反映）
+        var nowMs = now.getTime();
+        var currentRemain = computeRemainingAt(nowMs, limits.halfLifeHours);
+        var bedtimeMs = getTargetBedtimeMs(now, state.settings.bedtime);
+        var bedtimeRemain = computeRemainingAt(bedtimeMs, limits.halfLifeHours);
+        var clearInfo = computeClearTimeInfo(nowMs, CLEAR_THRESHOLD_MG, limits.halfLifeHours);
+
+        var sleepLevel = getSleepImpactLevel(currentRemain, bedtimeRemain, todayTotal, limits.dailyLimit, state.settings.bedtime);
+        var dailyRatio = limits.dailyLimit > 0 ? (todayTotal / limits.dailyLimit) : 0;
+        var dailyPercent = Math.round(dailyRatio * 100);
+
+        // 睡眠影響ゲージ幅（0〜50mg基準、上限超過時は100%）
+        var peakRemain = Math.max(currentRemain, bedtimeRemain);
+        var gaugePercent = todayTotal > limits.dailyLimit
+          ? 100
+          : Math.min(100, Math.round((peakRemain / 50) * 100));
+        if (peakRemain > 0 && gaugePercent < 4) {
+          gaugePercent = 4;
+        }
+
+        el.dashboardCard.className = 'card dashboard-card ' + sleepLevel.className;
+        el.sleepLevelPill.textContent = sleepLevel.pillText;
         el.basisBadge.textContent = limits.basisText;
+
+        // 上部3指標（現在残存・本日摂取・1日上限）
+        el.topCurrentRemainMg.textContent = String(currentRemain);
+        el.topRemainSub.textContent = '就寝時 ' + bedtimeRemain + 'mg';
         el.todayTotalMg.textContent = String(todayTotal);
         el.dailyLimitMg.textContent = String(limits.dailyLimit);
         el.singleLimitHint.textContent = '1回目安 ' + limits.singleLimit + 'mg';
+        el.percentLabel.textContent = '上限比 ' + dailyPercent + '%';
 
         var remain = limits.dailyLimit - todayTotal;
         if (remain >= 0) {
           el.remainingPill.textContent = '残り ' + remain + 'mg';
+          el.remainingPill.classList.remove('over-limit-text');
         } else {
           el.remainingPill.textContent = Math.abs(remain) + 'mg 超過';
+          el.remainingPill.classList.add('over-limit-text');
         }
 
-        el.progressFill.style.width = clampedPercent + '%';
-        el.progressTrack.setAttribute('aria-valuenow', String(clampedPercent));
-        el.percentLabel.textContent = percent + '%';
+        el.sleepImpactLabel.textContent = sleepLevel.shortLabel;
+        el.sleepGaugeRatioLabel.textContent = '残存目安 ' + peakRemain + ' / 50mg';
+        el.progressFill.style.width = gaugePercent + '%';
+        el.progressTrack.setAttribute('aria-valuenow', String(gaugePercent));
 
-        el.statusBanner.className = 'status-banner ' + level.className;
-        el.statusIcon.textContent = level.icon;
-        el.statusMessage.textContent = level.message;
+        el.statusBanner.className = 'status-banner ' + sleepLevel.className;
+        el.statusIcon.textContent = sleepLevel.icon;
+        el.statusMessage.textContent = sleepLevel.message;
 
         // 現サイクルの記録で1回推奨上限を超えたドリンクがあれば注意バナー表示
         var overSingleRecs = cycleRecords.filter(function (r) { return r.mg > limits.singleLimit; });
@@ -2532,13 +2741,6 @@
         } else {
           el.singleAlertBanner.classList.remove('visible');
         }
-
-        // 残存シミュレーション（前サイクル深夜帯も含む直近36時間分）
-        var nowMs = now.getTime();
-        var currentRemain = computeRemainingAt(nowMs, limits.halfLifeHours);
-        var bedtimeMs = getTargetBedtimeMs(now, state.settings.bedtime);
-        var bedtimeRemain = computeRemainingAt(bedtimeMs, limits.halfLifeHours);
-        var clearInfo = computeClearTimeInfo(nowMs, CLEAR_THRESHOLD_MG, limits.halfLifeHours);
 
         el.halfLifeBadge.textContent = '半減期 ' + limits.halfLifeHours + 'h';
         el.currentRemainMg.textContent = String(currentRemain);
