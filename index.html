@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="カフェインチェッカー">
+  <meta name="apple-mobile-web-app-title" content="ねむロースト">
   <meta name="theme-color" content="#1B365D">
-  <title>カフェインチェッカー</title>
+  <title>ねむロースト — 就寝逆算カフェイン管理</title>
   <style>
     :root {
       --navy-900: #10243E;
@@ -132,16 +132,27 @@
 
     .header-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
       letter-spacing: 0.02em;
       line-height: 1.2;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .header-en {
+      font-size: 11px;
+      font-weight: 700;
+      color: #A5D6A7;
+      letter-spacing: 0.04em;
     }
 
     .header-date {
       margin: 2px 0 0;
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.78);
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.8);
     }
 
     .header-actions {
@@ -817,6 +828,224 @@
       color: #C2410C;
     }
 
+    /* 今飲める許容量・門限目安グリッド */
+    .curfew-grid {
+      margin-top: 9px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .curfew-card {
+      background: #F2FAF2;
+      border: 1.5px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .curfew-card.curfew-stop {
+      background: #FFF7ED;
+      border-color: #FDBA74;
+    }
+
+    .curfew-card.sim-highlight {
+      box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.25);
+    }
+
+    .curfew-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .curfew-value {
+      margin-top: 4px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #2E7D32;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .curfew-card.curfew-stop .curfew-value {
+      color: #C2410C;
+      font-size: 13.5px;
+    }
+
+    .curfew-sub {
+      margin-top: 2px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .curfew-card.curfew-stop .curfew-sub {
+      color: #9A3412;
+      font-weight: 700;
+    }
+
+    /* 飲む前シミュレーションモード */
+    .sim-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      margin-bottom: 11px;
+      border-radius: var(--radius-md);
+      background: #F0F6FA;
+      border: 1.5px solid #CBDCEB;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sim-mode-bar.active {
+      background: #E6F4F1;
+      border-color: #2E7D6B;
+    }
+
+    .sim-mode-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy-800);
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .sim-mode-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .sim-mode-bar.active .sim-mode-badge {
+      background: #1B365D;
+      color: #FFFFFF;
+    }
+
+    .sim-preview-panel {
+      display: none;
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: #F4F9F9;
+      border: 2px solid #264A7A;
+      box-shadow: 0 3px 10px rgba(27, 54, 93, 0.1);
+    }
+
+    .sim-preview-panel.open {
+      display: block;
+    }
+
+    .sim-preview-panel.preview-warn {
+      background: #FFF7ED;
+      border-color: #EA580C;
+    }
+
+    .sim-preview-panel.preview-danger {
+      background: #FEF2F2;
+      border-color: #DC2626;
+    }
+
+    .sim-preview-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sim-preview-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-800);
+      line-height: 1.35;
+    }
+
+    .sim-preview-mg {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--navy-800);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .sim-preview-rows {
+      margin-top: 9px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .sim-preview-cell {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 7px 8px;
+    }
+
+    .sim-preview-cell.full {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sim-preview-cell-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .sim-preview-cell-val {
+      margin-top: 2px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-800);
+    }
+
+    .sim-preview-note {
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #166534;
+    }
+
+    .preview-warn .sim-preview-note { color: #9A3412; }
+    .preview-danger .sim-preview-note { color: #991B1B; }
+
+    .sim-preview-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-sim-close {
+      background: #FFFFFF;
+      color: var(--text-sub);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .menu-grid.sim-active .menu-card:not(:disabled) {
+      border-style: dashed;
+      border-color: #6B94B8;
+    }
+
     .sleep-alert {
       margin-top: 8px;
       padding: 9px 11px;
@@ -854,32 +1083,6 @@
 
     .btn-cycle-reset:active {
       background: #FEE2E2;
-    }
-
-    .past-history-details {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border-light);
-    }
-
-    .past-history-summary {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--navy-800);
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 2px;
-    }
-
-    .past-history-summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .past-history-list {
-      margin-top: 8px;
     }
 
     /* ワンタップ記録エリア */
@@ -1315,49 +1518,6 @@
       background: #FEE2E2;
     }
 
-    /* 7日間バーチャート */
-    .chart-wrap {
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .chart-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .chart-legend {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--text-sub);
-    }
-
-    .legend-dots {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .legend-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .dot-swatch {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
     /* プロフィール＆設定パネル */
     .setting-group {
       display: flex;
@@ -1420,23 +1580,8 @@
       padding-top: 12px;
       border-top: 1px solid var(--border-light);
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 8px;
-    }
-
-    .btn-outline {
-      background: #FFFFFF;
-      color: var(--navy-800);
-      border: 1.5px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      padding: 10px 8px;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .btn-outline:active {
-      background: var(--navy-100);
     }
 
     .btn-danger-full {
@@ -1544,8 +1689,8 @@
           </svg>
         </div>
         <div class="header-title-wrap">
-          <h1 class="header-title">カフェインチェッカー</h1>
-          <p class="header-date" id="headerDateLabel"></p>
+          <h1 class="header-title">ねむロースト <span class="header-en">Nemu Roast</span></h1>
+          <p class="header-date" id="headerDateLabel">就寝逆算カフェイン管理</p>
         </div>
       </div>
       <div class="header-actions">
@@ -1558,8 +1703,8 @@
 
   <main class="main-container">
     <!-- 1. ダッシュボード -->
-    <section class="card dashboard-card level-safe" id="dashboardCard" aria-label="今日の摂取状況ダッシュボード">
-      <div class="char-card mode-morning_calm" id="charCard" aria-label="カフェインチェッカーキャラクター">
+    <section class="card dashboard-card level-safe" id="dashboardCard" aria-label="今日の就寝逆算ダッシュボード">
+      <div class="char-card mode-morning_calm" id="charCard" aria-label="ねむロースト キャラクター">
         <button type="button" class="char-avatar-btn" id="charAvatarBtn" title="タップで別セリフを表示" aria-label="キャラクターのセリフを切り替える">
           <img class="char-avatar-img" id="charAvatarImg" src="" alt="キャラクター表情">
         </button>
@@ -1658,6 +1803,18 @@
             <div class="sim-item-sub" id="bedtimeStatusSub">睡眠影響の目安: 30mg未満</div>
           </div>
         </div>
+        <div class="curfew-grid" aria-label="就寝逆算リミットと門限目安">
+          <div class="curfew-card" id="allowedNowCard">
+            <div class="curfew-label">☕ 今飲める許容量</div>
+            <div class="curfew-value tabular" id="allowedNowValue">0 mg</div>
+            <div class="curfew-sub" id="allowedNowSub">就寝時20mg未満の逆算</div>
+          </div>
+          <div class="curfew-card" id="curfewTimeCard">
+            <div class="curfew-label">⏰ コーヒー門限目安</div>
+            <div class="curfew-value tabular" id="curfewTimeValue">10:04頃</div>
+            <div class="curfew-sub" id="curfewTimeSub">1杯(120mg)基準</div>
+          </div>
+        </div>
         <div class="clear-time-card" id="clearTimeCard">
           <div class="clear-time-left">
             <div class="clear-time-label">🌙 20mg未満の目安（寝つきやすい時刻）</div>
@@ -1676,6 +1833,40 @@
       <div class="section-head">
         <h2 class="section-title">☕ ワンタップ記録</h2>
         <span class="section-badge tabular" id="singleLimitHint">1回目安 195mg</span>
+      </div>
+
+      <div class="sim-mode-bar" id="simModeBar">
+        <label class="sim-mode-label" for="simModeToggle">
+          <input type="checkbox" id="simModeToggle" class="toggle-checkbox">
+          <span>🔍 飲む前にシミュレーション（記録せず試算）</span>
+        </label>
+        <span class="sim-mode-badge" id="simModeBadge">OFF</span>
+      </div>
+
+      <div class="sim-preview-panel" id="simPreviewPanel" role="region" aria-label="飲む前シミュレーション結果">
+        <div class="sim-preview-head">
+          <div class="sim-preview-title" id="simPreviewTitle">もし今これを飲んだら</div>
+          <span class="sim-preview-mg tabular" id="simPreviewMg">+0mg</span>
+        </div>
+        <div class="sim-preview-rows tabular">
+          <div class="sim-preview-cell">
+            <div class="sim-preview-cell-label">現在残存（試算）</div>
+            <div class="sim-preview-cell-val" id="simPreviewNow">0mg → 0mg</div>
+          </div>
+          <div class="sim-preview-cell">
+            <div class="sim-preview-cell-label" id="simPreviewBedLabel">就寝(23:00)予測</div>
+            <div class="sim-preview-cell-val" id="simPreviewBed">0mg → 0mg</div>
+          </div>
+          <div class="sim-preview-cell full">
+            <span class="sim-preview-cell-label">🌙 20mg未満になる目安</span>
+            <span class="sim-preview-cell-val" id="simPreviewClear">現在 20mg未満</span>
+          </div>
+        </div>
+        <div class="sim-preview-note" id="simPreviewNote"></div>
+        <div class="sim-preview-actions">
+          <button type="button" class="btn-primary" id="simConfirmRecordBtn">✓ このドリンクを記録する</button>
+          <button type="button" class="btn-sim-close" id="simCloseBtn">閉じる</button>
+        </div>
       </div>
 
       <div class="chain-tabs-scroll" id="chainTabs" role="tablist" aria-label="チェーン選択"></div>
@@ -1722,7 +1913,7 @@
     <!-- 3. 今日の摂取履歴 -->
     <section class="card" aria-label="現在サイクルの摂取履歴">
       <div class="section-head">
-        <h2 class="section-title">📋 現在サイクルの履歴</h2>
+        <h2 class="section-title">📋 今日の履歴（5:00〜翌4:59）</h2>
         <div class="section-head-right">
           <span class="section-badge tabular" id="todayCountBadge">0件</span>
           <button type="button" class="btn-cycle-reset" id="resetCycleBtn">今すぐリセット</button>
@@ -1731,32 +1922,7 @@
       <ul class="history-list" id="historyList"></ul>
     </section>
 
-    <!-- 4. 過去7日間の日別合計チャート -->
-    <section class="card" aria-label="過去7日間の推移グラフ">
-      <div class="section-head">
-        <h2 class="section-title">📊 過去7サイクルの摂取推移</h2>
-        <span class="section-badge tabular" id="weekAvgBadge">平均 0mg</span>
-      </div>
-      <div class="chart-wrap" id="chartContainer"></div>
-      <div class="chart-legend">
-        <span>点線: 1日の上限目安（毎朝5:00切替）</span>
-        <div class="legend-dots">
-          <span class="legend-dot"><span class="dot-swatch" style="background:#4CAF50;"></span>安全</span>
-          <span class="legend-dot"><span class="dot-swatch" style="background:#EAB308;"></span>注意</span>
-          <span class="legend-dot"><span class="dot-swatch" style="background:#F97316;"></span>警戒</span>
-          <span class="legend-dot"><span class="dot-swatch" style="background:#DC2626;"></span>超過</span>
-        </div>
-      </div>
-      <details class="past-history-details" id="pastHistoryDetails">
-        <summary class="past-history-summary">
-          <span>🗂 過去のサイクル履歴（前サイクル以前）</span>
-          <span class="section-badge tabular" id="pastCountBadge">0件</span>
-        </summary>
-        <ul class="history-list past-history-list" id="pastHistoryList"></ul>
-      </details>
-    </section>
-
-    <!-- 5. プロフィール＆設定パネル -->
+    <!-- 4. プロフィール＆設定パネル -->
     <section class="card" id="settingsSection" aria-label="プロフィールと設定">
       <div class="section-head">
         <h2 class="section-title">⚙ プロフィール＆設定</h2>
@@ -1801,9 +1967,6 @@
         <div class="calc-preview" id="calcPreviewBox"></div>
 
         <div class="data-btn-grid">
-          <button type="button" class="btn-outline" id="exportJsonBtn">⬇ JSON書き出し</button>
-          <button type="button" class="btn-outline" id="importJsonBtn">⬆ JSON読み込み</button>
-          <input type="file" id="importFileInput" accept="application/json,.json" class="sr-only">
           <button type="button" class="btn-danger-full" id="resetAllBtn">🗑 全データをリセット</button>
         </div>
 
@@ -1829,6 +1992,7 @@
       var REMAIN_WINDOW_HOURS = 36;
       var SLEEP_WARN_THRESHOLD_MG = 30;
       var CLEAR_THRESHOLD_MG = 20;
+      var STANDARD_COFFEE_MG = 120;
 
       // 埋め込みキャラクター画像（単一HTML完結 Data URI）
       var CHAR_IMAGES = {
@@ -1842,51 +2006,65 @@
           imageKey: 'shaki',
           badge: '⚡ 日中シャキッと稼働中',
           alt: 'シャキッと笑顔のキャラクター',
-          lines: [
-            'よっしゃ、カフェインええ感じに効いてきたで！今日もバリバリ仕事片付けたろか！',
-            'バッチリ覚醒中やな！集中力MAXでいこか〜！',
-            'ええリズム乗ってきたやん！この調子でサクッと進めたろ〜！'
-          ]
+          getLines: function (ctx) {
+            return [
+              ctx.allowedNowMg > 0
+                ? 'よっしゃ、ええ感じに効いてきたで！今ならあと' + ctx.allowedNowMg + 'mgまで安眠圏内や！'
+                : 'よっしゃ、カフェインええ感じに効いてきたで！こっからは就寝に向けてセーブや！',
+              'バッチリ覚醒中やな！コーヒー門限（' + ctx.curfewTimeStr + '）意識して楽しんでこ〜！',
+              'ええリズム乗ってきたやん！就寝（' + ctx.bedtimeStr + '）予測は今' + ctx.bedtimeRemain + 'mgやで！'
+            ];
+          }
         },
         morning_calm: {
           imageKey: 'shaki',
           badge: '☀ おめざ・準備中',
           alt: '準備中の笑顔のキャラクター',
-          lines: [
-            'おはよさん！まだエンジン温め中やな。コーヒー1杯いっとく？',
-            'そろそろシャキッとしたい時間帯やなぁ。無理せん程度に気合い入れてこ！',
-            'まだカフェイン控えめやな〜。ここぞってタイミングで1杯いれたらええ感じやで！'
-          ]
+          getLines: function (ctx) {
+            return [
+              ctx.allowedNowMg > 0
+                ? 'おはよさん！今なら' + ctx.allowedNowMg + 'mgまで飲めるで。門限（' + ctx.curfewTimeStr + '）前に1杯いく？'
+                : 'おはよさん！今はノンカフェイン推奨の時間帯やで。白湯でホッとしよか！',
+              'まだエンジン温め中やな〜。飲む前に試算モードで就寝への影響チェックも賢いで！',
+              'そろそろシャキッとしたい時間やな！今夜のねむりのためにもペース配分しとこ〜！'
+            ];
+          }
         },
         sleep_calm: {
           imageKey: 'calm',
           badge: '🌙 穏やか睡眠準備',
           alt: '穏やかな笑顔のキャラクター',
-          lines: [
-            'ええ感じにカフェイン抜けてきたなぁ〜。今夜はぐっすり寝られそうやわ♪',
-            '夜はこれくらい穏やかなんが一番やで。あとはゆっくり休むだけやな〜',
-            'バッチリお休みモードやね〜。このままゆっくり羽伸ばして寝ぇや♪'
-          ]
+          getLines: function (ctx) {
+            return [
+              'ええ感じに抜けてきたなぁ〜。就寝（' + ctx.bedtimeStr + '）予測' + ctx.bedtimeRemain + 'mgでぐっすり寝られそうやわ♪',
+              '夜はこれくらい穏やかなんが一番やで。もうノンカフェインでゆっくり休もな〜',
+              'バッチリお休みモードやね〜。今夜はカフェイン気にせんと、ぐっすり寝ぇや♪'
+            ];
+          }
         },
         night_wired: {
           imageKey: 'night_caution',
           badge: '⚠ 夜カフェイン覚醒注意',
           alt: '夜の覚醒を心配するキャラクター',
-          lines: [
-            'ちょ、ちょっと待って！こんな時間までカフェイン残っとったら今夜眠れへんくなるで！？',
-            '夜遅いのに目ぇギンギンやんか！これ以上はノンカフェインにしときや〜！',
-            'うわっ、まだカフェイン残っとるやん！今夜はあったかい白湯か麦茶にしときなはれ！'
-          ]
+          getLines: function (ctx) {
+            return [
+              'ちょ、待って！就寝（' + ctx.bedtimeStr + '）予測' + ctx.bedtimeRemain + 'mgやで！？20mg未満は' + ctx.clearSummaryText + 'やわ！',
+              '夜遅いのに目ぇギンギンやんか！門限（' + ctx.curfewTimeStr + '）過ぎとるし、白湯か麦茶にしとき！',
+              'うわっ、まだカフェイン残っとるやん！今はノンカフェイン推奨やで〜！'
+            ];
+          }
         },
         overdose: {
           imageKey: 'night_caution',
           badge: '🚨 上限オーバー・とりすぎ注意',
           alt: 'カフェインのとりすぎを警告するキャラクター',
-          lines: [
-            'あかんあかん、カフェインとりすぎやて！今日はもうお水か麦茶にしとき！',
-            '上限オーバーしとるで！心臓バクバクせんうちに今日はストップや〜！',
-            'ちょっと飲みすぎやで〜！こっからはノンカフェインで体いたわったげてな！'
-          ]
+          getLines: function (ctx) {
+            return [
+              'あかんあかん、上限オーバーやて！就寝予測も' + ctx.bedtimeRemain + 'mgやし、今日はお水にしとき！',
+              'カフェインとりすぎやで！今夜の睡眠のためにも、こっからは完全ストップや〜！',
+              'ちょっと飲みすぎやで〜！20mg未満は' + ctx.clearSummaryText + 'やし、体休めときなはれ！'
+            ];
+          }
         }
       };
 
@@ -2015,6 +2193,8 @@
         favorites: [],
         activeChainId: 'starbucks',
         selectedSizes: {},
+        simulationMode: false,
+        simulatedDrink: null,
         lastAddedRecordId: null,
         lastRenderedCycleKey: null,
         lastCharMode: null,
@@ -2065,11 +2245,30 @@
         bedtimeLabel: document.getElementById('bedtimeLabel'),
         bedtimeRemainMg: document.getElementById('bedtimeRemainMg'),
         bedtimeStatusSub: document.getElementById('bedtimeStatusSub'),
+        allowedNowCard: document.getElementById('allowedNowCard'),
+        allowedNowValue: document.getElementById('allowedNowValue'),
+        allowedNowSub: document.getElementById('allowedNowSub'),
+        curfewTimeCard: document.getElementById('curfewTimeCard'),
+        curfewTimeValue: document.getElementById('curfewTimeValue'),
+        curfewTimeSub: document.getElementById('curfewTimeSub'),
         clearTimeCard: document.getElementById('clearTimeCard'),
         clearTimeValue: document.getElementById('clearTimeValue'),
         clearTimeSub: document.getElementById('clearTimeSub'),
         sleepAlert: document.getElementById('sleepAlert'),
         singleLimitHint: document.getElementById('singleLimitHint'),
+        simModeBar: document.getElementById('simModeBar'),
+        simModeToggle: document.getElementById('simModeToggle'),
+        simModeBadge: document.getElementById('simModeBadge'),
+        simPreviewPanel: document.getElementById('simPreviewPanel'),
+        simPreviewTitle: document.getElementById('simPreviewTitle'),
+        simPreviewMg: document.getElementById('simPreviewMg'),
+        simPreviewNow: document.getElementById('simPreviewNow'),
+        simPreviewBedLabel: document.getElementById('simPreviewBedLabel'),
+        simPreviewBed: document.getElementById('simPreviewBed'),
+        simPreviewClear: document.getElementById('simPreviewClear'),
+        simPreviewNote: document.getElementById('simPreviewNote'),
+        simConfirmRecordBtn: document.getElementById('simConfirmRecordBtn'),
+        simCloseBtn: document.getElementById('simCloseBtn'),
         chainTabs: document.getElementById('chainTabs'),
         sizeRow: document.getElementById('sizeRow'),
         menuGrid: document.getElementById('menuGrid'),
@@ -2084,10 +2283,6 @@
         todayCountBadge: document.getElementById('todayCountBadge'),
         resetCycleBtn: document.getElementById('resetCycleBtn'),
         historyList: document.getElementById('historyList'),
-        weekAvgBadge: document.getElementById('weekAvgBadge'),
-        chartContainer: document.getElementById('chartContainer'),
-        pastCountBadge: document.getElementById('pastCountBadge'),
-        pastHistoryList: document.getElementById('pastHistoryList'),
         settingsSection: document.getElementById('settingsSection'),
         settingCategory: document.getElementById('settingCategory'),
         settingWeight: document.getElementById('settingWeight'),
@@ -2096,9 +2291,6 @@
         customLimitWrap: document.getElementById('customLimitWrap'),
         settingCustomLimit: document.getElementById('settingCustomLimit'),
         calcPreviewBox: document.getElementById('calcPreviewBox'),
-        exportJsonBtn: document.getElementById('exportJsonBtn'),
-        importJsonBtn: document.getElementById('importJsonBtn'),
-        importFileInput: document.getElementById('importFileInput'),
         resetAllBtn: document.getElementById('resetAllBtn'),
         toast: document.getElementById('toast'),
         toastText: document.getElementById('toastText'),
@@ -2155,8 +2347,8 @@
         var weekdays = ['日', '月', '火', '水', '木', '金', '土'];
         var cycleDate = getCycleDateObj(date);
         var isLateNight = date.getHours() < CYCLE_RESET_HOUR;
-        return cycleDate.getFullYear() + '年' + (cycleDate.getMonth() + 1) + '月' + cycleDate.getDate() +
-          '日（' + weekdays[cycleDate.getDay()] + '）5:00基準' + (isLateNight ? '・深夜帯' : '');
+        return '就寝逆算カフェイン管理 · ' + (cycleDate.getMonth() + 1) + '/' + cycleDate.getDate() +
+          '(' + weekdays[cycleDate.getDay()] + ') 5:00基準' + (isLateNight ? '・深夜帯' : '');
       }
 
       function buildCycleTimestamp(cycleKey, timeStr) {
@@ -2257,45 +2449,6 @@
         };
       }
 
-      // 警告レベル判定
-      function getWarningLevel(totalMg, dailyLimit) {
-        var ratio = dailyLimit > 0 ? totalMg / dailyLimit : 0;
-        if (totalMg > dailyLimit) {
-          return {
-            key: 'danger',
-            className: 'level-danger',
-            icon: '🚨',
-            color: '#DC2626',
-            message: '過剰摂取警告：1日の上限目安（' + dailyLimit + 'mg）を超過しています！これ以上の摂取を控え、水分補給を心がけましょう。'
-          };
-        }
-        if (ratio > 0.8) {
-          return {
-            key: 'warning',
-            className: 'level-warning',
-            icon: '⚠',
-            color: '#F97316',
-            message: '警戒：1日の上限目安の80%を超えました。以降はデカフェやノンカフェイン飲料がおすすめです。'
-          };
-        }
-        if (ratio > 0.5) {
-          return {
-            key: 'caution',
-            className: 'level-caution',
-            icon: '⚡',
-            color: '#EAB308',
-            message: '注意：1日の上限目安の50%を超えました。夕方以降の摂取タイミングにも注意しましょう。'
-          };
-        }
-        return {
-          key: 'safe',
-          className: 'level-safe',
-          icon: '✓',
-          color: '#4CAF50',
-          message: '安全圏です。現在のペースなら無理なく楽しめます。'
-        };
-      }
-
       // 睡眠影響を最重視した4段階レベル判定（現在残存・就寝時予測・1日上限超過）
       function getSleepImpactLevel(currentRemain, bedtimeRemain, todayTotal, dailyLimit, bedtimeStr) {
         var isOverDaily = todayTotal > dailyLimit;
@@ -2350,8 +2503,8 @@
         };
       }
 
-      // 残存カフェイン推定計算（前サイクル深夜帯含む直近36時間分を対象）
-      function computeRemainingExactAt(targetMs, halfLifeHours) {
+      // 残存カフェイン推定計算（前サイクル深夜帯含む直近36時間分を対象・仮想追加レコード対応）
+      function computeRemainingExactAt(targetMs, halfLifeHours, extraRecord) {
         var total = 0;
         var windowMs = REMAIN_WINDOW_HOURS * 3600 * 1000;
         for (var i = 0; i < state.records.length; i++) {
@@ -2362,11 +2515,17 @@
             total += rec.mg * Math.pow(0.5, dtHours / halfLifeHours);
           }
         }
+        if (extraRecord) {
+          var extraDiff = targetMs - extraRecord.timestamp;
+          if (extraDiff >= 0 && extraDiff <= windowMs) {
+            total += extraRecord.mg * Math.pow(0.5, (extraDiff / 3600000) / halfLifeHours);
+          }
+        }
         return total;
       }
 
-      function computeRemainingAt(targetMs, halfLifeHours) {
-        return Math.round(computeRemainingExactAt(targetMs, halfLifeHours));
+      function computeRemainingAt(targetMs, halfLifeHours, extraRecord) {
+        return Math.round(computeRemainingExactAt(targetMs, halfLifeHours, extraRecord));
       }
 
       // 現サイクル（5:00〜翌4:59）基準の就寝目標時刻を算出
@@ -2375,8 +2534,43 @@
         return buildCycleTimestamp(cycleKey, bedtimeStr);
       }
 
-      // 体内残存量が thresholdMg（20mg）を下回る推定時刻を算出
-      function computeClearTimeInfo(nowMs, thresholdMg, halfLifeHours) {
+      // 今飲めるカフェイン許容量（就寝目標時刻に20mg未満 かつ 1日上限内に収まる最大mg）
+      function computeAllowedNowInfo(nowMs, bedtimeMs, halfLifeHours, todayTotal, dailyLimit) {
+        var remainHours = (bedtimeMs - nowMs) / 3600000;
+        var dailyRemaining = Math.max(0, dailyLimit - todayTotal);
+        if (remainHours <= 0 || dailyRemaining <= 0) {
+          return { allowedMg: 0, sleepAllowedMg: 0, isZero: true, reason: dailyRemaining <= 0 ? '1日上限に到達' : '就寝目標時刻を経過' };
+        }
+        var bedtimeBaseExact = computeRemainingExactAt(bedtimeMs, halfLifeHours);
+        if (bedtimeBaseExact >= CLEAR_THRESHOLD_MG) {
+          return { allowedMg: 0, sleepAllowedMg: 0, isZero: true, reason: '就寝時予測が20mg以上' };
+        }
+        var sleepAllowed = Math.max(0, Math.floor((CLEAR_THRESHOLD_MG - bedtimeBaseExact) * Math.pow(2, remainHours / halfLifeHours) - 1e-6));
+        var allowed = Math.min(sleepAllowed, dailyRemaining);
+        return {
+          allowedMg: allowed,
+          sleepAllowedMg: sleepAllowed,
+          isZero: allowed <= 0,
+          reason: allowed <= 0 ? '就寝まで時間が短い' : (sleepAllowed > dailyRemaining ? '1日上限の残り枠まで' : '就寝時20mg未満の逆算')
+        };
+      }
+
+      // 今日のコーヒー門限目安（標準1杯 120mg を飲んだ場合に就寝目標時刻で20mg未満になるリミット時刻）
+      function computeCoffeeCurfewInfo(nowMs, bedtimeMs, halfLifeHours) {
+        var neededHours = halfLifeHours * Math.log(STANDARD_COFFEE_MG / CLEAR_THRESHOLD_MG) / Math.LN2;
+        var curfewMs = bedtimeMs - Math.ceil(neededHours * 60) * 60000;
+        var diffMin = Math.round((curfewMs - nowMs) / 60000);
+        var curfewTimeStr = formatTimeHHMM(new Date(curfewMs)) + '頃';
+        return {
+          curfewMs: curfewMs,
+          curfewTimeStr: curfewTimeStr,
+          isPassed: diffMin < 0,
+          diffMinutes: diffMin
+        };
+      }
+
+      // 体内残存量が thresholdMg（20mg）を下回る推定時刻を算出（仮想追加レコード対応）
+      function computeClearTimeInfo(nowMs, thresholdMg, halfLifeHours, extraRecord) {
         var windowMs = REMAIN_WINDOW_HOURS * 3600 * 1000;
         var futureMaxTs = nowMs;
         for (var i = 0; i < state.records.length; i++) {
@@ -2385,12 +2579,15 @@
             futureMaxTs = recTs;
           }
         }
+        if (extraRecord && extraRecord.timestamp > futureMaxTs && extraRecord.timestamp - nowMs <= windowMs) {
+          futureMaxTs = extraRecord.timestamp;
+        }
 
         // 現在時刻（または未来入力があればその最終摂取時刻）時点の残存を確認
         var baseMs = nowMs;
-        var baseRemain = computeRemainingExactAt(nowMs, halfLifeHours);
+        var baseRemain = computeRemainingExactAt(nowMs, halfLifeHours, extraRecord);
         if (futureMaxTs > nowMs) {
-          var futureRemain = computeRemainingExactAt(futureMaxTs, halfLifeHours);
+          var futureRemain = computeRemainingExactAt(futureMaxTs, halfLifeHours, extraRecord);
           if (futureRemain >= thresholdMg) {
             baseMs = futureMaxTs;
             baseRemain = futureRemain;
@@ -2456,16 +2653,17 @@
         return 'morning_calm';
       }
 
-      function renderCharacterCard(modeKey, opts) {
+      function renderCharacterCard(modeKey, ctx, opts) {
         var options = opts || {};
         var def = CHAR_MODES[modeKey] || CHAR_MODES.morning_calm;
+        var lines = def.getLines(ctx);
         var modeChanged = state.lastCharMode !== modeKey;
 
         if (modeChanged) {
           state.lastCharMode = modeKey;
           state.charLineIndex = 0;
         } else if (options.cycleLine) {
-          state.charLineIndex = (state.charLineIndex + 1) % def.lines.length;
+          state.charLineIndex = (state.charLineIndex + 1) % lines.length;
         }
 
         el.charCard.className = 'char-card mode-' + modeKey;
@@ -2475,7 +2673,7 @@
         }
         el.charAvatarImg.setAttribute('alt', def.alt);
         el.charModeBadge.textContent = def.badge;
-        el.charSpeech.textContent = def.lines[state.charLineIndex % def.lines.length];
+        el.charSpeech.textContent = lines[state.charLineIndex % lines.length];
 
         if (modeChanged || options.pop) {
           if (state.charPopTimer) {
@@ -2546,6 +2744,14 @@
         };
       }
 
+      function pruneOldRecords() {
+        var cutoffMs = Date.now() - 48 * 3600 * 1000;
+        var currentCycleKey = getCycleDateKey(new Date());
+        state.records = state.records.filter(function (r) {
+          return r.timestamp >= cutoffMs || getRecordCycleKey(r) === currentCycleKey;
+        });
+      }
+
       function loadState() {
         try {
           var rawText = localStorage.getItem(STORAGE_KEY);
@@ -2555,6 +2761,7 @@
           state.settings = sanitizeSettings(parsed.settings);
           if (Array.isArray(parsed.records)) {
             state.records = parsed.records.map(sanitizeRecord).filter(Boolean);
+            pruneOldRecords();
           }
           if (Array.isArray(parsed.favorites)) {
             state.favorites = parsed.favorites.map(sanitizeFavorite).filter(Boolean);
@@ -2566,6 +2773,7 @@
 
       function saveState() {
         try {
+          pruneOldRecords();
           var payload = {
             schemaVersion: '1.0',
             settings: state.settings,
@@ -2658,17 +2866,8 @@
           .sort(function (a, b) { return b.timestamp - a.timestamp; });
       }
 
-      // 過去サイクル（現サイクル以外）の記録取得（新しい順）
-      function getPastCycleRecords(now) {
-        var refDate = now || new Date();
-        var currentCycleKey = getCycleDateKey(refDate);
-        return state.records
-          .filter(function (r) { return getRecordCycleKey(r) !== currentCycleKey; })
-          .sort(function (a, b) { return b.timestamp - a.timestamp; });
-      }
-
       function triggerSimHighlight() {
-        var targets = [el.topRemainBox, el.currentSimCard, el.bedtimeSimCard, el.clearTimeCard];
+        var targets = [el.topRemainBox, el.currentSimCard, el.bedtimeSimCard, el.allowedNowCard, el.curfewTimeCard, el.clearTimeCard];
         if (state.simHighlightTimer) {
           clearTimeout(state.simHighlightTimer);
           state.simHighlightTimer = null;
@@ -2776,6 +2975,29 @@
           el.sleepAlert.classList.remove('visible');
         }
 
+        // 今飲める許容量 & 今日のコーヒー門限目安
+        var allowedInfo = computeAllowedNowInfo(nowMs, bedtimeMs, limits.halfLifeHours, todayTotal, limits.dailyLimit);
+        var curfewInfo = computeCoffeeCurfewInfo(nowMs, bedtimeMs, limits.halfLifeHours);
+
+        if (allowedInfo.isZero) {
+          el.allowedNowCard.classList.add('curfew-stop');
+          el.allowedNowValue.textContent = 'ノンカフェイン推奨';
+          el.allowedNowSub.textContent = allowedInfo.reason + '（許容 0mg）';
+        } else {
+          el.allowedNowCard.classList.remove('curfew-stop');
+          el.allowedNowValue.textContent = allowedInfo.allowedMg + ' mg';
+          el.allowedNowSub.textContent = allowedInfo.reason;
+        }
+
+        el.curfewTimeValue.textContent = curfewInfo.curfewTimeStr;
+        if (curfewInfo.isPassed) {
+          el.curfewTimeCard.classList.add('curfew-stop');
+          el.curfewTimeSub.textContent = '120mg基準・門限経過済';
+        } else {
+          el.curfewTimeCard.classList.remove('curfew-stop');
+          el.curfewTimeSub.textContent = '120mg基準（' + formatDurationJp(curfewInfo.diffMinutes) + '）';
+        }
+
         // 20mg未満になる推定時刻の表示
         var clearSummaryText = '';
         if (clearInfo.alreadyClear) {
@@ -2797,20 +3019,91 @@
           triggerSimHighlight();
         }
 
-        // キャラクターカード連動更新（時間帯 × 残存量 × 上限超過）
+        // キャラクターカード連動更新（時間帯 × 残存量 × 上限超過 × 睡眠逆算値）
         var charMode = determineCharacterMode(now, todayTotal, limits.dailyLimit, currentRemain, bedtimeRemain, bedtimeMs);
         renderCharacterCard(charMode, {
+          allowedNowMg: allowedInfo.allowedMg,
+          curfewTimeStr: curfewInfo.curfewTimeStr,
+          bedtimeStr: state.settings.bedtime,
+          bedtimeRemain: bedtimeRemain,
+          clearSummaryText: clearSummaryText
+        }, {
           cycleLine: Boolean(opts.fromButton || opts.cycleCharLine),
           pop: Boolean(opts.fromButton || opts.cycleCharLine)
         });
 
+        // 試算パネルが開いていれば最新状態へ同期更新
+        renderSimulationPreview();
+
         return {
           currentRemain: currentRemain,
           bedtimeRemain: bedtimeRemain,
+          allowedNowMg: allowedInfo.allowedMg,
           clearSummaryText: clearSummaryText,
           sleepWarn: bedtimeRemain >= SLEEP_WARN_THRESHOLD_MG,
           charMode: charMode
         };
+      }
+
+      // 描画: 飲む前シミュレーションパネル
+      function renderSimulationPreview() {
+        el.simModeToggle.checked = state.simulationMode;
+        el.simModeBar.classList.toggle('active', state.simulationMode);
+        el.simModeBadge.textContent = state.simulationMode ? '試算中 ON' : 'OFF';
+        el.menuGrid.classList.toggle('sim-active', state.simulationMode);
+
+        if (!state.simulatedDrink) {
+          el.simPreviewPanel.classList.remove('open', 'preview-warn', 'preview-danger');
+          return;
+        }
+
+        var drink = state.simulatedDrink;
+        var now = new Date();
+        var nowMs = now.getTime();
+        var limits = computeLimits(state.settings);
+        var cycleRecords = getCurrentCycleRecords(now);
+        var todayTotal = cycleRecords.reduce(function (sum, r) { return sum + r.mg; }, 0);
+        var bedtimeMs = getTargetBedtimeMs(now, state.settings.bedtime);
+
+        var extraRec = {
+          timestamp: drink.time ? buildCycleTimestamp(getCycleDateKey(now), drink.time) : nowMs,
+          mg: drink.mg
+        };
+
+        var beforeNow = computeRemainingAt(nowMs, limits.halfLifeHours);
+        var afterNow = computeRemainingAt(nowMs, limits.halfLifeHours, extraRec);
+        var beforeBed = computeRemainingAt(bedtimeMs, limits.halfLifeHours);
+        var afterBed = computeRemainingAt(bedtimeMs, limits.halfLifeHours, extraRec);
+        var clearInfo = computeClearTimeInfo(nowMs, CLEAR_THRESHOLD_MG, limits.halfLifeHours, extraRec);
+        var clearText = clearInfo.alreadyClear ? '現在 20mg未満' : formatClearDateTime(clearInfo.clearMs, now);
+        var afterTotal = todayTotal + drink.mg;
+
+        var titleLabel = (drink.chain ? drink.chain + ' ' : '') + drink.name + (drink.size ? ' (' + drink.size + ')' : '');
+        el.simPreviewTitle.textContent = 'もし今「' + titleLabel + '」を飲んだら';
+        el.simPreviewMg.textContent = '+' + drink.mg + 'mg';
+        el.simPreviewNow.textContent = beforeNow + 'mg → ' + afterNow + 'mg';
+        el.simPreviewBedLabel.textContent = '就寝(' + state.settings.bedtime + ')予測';
+        el.simPreviewBed.textContent = beforeBed + 'mg → ' + afterBed + 'mg';
+        el.simPreviewClear.textContent = clearText;
+
+        el.simPreviewPanel.classList.remove('preview-warn', 'preview-danger');
+        if (afterTotal > limits.dailyLimit) {
+          el.simPreviewPanel.classList.add('preview-danger');
+          el.simPreviewNote.textContent = '🚨 1日の上限目安（' + limits.dailyLimit + 'mg）を超過します（計 ' + afterTotal + 'mg）。ノンカフェインをおすすめします。';
+        } else if (afterBed >= 50) {
+          el.simPreviewPanel.classList.add('preview-danger');
+          el.simPreviewNote.textContent = '🚨 就寝（' + state.settings.bedtime + '）予測が ' + afterBed + 'mg（50mg以上）になり、睡眠への影響が大きいです。';
+        } else if (afterBed >= SLEEP_WARN_THRESHOLD_MG) {
+          el.simPreviewPanel.classList.add('preview-warn');
+          el.simPreviewNote.textContent = '⚠ 就寝（' + state.settings.bedtime + '）予測が ' + afterBed + 'mg（30mg以上）になり、寝つきに影響する可能性があります。';
+        } else if (afterBed >= CLEAR_THRESHOLD_MG) {
+          el.simPreviewPanel.classList.add('preview-warn');
+          el.simPreviewNote.textContent = '⚡ 就寝（' + state.settings.bedtime + '）予測は ' + afterBed + 'mg です。敏感な方は少し注意しましょう。';
+        } else {
+          el.simPreviewNote.textContent = '✓ 就寝（' + state.settings.bedtime + '）予測は ' + afterBed + 'mg（20mg未満）で、安眠ラインに収まります！';
+        }
+
+        el.simPreviewPanel.classList.add('open');
       }
 
       // 描画: チェーンタブ・サイズピル・メニューカード
@@ -2891,14 +3184,12 @@
         }).join('');
       }
 
-      // 描画: 現在サイクルの履歴 & 過去サイクル履歴
+      // 描画: 現在サイクルの履歴
       function renderHistory() {
         var now = new Date();
         var cycleRecords = getCurrentCycleRecords(now);
-        var pastRecords = getPastCycleRecords(now);
         var limits = computeLimits(state.settings);
         el.todayCountBadge.textContent = cycleRecords.length + '件';
-        el.pastCountBadge.textContent = pastRecords.length + '件';
 
         if (cycleRecords.length === 0) {
           el.historyList.innerHTML = '<li class="empty-note">現在サイクル（5:00〜翌4:59）の記録はまだありません。<br>上のメニューをタップしてワンタップで記録できます。</li>';
@@ -2928,108 +3219,6 @@
             '</li>';
           }).join('');
         }
-
-        if (pastRecords.length === 0) {
-          el.pastHistoryList.innerHTML = '<li class="empty-note">前サイクル以前の履歴はまだありません。毎朝5:00に前サイクル分が自動でこちらへ移ります。</li>';
-        } else {
-          el.pastHistoryList.innerHTML = pastRecords.slice(0, 30).map(function (rec) {
-            var cKey = getRecordCycleKey(rec);
-            var shortDate = cKey.slice(5).replace('-', '/');
-            var subParts = [];
-            if (rec.chain) subParts.push(escapeHtml(rec.chain));
-            if (rec.size) subParts.push('サイズ: ' + escapeHtml(rec.size));
-            return '<li class="history-item">' +
-              '<div class="history-left">' +
-                '<span class="history-time tabular">' + escapeHtml(shortDate + ' ' + rec.time) + '</span>' +
-                '<div class="history-info">' +
-                  '<div class="history-title">' + escapeHtml(rec.name) + '</div>' +
-                  '<div class="history-sub">' +
-                    (subParts.length > 0 ? '<span>' + subParts.join(' / ') + '</span>' : '<span>カスタム</span>') +
-                  '</div>' +
-                '</div>' +
-              '</div>' +
-              '<div class="history-right">' +
-                '<span class="history-mg tabular">' + rec.mg + 'mg</span>' +
-                '<button type="button" class="btn-del" data-delete-id="' + escapeHtml(rec.id) + '" aria-label="' + escapeHtml(rec.name) + 'の記録を削除">削除</button>' +
-              '</div>' +
-            '</li>';
-          }).join('');
-        }
-      }
-
-      // 描画: 過去7サイクルの自前SVGバーチャート（毎朝5:00基準）
-      function renderWeeklyChart() {
-        var limits = computeLimits(state.settings);
-        var cycleBase = getCycleDateObj(new Date());
-        var days = [];
-        var totalsByCycle = {};
-
-        for (var i = 0; i < state.records.length; i++) {
-          var r = state.records[i];
-          var cKey = getRecordCycleKey(r);
-          totalsByCycle[cKey] = (totalsByCycle[cKey] || 0) + r.mg;
-        }
-
-        var sum7 = 0;
-        for (var offset = 6; offset >= 0; offset--) {
-          var d = new Date(cycleBase.getFullYear(), cycleBase.getMonth(), cycleBase.getDate() - offset);
-          var key = getDateKey(d);
-          var total = totalsByCycle[key] || 0;
-          sum7 += total;
-          days.push({
-            key: key,
-            label: offset === 0 ? '今日' : (d.getMonth() + 1) + '/' + d.getDate(),
-            isToday: offset === 0,
-            total: total
-          });
-        }
-
-        el.weekAvgBadge.textContent = '7日平均 ' + Math.round(sum7 / 7) + 'mg';
-
-        var maxData = Math.max.apply(null, days.map(function (x) { return x.total; }));
-        var maxY = Math.max(limits.dailyLimit * 1.2, maxData * 1.15, 100);
-        maxY = Math.ceil(maxY / 50) * 50;
-
-        var svgW = 350;
-        var svgH = 182;
-        var padTop = 36;
-        var padBottom = 28;
-        var padLeft = 8;
-        var padRight = 8;
-        var plotW = svgW - padLeft - padRight;
-        var plotH = svgH - padTop - padBottom;
-        var colW = plotW / 7;
-        var barW = 28;
-
-        var limitY = padTop + plotH - (limits.dailyLimit / maxY) * plotH;
-
-        var barsHtml = days.map(function (day, idx) {
-          var cx = padLeft + colW * idx + colW / 2;
-          var x = cx - barW / 2;
-          var h = day.total > 0 ? Math.max(4, (day.total / maxY) * plotH) : 0;
-          var y = padTop + plotH - h;
-          var lv = getWarningLevel(day.total, limits.dailyLimit);
-          var fillColor = day.total === 0 ? '#DCE3EC' : lv.color;
-          var valText = day.total > 0 ? String(day.total) : '0';
-          var valY = Math.max(padTop - 4, y - 5);
-          return '<g>' +
-            '<rect x="' + x.toFixed(1) + '" y="' + (padTop + plotH - 2).toFixed(1) + '" width="' + barW + '" height="2" rx="1" fill="#E5EBF2"/>' +
-            (h > 0 ? '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW + '" height="' + h.toFixed(1) + '" rx="5" fill="' + fillColor + '"/>' : '') +
-            '<text x="' + cx.toFixed(1) + '" y="' + valY.toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + (day.total > limits.dailyLimit ? '#B91C1C' : '#334155') + '">' + valText + '</text>' +
-            '<text x="' + cx.toFixed(1) + '" y="' + (svgH - 8) + '" text-anchor="middle" font-size="11" font-weight="' + (day.isToday ? '700' : '400') + '" fill="' + (day.isToday ? '#1B365D' : '#64748B') + '">' + escapeHtml(day.label) + '</text>' +
-          '</g>';
-        }).join('');
-
-        var svgHtml =
-          '<svg class="chart-svg" viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="過去7日間のカフェイン摂取量バーチャート">' +
-            '<rect x="' + padLeft + '" y="4" width="84" height="16" rx="5" fill="#1B365D" opacity="0.92"/>' +
-            '<text x="' + (padLeft + 42) + '" y="15" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">上限 ' + limits.dailyLimit + 'mg</text>' +
-            '<line x1="' + padLeft + '" y1="' + (padTop + plotH) + '" x2="' + (svgW - padRight) + '" y2="' + (padTop + plotH) + '" stroke="#CBD5E1" stroke-width="1"/>' +
-            '<line x1="' + padLeft + '" y1="' + limitY.toFixed(1) + '" x2="' + (svgW - padRight) + '" y2="' + limitY.toFixed(1) + '" stroke="#1B365D" stroke-width="1.4" stroke-dasharray="4 3"/>' +
-            barsHtml +
-          '</svg>';
-
-        el.chartContainer.innerHTML = svgHtml;
       }
 
       // 描画: 設定パネル
@@ -3057,13 +3246,48 @@
         renderChainTabs();
         renderSizesAndMenu();
         renderHistory();
-        renderWeeklyChart();
         renderSettingsPanel();
+      }
+
+      function handleDrinkSelection(drinkParams) {
+        if (state.simulationMode) {
+          state.simulatedDrink = drinkParams;
+          renderSimulationPreview();
+          el.simPreviewPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          addRecord(drinkParams);
+        }
       }
 
       // イベント設定
       el.jumpSettingsBtn.addEventListener('click', function () {
         el.settingsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      el.simModeToggle.addEventListener('change', function () {
+        state.simulationMode = el.simModeToggle.checked;
+        if (!state.simulationMode) {
+          state.simulatedDrink = null;
+        }
+        renderSimulationPreview();
+        showToast(
+          state.simulationMode
+            ? '試算モードON：メニューをタップしても記録せず就寝影響を計算します'
+            : '試算モードOFF：タップで即座に記録します',
+          { allowUndo: false }
+        );
+      });
+
+      el.simConfirmRecordBtn.addEventListener('click', function () {
+        if (!state.simulatedDrink) return;
+        var confirmed = state.simulatedDrink;
+        state.simulatedDrink = null;
+        addRecord(confirmed);
+      });
+
+      el.simCloseBtn.addEventListener('click', function () {
+        state.simulatedDrink = null;
+        renderSimulationPreview();
       });
 
       el.chainTabs.addEventListener('click', function (e) {
@@ -3098,7 +3322,7 @@
           var fid = favBtn.getAttribute('data-fav-id');
           var fav = state.favorites.find(function (f) { return f.id === fid; });
           if (fav) {
-            addRecord({
+            handleDrinkSelection({
               chain: fav.chain || 'マイ定番',
               name: fav.name,
               size: '',
@@ -3118,7 +3342,7 @@
         var mgVal = typeof item.mg === 'number' ? item.mg : item.mg[size];
         if (mgVal === null || mgVal === undefined) return;
 
-        addRecord({
+        handleDrinkSelection({
           chain: chain.label,
           name: item.name,
           size: size,
@@ -3127,7 +3351,7 @@
       });
 
       el.addShotBtn.addEventListener('click', function () {
-        addRecord({
+        handleDrinkSelection({
           chain: '追加カスタマイズ',
           name: 'エスプレッソショット追加',
           size: '1ショット',
@@ -3162,7 +3386,7 @@
           return;
         }
 
-        addRecord({
+        handleDrinkSelection({
           chain: chain || '自由入力',
           name: name,
           size: '',
@@ -3227,22 +3451,16 @@
           showToast('現在サイクルにリセット対象の記録はありません', { allowUndo: false });
           return;
         }
-        var ok = window.confirm('現在サイクル（5:00〜翌4:59）の記録 ' + currentRecs.length + '件をリセットしますか？（過去のサイクル履歴や設定は保持されます）');
+        var ok = window.confirm('今日のサイクル（5:00〜翌4:59）の記録 ' + currentRecs.length + '件をリセットしますか？（設定やマイ定番は保持されます）');
         if (!ok) return;
         state.records = state.records.filter(function (r) { return getRecordCycleKey(r) !== currentCycleKey; });
         state.lastAddedRecordId = null;
         saveState();
         renderAll();
-        showToast('現在サイクルの記録をリセットしました', { allowUndo: false });
+        showToast('今日のサイクルの記録をリセットしました', { allowUndo: false });
       });
 
       el.historyList.addEventListener('click', function (e) {
-        var delBtn = e.target.closest('[data-delete-id]');
-        if (!delBtn) return;
-        deleteRecordById(delBtn.getAttribute('data-delete-id'), false);
-      });
-
-      el.pastHistoryList.addEventListener('click', function (e) {
         var delBtn = e.target.closest('[data-delete-id]');
         if (!delBtn) return;
         deleteRecordById(delBtn.getAttribute('data-delete-id'), false);
@@ -3287,60 +3505,6 @@
         applySettingsChange();
       });
 
-      // JSONエクスポート
-      el.exportJsonBtn.addEventListener('click', function () {
-        var payload = {
-          appName: 'カフェインチェッカー',
-          schemaVersion: '1.0',
-          exportedAt: new Date().toISOString(),
-          settings: state.settings,
-          records: state.records,
-          favorites: state.favorites
-        };
-        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        var d = new Date();
-        a.href = url;
-        a.download = 'caffeine-checker-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.json';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        showToast('JSONバックアップを書き出しました', { allowUndo: false });
-      });
-
-      // JSONインポート
-      el.importJsonBtn.addEventListener('click', function () {
-        el.importFileInput.value = '';
-        el.importFileInput.click();
-      });
-
-      el.importFileInput.addEventListener('change', function (e) {
-        var file = e.target.files && e.target.files[0];
-        if (!file) return;
-        var reader = new FileReader();
-        reader.onload = function () {
-          try {
-            var parsed = JSON.parse(String(reader.result || ''));
-            if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.records)) {
-              throw new Error('Invalid format');
-            }
-            state.settings = sanitizeSettings(parsed.settings);
-            state.records = parsed.records.map(sanitizeRecord).filter(Boolean);
-            state.favorites = Array.isArray(parsed.favorites)
-              ? parsed.favorites.map(sanitizeFavorite).filter(Boolean)
-              : [];
-            saveState();
-            renderAll();
-            showToast('JSONデータを読み込みました（記録 ' + state.records.length + '件）', { allowUndo: false });
-          } catch (err) {
-            showToast('JSONファイルの形式が正しくありません', { warn: true });
-          }
-        };
-        reader.readAsText(file, 'utf-8');
-      });
-
       // 全データリセット
       el.resetAllBtn.addEventListener('click', function () {
         var ok = window.confirm('すべての摂取履歴・マイ定番・設定を初期状態にリセットしますか？');
@@ -3348,6 +3512,7 @@
         state.settings = Object.assign({}, DEFAULT_SETTINGS);
         state.records = [];
         state.favorites = [];
+        state.simulatedDrink = null;
         state.lastAddedRecordId = null;
         try {
           localStorage.removeItem(STORAGE_KEY);
