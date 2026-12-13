@@ -229,6 +229,7 @@
       gap: 11px;
       padding: 10px 11px;
       margin-bottom: 13px;
+      height: 138px;
       border-radius: var(--radius-md);
       background: #F8FAFC;
       border: 1.5px solid var(--border-light);
@@ -336,26 +337,37 @@
       background: #FFFFFF;
       border: 1px solid rgba(27, 54, 93, 0.12);
       border-radius: 11px;
-      padding: 8px 10px;
-      font-size: 12.5px;
+      padding: 7px 10px;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-main);
-      line-height: 1.45;
+      line-height: 1.42;
       box-shadow: 0 1px 3px rgba(27, 54, 93, 0.05);
       word-break: break-word;
+    }
+
+    .char-speech-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      width: 100%;
     }
 
     .char-bubble::before {
       content: '';
       position: absolute;
       left: -6px;
-      top: 14px;
+      top: 50%;
       width: 10px;
       height: 10px;
       background: #FFFFFF;
       border-left: 1px solid rgba(27, 54, 93, 0.12);
       border-bottom: 1px solid rgba(27, 54, 93, 0.12);
-      transform: rotate(45deg);
+      transform: translateY(-50%) rotate(45deg);
     }
 
     .dashboard-card.level-safe {
@@ -1555,7 +1567,9 @@
           <div class="char-header-row">
             <span class="char-mode-badge" id="charModeBadge">☀ おめざ・準備中</span>
           </div>
-          <div class="char-bubble" id="charSpeech" role="status">おはよさん！まだエンジン温め中やな。コーヒー1杯いっとく？</div>
+          <div class="char-bubble">
+            <span class="char-speech-text" id="charSpeech" role="status">おはよさん！まだエンジン温め中やな。コーヒー1杯いっとく？</span>
+          </div>
         </div>
       </div>
 
