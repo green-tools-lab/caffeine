@@ -180,6 +180,253 @@
       background: rgba(255, 255, 255, 0.26);
     }
 
+    /* メイン2タブバー（記録 / 確認） */
+    .main-tab-bar-wrap {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px max(14px, env(safe-area-inset-left)) 8px max(14px, env(safe-area-inset-right));
+      position: sticky;
+      top: calc(60px + env(safe-area-inset-top));
+      z-index: 35;
+      box-shadow: 0 2px 6px rgba(16, 36, 62, 0.05);
+    }
+
+    .main-tab-bar {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #EDF2F7;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .main-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .main-tab-btn.active {
+      background: var(--navy-800);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(27, 54, 93, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* 本日ドリンクアイコン横並びストリップ（確認タブ・キャラ直下） */
+    .drink-strip-box {
+      margin-bottom: 12px;
+      padding: 9px 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    .drink-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .drink-strip-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .drink-strip-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .drink-chip {
+      flex: 0 0 auto;
+      width: 74px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 11px;
+      padding: 6px 5px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 3px;
+      box-shadow: 0 1px 3px rgba(27, 54, 93, 0.05);
+    }
+
+    .drink-chip-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .drink-chip-time {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--navy-800);
+      line-height: 1.1;
+    }
+
+    .drink-chip-name {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-main);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+
+    .drink-chip-mg {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--green-600);
+      line-height: 1.1;
+    }
+
+    .drink-strip-empty {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 6px 4px;
+      width: 100%;
+    }
+
+    /* 記録タブ内：残存計算コンパクトカード */
+    .record-calc-card {
+      background: linear-gradient(135deg, #F4F9F5 0%, #F7F9FC 100%);
+      border: 1.5px solid var(--border-light);
+    }
+
+    .record-calc-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy-800);
+      flex-wrap: wrap;
+    }
+
+    .record-calc-nums {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .record-calc-pill {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
+      color: var(--navy-800);
+    }
+
+    /* プロフィール＆設定モーダル（ポップアップ専用） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 36, 62, 0.56);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 440px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 14px 36px rgba(16, 36, 62, 0.34);
+      border: 1px solid var(--border-light);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy-800);
+    }
+
+    .modal-close-x {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      background: #F8FAFC;
+      color: var(--navy-800);
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-footer-close {
+      margin-top: 8px;
+      width: 100%;
+      background: var(--navy-800);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
     /* メインコンテナ */
     .main-container {
       max-width: 480px;
@@ -828,62 +1075,61 @@
       color: #C2410C;
     }
 
-    /* 今飲める許容量・門限目安グリッド */
-    .curfew-grid {
+    /* 今飲める許容量カード（全幅・就寝時50mg以下基準） */
+    .allowed-now-card {
       margin-top: 9px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .curfew-card {
       background: #F2FAF2;
       border: 1.5px solid var(--green-border);
       border-radius: var(--radius-md);
-      padding: 9px 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .curfew-card.curfew-stop {
+    .allowed-now-card.allowed-zero {
       background: #FFF7ED;
       border-color: #FDBA74;
     }
 
-    .curfew-card.sim-highlight {
+    .allowed-now-card.sim-highlight {
       box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.25);
     }
 
-    .curfew-label {
-      font-size: 10.5px;
+    .allowed-now-left {
+      min-width: 0;
+    }
+
+    .allowed-now-label {
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-sub);
-      white-space: nowrap;
     }
 
-    .curfew-value {
-      margin-top: 4px;
-      font-size: 17px;
-      font-weight: 700;
-      color: #2E7D32;
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    .curfew-card.curfew-stop .curfew-value {
-      color: #C2410C;
-      font-size: 13.5px;
-    }
-
-    .curfew-sub {
+    .allowed-now-sub {
       margin-top: 2px;
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--text-muted);
-      line-height: 1.25;
     }
 
-    .curfew-card.curfew-stop .curfew-sub {
+    .allowed-now-card.allowed-zero .allowed-now-sub {
       color: #9A3412;
       font-weight: 700;
+    }
+
+    .allowed-now-value {
+      font-size: 19px;
+      font-weight: 700;
+      color: #2E7D32;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .allowed-now-card.allowed-zero .allowed-now-value {
+      color: #C2410C;
+      font-size: 15px;
     }
 
     /* 飲む前シミュレーションモード */
@@ -1694,239 +1940,271 @@
         </div>
       </div>
       <div class="header-actions">
-        <button type="button" class="header-btn" id="jumpSettingsBtn" aria-label="設定パネルへ移動">
+        <button type="button" class="header-btn" id="openSettingsBtn" aria-label="プロフィールと設定を開く" aria-haspopup="dialog">
           <span>⚙ 設定</span>
         </button>
       </div>
     </div>
   </header>
 
+  <nav class="main-tab-bar-wrap" aria-label="メインタブ切り替え">
+    <div class="main-tab-bar" role="tablist">
+      <button type="button" class="main-tab-btn" id="tabBtnRecord" role="tab" aria-selected="false" aria-controls="tabPanelRecord" data-main-tab="record">
+        <span>☕ 記録</span>
+      </button>
+      <button type="button" class="main-tab-btn active" id="tabBtnCheck" role="tab" aria-selected="true" aria-controls="tabPanelCheck" data-main-tab="check">
+        <span>🌙 確認</span>
+      </button>
+    </div>
+  </nav>
+
   <main class="main-container">
-    <!-- 1. ダッシュボード -->
-    <section class="card dashboard-card level-safe" id="dashboardCard" aria-label="今日の就寝逆算ダッシュボード">
-      <div class="char-card mode-morning_calm" id="charCard" aria-label="ねむロースト キャラクター">
-        <button type="button" class="char-avatar-btn" id="charAvatarBtn" title="タップで別セリフを表示" aria-label="キャラクターのセリフを切り替える">
-          <img class="char-avatar-img" id="charAvatarImg" src="" alt="キャラクター表情">
-        </button>
-        <div class="char-body">
-          <div class="char-header-row">
-            <span class="char-mode-badge" id="charModeBadge">☀ おめざ・準備中</span>
+    <!-- 確認タブ -->
+    <div class="tab-panel active" id="tabPanelCheck" role="tabpanel" aria-labelledby="tabBtnCheck">
+      <section class="card dashboard-card level-safe" id="dashboardCard" aria-label="今日の就寝逆算ダッシュボード">
+        <div class="char-card mode-morning_calm" id="charCard" aria-label="ねむロースト キャラクター">
+          <button type="button" class="char-avatar-btn" id="charAvatarBtn" title="タップで別セリフを表示" aria-label="キャラクターのセリフを切り替える">
+            <img class="char-avatar-img" id="charAvatarImg" src="" alt="キャラクター表情">
+          </button>
+          <div class="char-body">
+            <div class="char-header-row">
+              <span class="char-mode-badge" id="charModeBadge">☀ おめざ・準備中</span>
+            </div>
+            <div class="char-bubble">
+              <span class="char-speech-text" id="charSpeech" role="status">おはよう。まだエンジン温め中かな？</span>
+            </div>
           </div>
-          <div class="char-bubble">
-            <span class="char-speech-text" id="charSpeech" role="status">おはよさん！まだエンジン温め中やな。コーヒー1杯いっとく？</span>
+        </div>
+
+        <!-- 本日サイクルで飲んだドリンクのアニメアイコン（左から時系列順） -->
+        <div class="drink-strip-box" id="drinkStripBox" aria-label="今日飲んだドリンク一覧">
+          <div class="drink-strip-head">
+            <span>🥤 今日飲んだドリンク（飲んだ順）</span>
+            <span class="tabular" id="drinkStripCount">0杯</span>
+          </div>
+          <div class="drink-strip-scroll" id="drinkStripList"></div>
+        </div>
+
+        <div class="dash-top-row">
+          <span class="sleep-level-pill" id="sleepLevelPill">✓ 安眠・影響小</span>
+          <span class="dash-basis" id="basisBadge">EFSA基準: 体重65.0kg × 5.7mg</span>
+        </div>
+
+        <div class="metrics-3col" aria-label="主要3指標（現在残存・本日摂取・1日上限）">
+          <div class="metric-box metric-primary" id="topRemainBox">
+            <span class="metric-label">現在の残存量</span>
+            <div class="metric-num-row tabular">
+              <span class="metric-val" id="topCurrentRemainMg">0</span>
+              <span class="metric-unit">mg</span>
+            </div>
+            <span class="metric-sub tabular" id="topRemainSub">就寝時 0mg</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">本日の摂取量</span>
+            <div class="metric-num-row tabular">
+              <span class="metric-val" id="todayTotalMg">0</span>
+              <span class="metric-unit">mg</span>
+            </div>
+            <span class="metric-sub tabular" id="percentLabel">上限比 0%</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">1日の上限量</span>
+            <div class="metric-num-row tabular">
+              <span class="metric-val" id="dailyLimitMg">371</span>
+              <span class="metric-unit">mg</span>
+            </div>
+            <span class="metric-sub tabular" id="remainingPill">残り 371mg</span>
           </div>
         </div>
-      </div>
 
-      <div class="dash-top-row">
-        <span class="sleep-level-pill" id="sleepLevelPill">✓ 安眠・影響小</span>
-        <span class="dash-basis" id="basisBadge">EFSA基準: 体重65.0kg × 5.7mg</span>
-      </div>
-
-      <div class="metrics-3col" aria-label="主要3指標（現在残存・本日摂取・1日上限）">
-        <div class="metric-box metric-primary" id="topRemainBox">
-          <span class="metric-label">現在の残存量</span>
-          <div class="metric-num-row tabular">
-            <span class="metric-val" id="topCurrentRemainMg">0</span>
-            <span class="metric-unit">mg</span>
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span class="progress-head-status" id="sleepImpactLabel">睡眠への影響：穏やか</span>
+            <span class="tabular" id="sleepGaugeRatioLabel">残存目安 0 / 50mg</span>
           </div>
-          <span class="metric-sub tabular" id="topRemainSub">就寝予測 0mg</span>
-        </div>
-        <div class="metric-box">
-          <span class="metric-label">本日の摂取量</span>
-          <div class="metric-num-row tabular">
-            <span class="metric-val" id="todayTotalMg">0</span>
-            <span class="metric-unit">mg</span>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+            <span class="progress-tick" style="left:40%;" aria-hidden="true"></span>
+            <span class="progress-tick" style="left:60%;" aria-hidden="true"></span>
+            <div class="progress-fill" id="progressFill"></div>
           </div>
-          <span class="metric-sub tabular" id="percentLabel">上限比 0%</span>
-        </div>
-        <div class="metric-box">
-          <span class="metric-label">1日の上限量</span>
-          <div class="metric-num-row tabular">
-            <span class="metric-val" id="dailyLimitMg">371</span>
-            <span class="metric-unit">mg</span>
+          <div class="progress-markers tabular">
+            <span>0mg 安眠</span>
+            <span>20mg 目安</span>
+            <span>30mg やや多め</span>
+            <span>50mg超 警告</span>
           </div>
-          <span class="metric-sub tabular" id="remainingPill">残り 371mg</span>
         </div>
-      </div>
 
-      <div class="progress-wrap">
-        <div class="progress-head">
-          <span class="progress-head-status" id="sleepImpactLabel">睡眠への影響：穏やか</span>
-          <span class="tabular" id="sleepGaugeRatioLabel">残存目安 0 / 50mg</span>
+        <div class="status-banner level-safe" id="statusBanner" role="status">
+          <span class="status-icon" id="statusIcon" aria-hidden="true">✓</span>
+          <span id="statusMessage">就寝時の推定残存量は50mg以下で安心ラインです。</span>
         </div>
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
-          <span class="progress-tick" style="left:40%;" aria-hidden="true"></span>
-          <span class="progress-tick" style="left:60%;" aria-hidden="true"></span>
-          <div class="progress-fill" id="progressFill"></div>
+
+        <div class="single-alert-banner" id="singleAlertBanner" role="alert">
+          <span aria-hidden="true">⚠</span>
+          <span id="singleAlertText"></span>
         </div>
-        <div class="progress-markers tabular">
-          <span>0mg 安眠</span>
-          <span>20mg 注意</span>
-          <span>30mg 警戒</span>
-          <span>50mg+ 影響大</span>
+
+        <div class="sim-box">
+          <div class="sim-grid">
+            <div class="sim-item" id="currentSimCard">
+              <div class="sim-item-label">
+                <span>現在残存(推定)</span>
+                <span class="tabular" id="halfLifeBadge">半減期 5h</span>
+              </div>
+              <div class="sim-item-value tabular"><span id="currentRemainMg">0</span> <span style="font-size:12px;font-weight:700;">mg</span></div>
+              <div class="sim-item-sub" id="currentTimeSub">現在時刻基準</div>
+            </div>
+            <div class="sim-item" id="bedtimeSimCard">
+              <div class="sim-item-label">
+                <span>就寝時残存(推定)</span>
+                <span class="tabular" id="bedtimeLabel">23:00</span>
+              </div>
+              <div class="sim-item-value tabular"><span id="bedtimeRemainMg">0</span> <span style="font-size:12px;font-weight:700;">mg</span></div>
+              <div class="sim-item-sub" id="bedtimeStatusSub">50mg以下（安心ライン）</div>
+            </div>
+          </div>
+
+          <div class="allowed-now-card" id="allowedNowCard" aria-label="今飲める許容量">
+            <div class="allowed-now-left">
+              <div class="allowed-now-label">☕ 今飲める許容量（就寝時50mg以下基準）</div>
+              <div class="allowed-now-sub" id="allowedNowSub">就寝時50mg以下に収まる逆算目安</div>
+            </div>
+            <div class="allowed-now-value tabular" id="allowedNowValue">0 mg</div>
+          </div>
+
+          <div class="clear-time-card" id="clearTimeCard">
+            <div class="clear-time-left">
+              <div class="clear-time-label">🌙 20mg未満の目安（寝つきやすい時刻）</div>
+              <div class="clear-time-sub" id="clearTimeSub">現在すでに20mg未満です</div>
+            </div>
+            <div class="clear-time-value tabular" id="clearTimeValue">20mg未満</div>
+          </div>
+
+          <div class="sleep-alert" id="sleepAlert" role="alert"></div>
         </div>
-      </div>
+      </section>
+    </div>
 
-      <div class="status-banner level-safe" id="statusBanner" role="status">
-        <span class="status-icon" id="statusIcon" aria-hidden="true">●</span>
-        <span id="statusMessage">安全圏です。無理のないペースで楽しめます。</span>
-      </div>
+    <!-- 記録タブ -->
+    <div class="tab-panel" id="tabPanelRecord" role="tabpanel" aria-labelledby="tabBtnRecord">
+      <!-- 1. ワンタップ記録エリア -->
+      <section class="card" aria-label="定番メニューワンタップ記録">
+        <div class="section-head">
+          <h2 class="section-title">☕ ワンタップ記録</h2>
+          <span class="section-badge tabular" id="singleLimitHint">1回目安 195mg</span>
+        </div>
 
-      <div class="single-alert-banner" id="singleAlertBanner" role="alert">
-        <span aria-hidden="true">⚠</span>
-        <span id="singleAlertText"></span>
-      </div>
+        <div class="sim-mode-bar" id="simModeBar">
+          <label class="sim-mode-label" for="simModeToggle">
+            <input type="checkbox" id="simModeToggle" class="toggle-checkbox">
+            <span>🔍 飲む前にシミュレーション（記録せず試算）</span>
+          </label>
+          <span class="sim-mode-badge" id="simModeBadge">OFF</span>
+        </div>
 
-      <div class="sim-box">
-        <div class="sim-action-row">
-          <button type="button" class="btn-calc-remain" id="calcRemainBtn">
-            <span aria-hidden="true">⚡</span>
-            <span>今の体内残存量を計算</span>
+        <div class="sim-preview-panel" id="simPreviewPanel" role="region" aria-label="飲む前シミュレーション結果">
+          <div class="sim-preview-head">
+            <div class="sim-preview-title" id="simPreviewTitle">もし今これを飲んだら</div>
+            <span class="sim-preview-mg tabular" id="simPreviewMg">+0mg</span>
+          </div>
+          <div class="sim-preview-rows tabular">
+            <div class="sim-preview-cell">
+              <div class="sim-preview-cell-label">現在残存（試算）</div>
+              <div class="sim-preview-cell-val" id="simPreviewNow">0mg → 0mg</div>
+            </div>
+            <div class="sim-preview-cell">
+              <div class="sim-preview-cell-label" id="simPreviewBedLabel">就寝(23:00)予測</div>
+              <div class="sim-preview-cell-val" id="simPreviewBed">0mg → 0mg</div>
+            </div>
+            <div class="sim-preview-cell full">
+              <span class="sim-preview-cell-label">🌙 20mg未満になる目安</span>
+              <span class="sim-preview-cell-val" id="simPreviewClear">現在 20mg未満</span>
+            </div>
+          </div>
+          <div class="sim-preview-note" id="simPreviewNote"></div>
+          <div class="sim-preview-actions">
+            <button type="button" class="btn-primary" id="simConfirmRecordBtn">✓ このドリンクを記録する</button>
+            <button type="button" class="btn-sim-close" id="simCloseBtn">閉じる</button>
+          </div>
+        </div>
+
+        <div class="chain-tabs-scroll" id="chainTabs" role="tablist" aria-label="チェーン選択"></div>
+
+        <div class="size-row" id="sizeRow" role="group" aria-label="サイズ選択"></div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+
+        <div class="sub-actions">
+          <button type="button" class="btn-shot" id="addShotBtn">
+            <span>＋ ショット追加 (+80mg)</span>
+          </button>
+          <button type="button" class="btn-toggle-custom" id="toggleCustomFormBtn" aria-expanded="false">
+            <span>✎ 自由入力 / マイ定番</span>
           </button>
         </div>
-        <div class="sim-grid">
-          <div class="sim-item" id="currentSimCard">
-            <div class="sim-item-label">
-              <span>現在残存(推定)</span>
-              <span class="tabular" id="halfLifeBadge">半減期 5h</span>
+
+        <form class="custom-form-box" id="customForm" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="customChain">チェーン / お店（任意）</label>
+              <input type="text" id="customChain" class="form-input" placeholder="例: ドトール / 自宅" maxlength="30">
             </div>
-            <div class="sim-item-value tabular"><span id="currentRemainMg">0</span> <span style="font-size:12px;font-weight:700;">mg</span></div>
-            <div class="sim-item-sub" id="currentTimeSub">現在時刻基準</div>
-          </div>
-          <div class="sim-item" id="bedtimeSimCard">
-            <div class="sim-item-label">
-              <span>就寝時残存(推定)</span>
-              <span class="tabular" id="bedtimeLabel">23:00</span>
+            <div class="form-field">
+              <label class="form-label" for="customTime">摂取時刻</label>
+              <input type="time" id="customTime" class="form-input">
             </div>
-            <div class="sim-item-value tabular"><span id="bedtimeRemainMg">0</span> <span style="font-size:12px;font-weight:700;">mg</span></div>
-            <div class="sim-item-sub" id="bedtimeStatusSub">睡眠影響の目安: 30mg未満</div>
+            <div class="form-field">
+              <label class="form-label" for="customName">飲料名（必須）</label>
+              <input type="text" id="customName" class="form-input" placeholder="例: アイスラテ" maxlength="40" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="customMg">カフェイン量 (mg)</label>
+              <input type="number" id="customMg" class="form-input" placeholder="例: 120" min="0" max="2000" step="1" inputmode="numeric" required>
+            </div>
+          </div>
+          <div class="form-btn-row">
+            <button type="submit" class="btn-primary">この内容で記録</button>
+            <button type="button" class="btn-secondary" id="saveFavoriteBtn">★ マイ定番に登録</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2. 今の体内残存量を計算 -->
+      <section class="card record-calc-card" aria-label="現在の体内残存量計算">
+        <div class="record-calc-summary">
+          <span>⚡ 現在の残存チェック</span>
+          <div class="record-calc-nums tabular">
+            <span class="record-calc-pill">現在 <strong id="recordQuickRemain">0</strong>mg</span>
+            <span class="record-calc-pill">就寝時 <strong id="recordQuickBedtime">0</strong>mg</span>
           </div>
         </div>
-        <div class="curfew-grid" aria-label="就寝逆算リミットと門限目安">
-          <div class="curfew-card" id="allowedNowCard">
-            <div class="curfew-label">☕ 今飲める許容量</div>
-            <div class="curfew-value tabular" id="allowedNowValue">0 mg</div>
-            <div class="curfew-sub" id="allowedNowSub">就寝時20mg未満の逆算</div>
-          </div>
-          <div class="curfew-card" id="curfewTimeCard">
-            <div class="curfew-label">⏰ コーヒー門限目安</div>
-            <div class="curfew-value tabular" id="curfewTimeValue">10:04頃</div>
-            <div class="curfew-sub" id="curfewTimeSub">1杯(120mg)基準</div>
-          </div>
-        </div>
-        <div class="clear-time-card" id="clearTimeCard">
-          <div class="clear-time-left">
-            <div class="clear-time-label">🌙 20mg未満の目安（寝つきやすい時刻）</div>
-            <div class="clear-time-sub" id="clearTimeSub">現在すでに20mg未満です</div>
-          </div>
-          <div class="clear-time-value tabular" id="clearTimeValue">20mg未満</div>
-        </div>
-        <div class="sleep-alert" id="sleepAlert" role="alert">
-          🌙 就寝時刻時点の推定残存量が30mg以上です。入眠しにくくなったり、睡眠の質が低下する可能性があります。
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. ワンタップ記録エリア -->
-    <section class="card" aria-label="定番メニューワンタップ記録">
-      <div class="section-head">
-        <h2 class="section-title">☕ ワンタップ記録</h2>
-        <span class="section-badge tabular" id="singleLimitHint">1回目安 195mg</span>
-      </div>
-
-      <div class="sim-mode-bar" id="simModeBar">
-        <label class="sim-mode-label" for="simModeToggle">
-          <input type="checkbox" id="simModeToggle" class="toggle-checkbox">
-          <span>🔍 飲む前にシミュレーション（記録せず試算）</span>
-        </label>
-        <span class="sim-mode-badge" id="simModeBadge">OFF</span>
-      </div>
-
-      <div class="sim-preview-panel" id="simPreviewPanel" role="region" aria-label="飲む前シミュレーション結果">
-        <div class="sim-preview-head">
-          <div class="sim-preview-title" id="simPreviewTitle">もし今これを飲んだら</div>
-          <span class="sim-preview-mg tabular" id="simPreviewMg">+0mg</span>
-        </div>
-        <div class="sim-preview-rows tabular">
-          <div class="sim-preview-cell">
-            <div class="sim-preview-cell-label">現在残存（試算）</div>
-            <div class="sim-preview-cell-val" id="simPreviewNow">0mg → 0mg</div>
-          </div>
-          <div class="sim-preview-cell">
-            <div class="sim-preview-cell-label" id="simPreviewBedLabel">就寝(23:00)予測</div>
-            <div class="sim-preview-cell-val" id="simPreviewBed">0mg → 0mg</div>
-          </div>
-          <div class="sim-preview-cell full">
-            <span class="sim-preview-cell-label">🌙 20mg未満になる目安</span>
-            <span class="sim-preview-cell-val" id="simPreviewClear">現在 20mg未満</span>
-          </div>
-        </div>
-        <div class="sim-preview-note" id="simPreviewNote"></div>
-        <div class="sim-preview-actions">
-          <button type="button" class="btn-primary" id="simConfirmRecordBtn">✓ このドリンクを記録する</button>
-          <button type="button" class="btn-sim-close" id="simCloseBtn">閉じる</button>
-        </div>
-      </div>
-
-      <div class="chain-tabs-scroll" id="chainTabs" role="tablist" aria-label="チェーン選択"></div>
-
-      <div class="size-row" id="sizeRow" role="group" aria-label="サイズ選択"></div>
-
-      <div class="menu-grid" id="menuGrid"></div>
-
-      <div class="sub-actions">
-        <button type="button" class="btn-shot" id="addShotBtn">
-          <span>＋ ショット追加 (+80mg)</span>
+        <button type="button" class="btn-calc-remain" id="calcRemainBtn">
+          <span aria-hidden="true">⚡</span>
+          <span>今の体内残存量を計算</span>
         </button>
-        <button type="button" class="btn-toggle-custom" id="toggleCustomFormBtn" aria-expanded="false">
-          <span>✎ 自由入力 / マイ定番</span>
-        </button>
-      </div>
+      </section>
 
-      <form class="custom-form-box" id="customForm" novalidate>
-        <div class="form-grid">
-          <div class="form-field">
-            <label class="form-label" for="customChain">チェーン / お店（任意）</label>
-            <input type="text" id="customChain" class="form-input" placeholder="例: ドトール / 自宅" maxlength="30">
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="customTime">摂取時刻</label>
-            <input type="time" id="customTime" class="form-input">
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="customName">飲料名（必須）</label>
-            <input type="text" id="customName" class="form-input" placeholder="例: アイスラテ" maxlength="40" required>
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="customMg">カフェイン量 (mg)</label>
-            <input type="number" id="customMg" class="form-input" placeholder="例: 120" min="0" max="2000" step="1" inputmode="numeric" required>
+      <!-- 3. 本日サイクルの摂取履歴 -->
+      <section class="card" aria-label="現在サイクルの摂取履歴">
+        <div class="section-head">
+          <h2 class="section-title">📋 今日の履歴（5:00〜翌4:59）</h2>
+          <div class="section-head-right">
+            <span class="section-badge tabular" id="todayCountBadge">0件</span>
+            <button type="button" class="btn-cycle-reset" id="resetCycleBtn">今すぐリセット</button>
           </div>
         </div>
-        <div class="form-btn-row">
-          <button type="submit" class="btn-primary">この内容で記録</button>
-          <button type="button" class="btn-secondary" id="saveFavoriteBtn">★ マイ定番に登録</button>
-        </div>
-      </form>
-    </section>
+        <ul class="history-list" id="historyList"></ul>
+      </section>
+    </div>
+  </main>
 
-    <!-- 3. 今日の摂取履歴 -->
-    <section class="card" aria-label="現在サイクルの摂取履歴">
-      <div class="section-head">
-        <h2 class="section-title">📋 今日の履歴（5:00〜翌4:59）</h2>
-        <div class="section-head-right">
-          <span class="section-badge tabular" id="todayCountBadge">0件</span>
-          <button type="button" class="btn-cycle-reset" id="resetCycleBtn">今すぐリセット</button>
-        </div>
-      </div>
-      <ul class="history-list" id="historyList"></ul>
-    </section>
-
-    <!-- 4. プロフィール＆設定パネル -->
-    <section class="card" id="settingsSection" aria-label="プロフィールと設定">
-      <div class="section-head">
-        <h2 class="section-title">⚙ プロフィール＆設定</h2>
-        <span class="section-badge">自動保存</span>
+  <!-- プロフィール＆設定モーダル（ポップアップ専用） -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 class="modal-title" id="settingsModalTitle">⚙ プロフィール＆設定</h2>
+        <button type="button" class="modal-close-x" id="closeSettingsXBtn" aria-label="設定を閉じる">×</button>
       </div>
 
       <div class="setting-group">
@@ -1973,9 +2251,11 @@
         <p class="disclaimer-note">
           ※ カフェイン含有量は各社公表値・一般的目安に基づきます。体調や薬の服用状況により適量には個人差があります。データは端末のブラウザ内（localStorage）のみに保存され、外部送信されません。
         </p>
+
+        <button type="button" class="modal-footer-close" id="closeSettingsBtn">閉じる</button>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 
   <!-- トースト通知 -->
   <div class="toast" id="toast" role="status" aria-live="polite">
@@ -1990,9 +2270,18 @@
       var STORAGE_KEY = 'caffeine_checker_data_v1';
       var CYCLE_RESET_HOUR = 5;
       var REMAIN_WINDOW_HOURS = 36;
-      var SLEEP_WARN_THRESHOLD_MG = 30;
+      var SLEEP_WARN_THRESHOLD_MG = 50;
       var CLEAR_THRESHOLD_MG = 20;
-      var STANDARD_COFFEE_MG = 120;
+
+      // 埋め込みアニメ風ドリンクアイコン（単一HTML完結 Base64 Data URI）
+      var DRINK_ICONS = {
+        hot_coffee: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjkyIiByeD0iMjIiIGZpbGw9IiNGRkY3REYiIHN0cm9rZT0iI0YzREZBQSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjQ2IiBjeT0iNzYiIHJ4PSIyMyIgcnk9IjUiIGZpbGw9IiNFQUQ3QjMiLz48cGF0aCBkPSJNMzUgMjggQzMzIDIyLCAzOSAyMCwgMzcgMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0I2OEI2MCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNDcgMjYgQzQ1IDIwLCA1MSAxOCwgNDkgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0I2OEI2MCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNTkgMjggQzU3IDIyLCA2MyAyMCwgNjEgMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0I2OEI2MCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNjQgNDMgQzc0IDQzLCA3NiA1OCwgNjMgNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNEMjYxOCIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik02NCA0NyBDNzAgNDcsIDcxIDU1LCA2MyA1NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGREY5IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNiAzNiBINjYgTDYzIDY2IEM2MiA3MiwgNTcgNzUsIDQ2IDc1IEMzNSA3NSwgMzAgNzIsIDI5IDY2IFoiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzNEMjYxOCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI5IDQ1IEg2NCBMNjIgNjUgQzYxIDcwLCA1NyA3MywgNDYgNzMgQzM1IDczLCAzMSA3MCwgMzAgNjUgWiIgZmlsbD0iI0Y0RURFMiIvPjxwYXRoIGQ9Ik0yOCAzOCBDMjggMzQsIDY0IDM0LCA2NCAzOCBDNjQgNDIsIDI4IDQyLCAyOCAzOCBaIiBmaWxsPSIjNUMzMzE3IiBzdHJva2U9IiMzRDI2MTgiIHN0cm9rZS13aWR0aD0iMi40Ii8+PGVsbGlwc2UgY3g9IjQxIiBjeT0iMzcuNSIgcng9IjgiIHJ5PSIxLjgiIGZpbGw9IiM4QzUzMkEiIG9wYWNpdHk9IjAuNzUiLz48cGF0aCBkPSJNMzMgNDggTDM1IDY2IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjkiLz48L3N2Zz4=',
+        ice_coffee: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjkyIiByeD0iMjIiIGZpbGw9IiNFOUY2RkYiIHN0cm9rZT0iI0JGRTJGOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjQ4IiBjeT0iODAiIHJ4PSIyMCIgcnk9IjQuNSIgZmlsbD0iI0M5RTJGMiIvPjxwYXRoIGQ9Ik01NSAxMiBMNDggMzQiIHN0cm9rZT0iIzJFN0QzMiIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik01NSAxMiBMNDggMzQiIHN0cm9rZT0iIzY2QkI2QSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzAgMzMgTDY2IDMzIEw2MSA3NSBDNjAuNSA3OCwgNTcgODAsIDQ4IDgwIEMzOSA4MCwgMzUuNSA3OCwgMzUgNzUgWiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0QyNjE4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzIgNDIgTDY0IDQyIEw2MCA3NCBDNTkuNSA3Ni41LCA1NiA3OCwgNDggNzggQzQwIDc4LCAzNi41IDc2LjUsIDM2IDc0IFoiIGZpbGw9IiM2RjNFMUUiLz48cGF0aCBkPSJNMzMgNDIgTDYzIDQyIEw2MiA1MSBMMzQgNTEgWiIgZmlsbD0iIzhDNTIyQiIvPjxyZWN0IHg9IjM3IiB5PSI0NSIgd2lkdGg9IjkiIGhlaWdodD0iOSIgcng9IjIiIHRyYW5zZm9ybT0icm90YXRlKC0xMCA0MSA0OSkiIGZpbGw9IiNEOUYwRkYiIHN0cm9rZT0iIzNEMjYxOCIgc3Ryb2tlLXdpZHRoPSIxLjgiIG9wYWNpdHk9IjAuOSIvPjxyZWN0IHg9IjQ5IiB5PSI0NyIgd2lkdGg9IjkiIGhlaWdodD0iOSIgcng9IjIiIHRyYW5zZm9ybT0icm90YXRlKDEyIDUzIDUxKSIgZmlsbD0iI0Q5RjBGRiIgc3Ryb2tlPSIjM0QyNjE4IiBzdHJva2Utd2lkdGg9IjEuOCIgb3BhY2l0eT0iMC45Ii8+PHJlY3QgeD0iNDIiIHk9IjU3IiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiByeD0iMiIgdHJhbnNmb3JtPSJyb3RhdGUoNiA0NiA2MSkiIGZpbGw9IiNEOUYwRkYiIHN0cm9rZT0iIzNEMjYxOCIgc3Ryb2tlLXdpZHRoPSIxLjYiIG9wYWNpdHk9IjAuNzUiLz48cGF0aCBkPSJNMjcgMzMgQzI3IDI4LCA2OSAyOCwgNjkgMzMgQzY5IDM2LCAyNyAzNiwgMjcgMzMgWiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjM0QyNjE4IiBzdHJva2Utd2lkdGg9IjIuNiIvPjxwYXRoIGQ9Ik0zNiA0NiBMMzggNzEiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC42Ii8+PC9zdmc+',
+        latte: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjkyIiByeD0iMjIiIGZpbGw9IiNGRkYxRTYiIHN0cm9rZT0iI0Y0RDNCRCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjQ2IiBjeT0iNzciIHJ4PSIyNCIgcnk9IjUiIGZpbGw9IiNFQkQwQkUiLz48cGF0aCBkPSJNNjQgNDQgQzc0IDQ0LCA3NSA1OCwgNjMgNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNEMjYxOCIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNCAzOCBINjYgTDYyIDY3IEM2MSA3MywgNTUgNzYsIDQ1IDc2IEMzNSA3NiwgMjkgNzMsIDI4IDY3IFoiIGZpbGw9IiNGRkZERjkiIHN0cm9rZT0iIzNEMjYxOCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3IDUyIEg2MyBMNjEgNjYgQzYwIDcxLCA1NSA3NCwgNDUgNzQgQzM1IDc0LCAzMCA3MSwgMjkgNjYgWiIgZmlsbD0iI0Q5QTg3RSIvPjxwYXRoIGQ9Ik0yNiAzOCBDMjYgMzEsIDM1IDI4LCA0NSAyOSBDNTUgMjgsIDY0IDMxLCA2NCAzOCBDNjQgNDMsIDI2IDQzLCAyNiAzOCBaIiBmaWxsPSIjRkZGN0VCIiBzdHJva2U9IiMzRDI2MTgiIHN0cm9rZS13aWR0aD0iMi42Ii8+PHBhdGggZD0iTTQ1IDQxIEM0NSA0MSwgMzkgMzcuNSwgMzkgMzQuOCBDMzkgMzMuMiwgNDAuNCAzMi4yLCA0MiAzMi4yIEM0My40IDMyLjIsIDQ0LjQgMzMsIDQ1IDM0IEM0NS42IDMzLCA0Ni42IDMyLjIsIDQ4IDMyLjIgQzQ5LjYgMzIuMiwgNTEgMzMuMiwgNTEgMzQuOCBDNTEgMzcuNSwgNDUgNDEsIDQ1IDQxIFoiIGZpbGw9IiNCNTc1NEEiLz48Y2lyY2xlIGN4PSI3MSIgY3k9IjI0IiByPSIzIiBmaWxsPSIjRjJCODgwIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSIyNiIgcj0iMi4yIiBmaWxsPSIjRjJCODgwIi8+PC9zdmc+',
+        matcha_tea: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjkyIiByeD0iMjIiIGZpbGw9IiNFQUY4RUMiIHN0cm9rZT0iI0I5RTNCRiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjQ4IiBjeT0iNzciIHJ4PSIyMiIgcnk9IjQuNSIgZmlsbD0iI0M3RTZDQyIvPjxwYXRoIGQ9Ik0yNiAzNyBINzAgTDY2IDY3IEM2NSA3MywgNTkgNzYsIDQ4IDc2IEMzNyA3NiwgMzEgNzMsIDMwIDY3IFoiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzJENEEyRSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI5IDQ4IEg2NyBMNjQuNSA2NiBDNjMuNSA3MSwgNTggNzQsIDQ4IDc0IEMzOCA3NCwgMzIuNSA3MSwgMzEuNSA2NiBaIiBmaWxsPSIjNjhBODVCIi8+PGVsbGlwc2UgY3g9IjQ4IiBjeT0iMzgiIHJ4PSIyMSIgcnk9IjYiIGZpbGw9IiM3RUMyNkUiIHN0cm9rZT0iIzJENEEyRSIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48ZWxsaXBzZSBjeD0iNDQiIGN5PSIzNyIgcng9IjkiIHJ5PSIyLjIiIGZpbGw9IiNCNUU1QTgiIG9wYWNpdHk9IjAuOCIvPjxwYXRoIGQ9Ik00OCA2MyBDNDIgNjEsIDQxIDU0LCA0OCA1MSBDNTUgNTQsIDU0IDYxLCA0OCA2MyBaIiBmaWxsPSIjRUFGOEVDIiBzdHJva2U9IiMyRDRBMkUiIHN0cm9rZS13aWR0aD0iMS44Ii8+PHBhdGggZD0iTTQ4IDUzIEw0OCA2MiIgc3Ryb2tlPSIjMkQ0QTJFIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTY4IDIzIEM2MyAyMywgNjAgMjcsIDYyIDMxIEM2NiAzMiwgNzEgMjgsIDcxIDIzIFoiIGZpbGw9IiM0Q0FGNTAiIHN0cm9rZT0iIzJENEEyRSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48L3N2Zz4=',
+        black_tea: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjkyIiByeD0iMjIiIGZpbGw9IiNGOEVFRjgiIHN0cm9rZT0iI0U1Q0JFNSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjQ2IiBjeT0iNzYiIHJ4PSIyNSIgcnk9IjUuNSIgZmlsbD0iI0UzQ0VFMyIvPjxwYXRoIGQ9Ik0zOCAyNSBDMzYgMjAsIDQyIDE4LCA0MCAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQjY4QTlFIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTUxIDI0IEM0OSAxOSwgNTUgMTcsIDUzIDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNCNjhBOUUiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNjMgNDMgQzczIDQzLCA3NCA1NiwgNjIgNTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRBMkMzQiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjQgMzggSDY1IEw2MSA2NSBDNjAgNzEsIDU0IDc0LCA0NC41IDc0IEMzNSA3NCwgMjkgNzEsIDI4IDY1IFoiIGZpbGw9IiNGRkZERkQiIHN0cm9rZT0iIzRBMkMzQiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGVsbGlwc2UgY3g9IjQ0LjUiIGN5PSIzOSIgcng9IjIwIiByeT0iNS41IiBmaWxsPSIjQzQ1QzI2IiBzdHJva2U9IiM0QTJDM0IiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGVsbGlwc2UgY3g9IjQwIiBjeT0iMzgiIHJ4PSI3IiByeT0iMS44IiBmaWxsPSIjRTg4RDVBIiBvcGFjaXR5PSIwLjc1Ii8+PHBhdGggZD0iTTU0IDM5IEw1OCA1NSIgc3Ryb2tlPSIjNEEyQzNCIiBzdHJva2Utd2lkdGg9IjEuOCIvPjxyZWN0IHg9IjUzIiB5PSI1NCIgd2lkdGg9IjExIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0Y0QTdCOSIgc3Ryb2tlPSIjNEEyQzNCIiBzdHJva2Utd2lkdGg9IjEuOCIvPjwvc3ZnPg==',
+        energy_shot: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjkyIiByeD0iMjIiIGZpbGw9IiNGRkYzRTAiIHN0cm9rZT0iI0ZBRDNBMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjQ4IiBjeT0iODAiIHJ4PSIxOSIgcnk9IjQuNSIgZmlsbD0iI0VFRDJBRCIvPjxyZWN0IHg9IjMxIiB5PSIyMCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjU4IiByeD0iNyIgZmlsbD0iIzFCMzY1RCIgc3Ryb2tlPSIjMTAyNDNFIiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIzMyIgeT0iMjAiIHdpZHRoPSIzMCIgaGVpZ2h0PSI3IiByeD0iMyIgZmlsbD0iI0NCRDVFMSIgc3Ryb2tlPSIjMTAyNDNFIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIzNCIgeT0iMzQiIHdpZHRoPSIyOCIgaGVpZ2h0PSIzMCIgZmlsbD0iIzI2NEE3QSIvPjxwYXRoIGQ9Ik01MSAzNCBMMzkgNTEgSDQ3IEw0NCA2NSBMNTcgNDcgSDQ5IFoiIGZpbGw9IiNGQUNDMTUiIHN0cm9rZT0iIzEwMjQzRSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM2IDI5IEwzNiA3MiIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjM1Ii8+PHBhdGggZD0iTTc0IDI2IEw3NyAyOSBMNzQgMzIgTDcxIDI5IFoiIGZpbGw9IiNGOTczMTYiLz48cGF0aCBkPSJNMjEgMzQgTDIzLjUgMzYuNSBMMjEgMzkgTDE4LjUgMzYuNSBaIiBmaWxsPSIjRkFDQzE1Ii8+PC9zdmc+'
+      };
 
       // 埋め込みキャラクター画像（単一HTML完結 Data URI）
       var CHAR_IMAGES = {
@@ -2009,10 +2298,10 @@
           getLines: function (ctx) {
             return [
               ctx.allowedNowMg > 0
-                ? 'よっしゃ、ええ感じに効いてきたで！今ならあと' + ctx.allowedNowMg + 'mgまで安眠圏内や！'
-                : 'よっしゃ、カフェインええ感じに効いてきたで！こっからは就寝に向けてセーブや！',
-              'バッチリ覚醒中やな！コーヒー門限（' + ctx.curfewTimeStr + '）意識して楽しんでこ〜！',
-              'ええリズム乗ってきたやん！就寝（' + ctx.bedtimeStr + '）予測は今' + ctx.bedtimeRemain + 'mgやで！'
+                ? 'いい感じにシャキッとしてきたね。今ならあと' + ctx.allowedNowMg + 'mgくらいまで飲めそうやで。'
+                : 'いい感じに集中できてるね。今夜の睡眠に向けて、こっからは控えめにしとこか。',
+              '集中モード入れてるやんね。今夜の就寝（' + ctx.bedtimeStr + '）に向けて、いいペースやと思うよ。',
+              'お仕事はかどりそうやね。無理のないペースで楽しんでいこか。'
             ];
           }
         },
@@ -2023,10 +2312,10 @@
           getLines: function (ctx) {
             return [
               ctx.allowedNowMg > 0
-                ? 'おはよさん！今なら' + ctx.allowedNowMg + 'mgまで飲めるで。門限（' + ctx.curfewTimeStr + '）前に1杯いく？'
-                : 'おはよさん！今はノンカフェイン推奨の時間帯やで。白湯でホッとしよか！',
-              'まだエンジン温め中やな〜。飲む前に試算モードで就寝への影響チェックも賢いで！',
-              'そろそろシャキッとしたい時間やな！今夜のねむりのためにもペース配分しとこ〜！'
+                ? 'おはよう。まだエンジン温め中かな？今なら' + ctx.allowedNowMg + 'mgくらいまで大丈夫やで。'
+                : 'おはよう。今日はゆっくり、ノンカフェインで温まるんもええね。',
+              'そろそろスイッチ入れたい時間やね。試算モードで先に確認してみるのも便利やよ。',
+              'まだカフェイン控えめやね。ほっと一息つくタイミングで1杯いれよっか。'
             ];
           }
         },
@@ -2036,33 +2325,33 @@
           alt: '穏やかな笑顔のキャラクター',
           getLines: function (ctx) {
             return [
-              'ええ感じに抜けてきたなぁ〜。就寝（' + ctx.bedtimeStr + '）予測' + ctx.bedtimeRemain + 'mgでぐっすり寝られそうやわ♪',
-              '夜はこれくらい穏やかなんが一番やで。もうノンカフェインでゆっくり休もな〜',
-              'バッチリお休みモードやね〜。今夜はカフェイン気にせんと、ぐっすり寝ぇや♪'
+              'いい感じに落ち着いてきたね。就寝（' + ctx.bedtimeStr + '）の予測も' + ctx.bedtimeRemain + 'mgやし、ゆっくり眠れそうやね。',
+              '夜はこれくらい穏やかなんが一番やね。あとはリラックスして過ごそか。',
+              '就寝予測も50mg以下で安心ラインやよ。あったかいノンカフェインでゆっくり休もね。'
             ];
           }
         },
         night_wired: {
           imageKey: 'night_caution',
-          badge: '⚠ 夜カフェイン覚醒注意',
-          alt: '夜の覚醒を心配するキャラクター',
+          badge: '⚠ 夜カフェイン注意',
+          alt: '夜の睡眠を気遣うキャラクター',
           getLines: function (ctx) {
             return [
-              'ちょ、待って！就寝（' + ctx.bedtimeStr + '）予測' + ctx.bedtimeRemain + 'mgやで！？20mg未満は' + ctx.clearSummaryText + 'やわ！',
-              '夜遅いのに目ぇギンギンやんか！門限（' + ctx.curfewTimeStr + '）過ぎとるし、白湯か麦茶にしとき！',
-              'うわっ、まだカフェイン残っとるやん！今はノンカフェイン推奨やで〜！'
+              'ちょっと遅い時間やから気をつけよか。就寝（' + ctx.bedtimeStr + '）予測が' + ctx.bedtimeRemain + 'mgになりそうやね。',
+              '今夜はカフェイン少し残りそうやね。こっからは白湯か麦茶にしとこか。',
+              '20mg未満になるんは' + ctx.clearSummaryText + 'くらいかな。今夜はもうノンカフェインが安心ちゃう？'
             ];
           }
         },
         overdose: {
           imageKey: 'night_caution',
-          badge: '🚨 上限オーバー・とりすぎ注意',
-          alt: 'カフェインのとりすぎを警告するキャラクター',
+          badge: '🚨 1日上限オーバー',
+          alt: 'カフェインのとりすぎを気遣うキャラクター',
           getLines: function (ctx) {
             return [
-              'あかんあかん、上限オーバーやて！就寝予測も' + ctx.bedtimeRemain + 'mgやし、今日はお水にしとき！',
-              'カフェインとりすぎやで！今夜の睡眠のためにも、こっからは完全ストップや〜！',
-              'ちょっと飲みすぎやで〜！20mg未満は' + ctx.clearSummaryText + 'やし、体休めときなはれ！'
+              '今日はちょっと飲みすぎちゃったかもね。こっからはお水かお茶にしとこか。',
+              '1日の上限を超えてるから、今日はストップしとこね。体もゆっくり休めよ。',
+              '今日はカフェイン十分とれたからね。今夜の睡眠のためにも、あとはノンカフェインにしよか。'
             ];
           }
         }
@@ -2191,6 +2480,7 @@
         settings: Object.assign({}, DEFAULT_SETTINGS),
         records: [],
         favorites: [],
+        activeMainTab: 'check',
         activeChainId: 'starbucks',
         selectedSizes: {},
         simulationMode: false,
@@ -2211,13 +2501,19 @@
       // DOM参照
       var el = {
         headerDateLabel: document.getElementById('headerDateLabel'),
-        jumpSettingsBtn: document.getElementById('jumpSettingsBtn'),
+        openSettingsBtn: document.getElementById('openSettingsBtn'),
+        tabBtnRecord: document.getElementById('tabBtnRecord'),
+        tabBtnCheck: document.getElementById('tabBtnCheck'),
+        tabPanelRecord: document.getElementById('tabPanelRecord'),
+        tabPanelCheck: document.getElementById('tabPanelCheck'),
         dashboardCard: document.getElementById('dashboardCard'),
         charCard: document.getElementById('charCard'),
         charAvatarBtn: document.getElementById('charAvatarBtn'),
         charAvatarImg: document.getElementById('charAvatarImg'),
         charModeBadge: document.getElementById('charModeBadge'),
         charSpeech: document.getElementById('charSpeech'),
+        drinkStripCount: document.getElementById('drinkStripCount'),
+        drinkStripList: document.getElementById('drinkStripList'),
         sleepLevelPill: document.getElementById('sleepLevelPill'),
         basisBadge: document.getElementById('basisBadge'),
         topRemainBox: document.getElementById('topRemainBox'),
@@ -2237,6 +2533,8 @@
         singleAlertBanner: document.getElementById('singleAlertBanner'),
         singleAlertText: document.getElementById('singleAlertText'),
         calcRemainBtn: document.getElementById('calcRemainBtn'),
+        recordQuickRemain: document.getElementById('recordQuickRemain'),
+        recordQuickBedtime: document.getElementById('recordQuickBedtime'),
         currentSimCard: document.getElementById('currentSimCard'),
         halfLifeBadge: document.getElementById('halfLifeBadge'),
         currentRemainMg: document.getElementById('currentRemainMg'),
@@ -2248,9 +2546,6 @@
         allowedNowCard: document.getElementById('allowedNowCard'),
         allowedNowValue: document.getElementById('allowedNowValue'),
         allowedNowSub: document.getElementById('allowedNowSub'),
-        curfewTimeCard: document.getElementById('curfewTimeCard'),
-        curfewTimeValue: document.getElementById('curfewTimeValue'),
-        curfewTimeSub: document.getElementById('curfewTimeSub'),
         clearTimeCard: document.getElementById('clearTimeCard'),
         clearTimeValue: document.getElementById('clearTimeValue'),
         clearTimeSub: document.getElementById('clearTimeSub'),
@@ -2283,7 +2578,9 @@
         todayCountBadge: document.getElementById('todayCountBadge'),
         resetCycleBtn: document.getElementById('resetCycleBtn'),
         historyList: document.getElementById('historyList'),
-        settingsSection: document.getElementById('settingsSection'),
+        settingsModal: document.getElementById('settingsModal'),
+        closeSettingsXBtn: document.getElementById('closeSettingsXBtn'),
+        closeSettingsBtn: document.getElementById('closeSettingsBtn'),
         settingCategory: document.getElementById('settingCategory'),
         settingWeight: document.getElementById('settingWeight'),
         settingBedtime: document.getElementById('settingBedtime'),
@@ -2449,46 +2746,46 @@
         };
       }
 
-      // 睡眠影響を最重視した4段階レベル判定（現在残存・就寝時予測・1日上限超過）
+      // 睡眠影響を最重視した4段階レベル判定（就寝時50mg以下は警告なし・50mg超または1日上限超過で警告）
       function getSleepImpactLevel(currentRemain, bedtimeRemain, todayTotal, dailyLimit, bedtimeStr) {
         var isOverDaily = todayTotal > dailyLimit;
-        var peakRemain = Math.max(currentRemain, bedtimeRemain);
+        var isSleepWarn = bedtimeRemain > SLEEP_WARN_THRESHOLD_MG;
 
-        if (isOverDaily || currentRemain >= 50 || bedtimeRemain >= 50) {
+        if (isOverDaily || isSleepWarn) {
           return {
             key: 'danger',
             className: 'level-danger',
             icon: '🚨',
-            pillText: isOverDaily ? '🚨 上限超過・影響大' : '🚨 睡眠影響大',
-            shortLabel: isOverDaily ? '睡眠への影響：大（1日上限超過）' : '睡眠への影響：大（50mg以上）',
+            pillText: isOverDaily ? '🚨 1日上限超過' : '🚨 就寝時50mg超',
+            shortLabel: isOverDaily ? '睡眠への影響：大（1日上限超過）' : '睡眠への影響：大（就寝時50mg超）',
             color: '#DC2626',
             message: isOverDaily
-              ? '過剰摂取警告：1日の上限目安（' + dailyLimit + 'mg）を超えています！睡眠にも大きく影響するため、これ以上の摂取は控えましょう。'
-              : '睡眠影響大：現在残存 ' + currentRemain + 'mg ／ 就寝（' + bedtimeStr + '）予測 ' + bedtimeRemain + 'mg。50mg以上のため、以降はノンカフェインをおすすめします。'
+              ? '1日の上限目安（' + dailyLimit + 'mg）を超えています。今夜の睡眠のためにも、ここからはノンカフェインにしましょう。'
+              : '就寝目標（' + bedtimeStr + '）時点の推定残存が ' + bedtimeRemain + 'mg（50mg超）です。ここからはノンカフェインが安心です。'
           };
         }
 
-        if (peakRemain >= 30) {
+        if (bedtimeRemain > 30 || currentRemain >= 120) {
           return {
             key: 'warning',
             className: 'level-warning',
-            icon: '⚠',
-            pillText: '⚠ 睡眠警戒',
-            shortLabel: '睡眠への影響：警戒（30〜49mg）',
+            icon: '●',
+            pillText: '● やや多め（50mg以下）',
+            shortLabel: '睡眠への影響：やや多め（50mg以下）',
             color: '#EA580C',
-            message: '睡眠警戒：残存カフェインが30mg以上（現在 ' + currentRemain + 'mg ／ 就寝予測 ' + bedtimeRemain + 'mg）です。寝つきに影響しやすいため追加摂取に注意しましょう。'
+            message: '就寝（' + bedtimeStr + '）時点の予測は ' + bedtimeRemain + 'mg（50mg以下）で安心ライン内です。追加摂取はほどほどにしましょう。'
           };
         }
 
-        if (peakRemain >= 20) {
+        if (bedtimeRemain >= 20 || currentRemain >= 50) {
           return {
             key: 'caution',
             className: 'level-caution',
-            icon: '⚡',
-            pillText: '⚡ 睡眠注意（弱）',
-            shortLabel: '睡眠への影響：やや注意（20〜29mg）',
+            icon: '●',
+            pillText: '● 通常稼働中（50mg以下）',
+            shortLabel: '睡眠への影響：通常（就寝時50mg以下）',
             color: '#D97706',
-            message: '睡眠注意（弱）：残存カフェインが20mg以上（現在 ' + currentRemain + 'mg ／ 就寝予測 ' + bedtimeRemain + 'mg）です。就寝前の追加は控えめが安心です。'
+            message: '現在残存は ' + currentRemain + 'mg ですが、就寝（' + bedtimeStr + '）予測は ' + bedtimeRemain + 'mg（50mg以下）で安心ラインです。'
           };
         }
 
@@ -2497,9 +2794,9 @@
           className: 'level-safe',
           icon: '✓',
           pillText: '✓ 安眠・影響小',
-          shortLabel: '睡眠への影響：穏やか（20mg未満）',
+          shortLabel: '睡眠への影響：穏やか（50mg以下）',
           color: '#2E7D32',
-          message: '安眠・影響小：現在残存（' + currentRemain + 'mg）・就寝時予測（' + bedtimeRemain + 'mg）ともに20mg未満で穏やかな状態です。'
+          message: '現在残存 ' + currentRemain + 'mg・就寝（' + bedtimeStr + '）予測 ' + bedtimeRemain + 'mg で、睡眠への影響は小さく安心な状態です。'
         };
       }
 
@@ -2534,7 +2831,7 @@
         return buildCycleTimestamp(cycleKey, bedtimeStr);
       }
 
-      // 今飲めるカフェイン許容量（就寝目標時刻に20mg未満 かつ 1日上限内に収まる最大mg）
+      // 今飲めるカフェイン許容量（就寝目標時刻時点で 50mg 以下 かつ 1日上限内に収まる最大mg）
       function computeAllowedNowInfo(nowMs, bedtimeMs, halfLifeHours, todayTotal, dailyLimit) {
         var remainHours = (bedtimeMs - nowMs) / 3600000;
         var dailyRemaining = Math.max(0, dailyLimit - todayTotal);
@@ -2542,31 +2839,28 @@
           return { allowedMg: 0, sleepAllowedMg: 0, isZero: true, reason: dailyRemaining <= 0 ? '1日上限に到達' : '就寝目標時刻を経過' };
         }
         var bedtimeBaseExact = computeRemainingExactAt(bedtimeMs, halfLifeHours);
-        if (bedtimeBaseExact >= CLEAR_THRESHOLD_MG) {
-          return { allowedMg: 0, sleepAllowedMg: 0, isZero: true, reason: '就寝時予測が20mg以上' };
+        if (bedtimeBaseExact > SLEEP_WARN_THRESHOLD_MG) {
+          return { allowedMg: 0, sleepAllowedMg: 0, isZero: true, reason: '就寝時予測が50mg超' };
         }
-        var sleepAllowed = Math.max(0, Math.floor((CLEAR_THRESHOLD_MG - bedtimeBaseExact) * Math.pow(2, remainHours / halfLifeHours) - 1e-6));
+        var sleepAllowed = Math.max(0, Math.floor((SLEEP_WARN_THRESHOLD_MG - bedtimeBaseExact) * Math.pow(2, remainHours / halfLifeHours)));
         var allowed = Math.min(sleepAllowed, dailyRemaining);
         return {
           allowedMg: allowed,
           sleepAllowedMg: sleepAllowed,
           isZero: allowed <= 0,
-          reason: allowed <= 0 ? '就寝まで時間が短い' : (sleepAllowed > dailyRemaining ? '1日上限の残り枠まで' : '就寝時20mg未満の逆算')
+          reason: allowed <= 0 ? '就寝時50mg以下に到達' : (sleepAllowed > dailyRemaining ? '1日上限の残り枠まで' : '就寝時50mg以下に収まる目安')
         };
       }
 
-      // 今日のコーヒー門限目安（標準1杯 120mg を飲んだ場合に就寝目標時刻で20mg未満になるリミット時刻）
-      function computeCoffeeCurfewInfo(nowMs, bedtimeMs, halfLifeHours) {
-        var neededHours = halfLifeHours * Math.log(STANDARD_COFFEE_MG / CLEAR_THRESHOLD_MG) / Math.LN2;
-        var curfewMs = bedtimeMs - Math.ceil(neededHours * 60) * 60000;
-        var diffMin = Math.round((curfewMs - nowMs) / 60000);
-        var curfewTimeStr = formatTimeHHMM(new Date(curfewMs)) + '頃';
-        return {
-          curfewMs: curfewMs,
-          curfewTimeStr: curfewTimeStr,
-          isPassed: diffMin < 0,
-          diffMinutes: diffMin
-        };
+      // ドリンク名・チェーン名からアニメ風アイコンキーを判定
+      function getDrinkIconKey(rec) {
+        var text = ((rec && rec.name ? rec.name : '') + ' ' + (rec && rec.chain ? rec.chain : '')).toLowerCase();
+        if (/エナジー|栄養|ショット|エスプレッソ|缶コーヒー/.test(text)) return 'energy_shot';
+        if (/抹茶|緑茶|烏龍茶|煎茶|ほうじ茶/.test(text)) return 'matcha_tea';
+        if (/紅茶|アールグレイ/.test(text) || (/ティー/.test(text) && !/抹茶/.test(text))) return 'black_tea';
+        if (/ラテ|ミスト|モカ|マキアート|カプチーノ|ミルク/.test(text)) return 'latte';
+        if (/アイス|コールド|クーラー|フラペ/.test(text)) return 'ice_coffee';
+        return 'hot_coffee';
       }
 
       // 体内残存量が thresholdMg（20mg）を下回る推定時刻を算出（仮想追加レコード対応）
@@ -2628,7 +2922,7 @@
         return 'あと約' + m + '分';
       }
 
-      // 時間帯 × カフェイン量によるキャラクターモード判定
+      // 時間帯 × カフェイン量によるキャラクターモード判定（就寝時50mg超で夜注意）
       function determineCharacterMode(now, todayTotal, dailyLimit, currentRemain, bedtimeRemain, bedtimeMs) {
         // 最優先：1日上限オーバー
         if (todayTotal > dailyLimit) {
@@ -2640,14 +2934,14 @@
         var isEveningOrNight = (hour >= 17 || hour < CYCLE_RESET_HOUR) || (now.getTime() >= sixHoursBeforeBedtime);
 
         if (isEveningOrNight) {
-          if (currentRemain >= SLEEP_WARN_THRESHOLD_MG || bedtimeRemain >= SLEEP_WARN_THRESHOLD_MG) {
+          if (bedtimeRemain > SLEEP_WARN_THRESHOLD_MG) {
             return 'night_wired';
           }
           return 'sleep_calm';
         }
 
         // 活動時間帯（5:00〜16:59 かつ 就寝目標6時間前より前）
-        if (currentRemain >= SLEEP_WARN_THRESHOLD_MG) {
+        if (currentRemain >= 30) {
           return 'shaki';
         }
         return 'morning_calm';
@@ -2867,7 +3161,7 @@
       }
 
       function triggerSimHighlight() {
-        var targets = [el.topRemainBox, el.currentSimCard, el.bedtimeSimCard, el.allowedNowCard, el.curfewTimeCard, el.clearTimeCard];
+        var targets = [el.topRemainBox, el.currentSimCard, el.bedtimeSimCard, el.allowedNowCard, el.clearTimeCard];
         if (state.simHighlightTimer) {
           clearTimeout(state.simHighlightTimer);
           state.simHighlightTimer = null;
@@ -2880,6 +3174,33 @@
             if (node) node.classList.remove('sim-highlight');
           });
         }, 1200);
+      }
+
+      // 描画: 本日サイクルで飲んだドリンクのアニメアイコン（左から時系列順）
+      function renderDrinkStrip(cycleRecordsDesc) {
+        var chronological = cycleRecordsDesc.slice().sort(function (a, b) {
+          if (a.timestamp !== b.timestamp) return a.timestamp - b.timestamp;
+          return a.id < b.id ? -1 : 1;
+        });
+
+        el.drinkStripCount.textContent = chronological.length + '杯';
+        if (chronological.length === 0) {
+          el.drinkStripList.innerHTML = '<div class="drink-strip-empty">まだ今日の記録はありません（記録タブから追加できます）</div>';
+          return;
+        }
+
+        el.drinkStripList.innerHTML = chronological.map(function (rec) {
+          var iconKey = getDrinkIconKey(rec);
+          var iconSrc = DRINK_ICONS[iconKey] || DRINK_ICONS.hot_coffee;
+          var fullLabel = (rec.time ? rec.time + ' ' : '') + (rec.chain ? rec.chain + ' ' : '') + rec.name +
+            (rec.size ? ' (' + rec.size + ')' : '') + ' ' + rec.mg + 'mg';
+          return '<div class="drink-chip" title="' + escapeHtml(fullLabel) + '">' +
+            '<img class="drink-chip-icon" src="' + iconSrc + '" alt="' + escapeHtml(rec.name) + '">' +
+            '<span class="drink-chip-time tabular">' + escapeHtml(rec.time) + '</span>' +
+            '<span class="drink-chip-name">' + escapeHtml(rec.name) + '</span>' +
+            '<span class="drink-chip-mg tabular">' + rec.mg + 'mg</span>' +
+          '</div>';
+        }).join('');
       }
 
       // 描画: ダッシュボード
@@ -2905,12 +3226,16 @@
         var dailyRatio = limits.dailyLimit > 0 ? (todayTotal / limits.dailyLimit) : 0;
         var dailyPercent = Math.round(dailyRatio * 100);
 
-        // 睡眠影響ゲージ幅（0〜50mg基準、上限超過時は100%）
-        var peakRemain = Math.max(currentRemain, bedtimeRemain);
+        // 本日飲んだドリンクのアニメアイコン横並び（左から時系列順）
+        renderDrinkStrip(cycleRecords);
+
+        // 睡眠影響ゲージ幅（就寝時50mg基準＋上限超過時100%）
         var gaugePercent = todayTotal > limits.dailyLimit
           ? 100
-          : Math.min(100, Math.round((peakRemain / 50) * 100));
-        if (peakRemain > 0 && gaugePercent < 4) {
+          : Math.min(100, Math.round((bedtimeRemain / SLEEP_WARN_THRESHOLD_MG) * 100));
+        if (bedtimeRemain === 0 && currentRemain > 0 && todayTotal <= limits.dailyLimit) {
+          gaugePercent = Math.min(36, Math.max(4, Math.round((currentRemain / 150) * 36)));
+        } else if (bedtimeRemain > 0 && gaugePercent < 4) {
           gaugePercent = 4;
         }
 
@@ -2925,6 +3250,8 @@
         el.dailyLimitMg.textContent = String(limits.dailyLimit);
         el.singleLimitHint.textContent = '1回目安 ' + limits.singleLimit + 'mg';
         el.percentLabel.textContent = '上限比 ' + dailyPercent + '%';
+        el.recordQuickRemain.textContent = String(currentRemain);
+        el.recordQuickBedtime.textContent = String(bedtimeRemain);
 
         var remain = limits.dailyLimit - todayTotal;
         if (remain >= 0) {
@@ -2936,7 +3263,7 @@
         }
 
         el.sleepImpactLabel.textContent = sleepLevel.shortLabel;
-        el.sleepGaugeRatioLabel.textContent = '残存目安 ' + peakRemain + ' / 50mg';
+        el.sleepGaugeRatioLabel.textContent = '就寝予測 ' + bedtimeRemain + ' / 50mg';
         el.progressFill.style.width = gaugePercent + '%';
         el.progressTrack.setAttribute('aria-valuenow', String(gaugePercent));
 
@@ -2963,39 +3290,31 @@
         el.bedtimeLabel.textContent = state.settings.bedtime;
         el.bedtimeRemainMg.textContent = String(bedtimeRemain);
 
-        if (bedtimeRemain >= SLEEP_WARN_THRESHOLD_MG) {
+        // 就寝時 50mg 以下は警告アラート枠を一切表示しない（50mg超のみ警告表示）
+        var isSleepWarn = bedtimeRemain > SLEEP_WARN_THRESHOLD_MG;
+        if (isSleepWarn) {
           el.bedtimeSimCard.classList.add('sleep-warn');
-          el.bedtimeStatusSub.textContent = SLEEP_WARN_THRESHOLD_MG + 'mg以上（睡眠注意）';
+          el.bedtimeStatusSub.textContent = '50mg超（睡眠警告）';
           el.sleepAlert.textContent = '🌙 就寝目標（' + state.settings.bedtime + '）時点の推定残存量が ' +
-            bedtimeRemain + 'mg（' + SLEEP_WARN_THRESHOLD_MG + 'mg以上）です。入眠しにくくなったり、睡眠の質が低下する可能性があります。';
+            bedtimeRemain + 'mg（50mg超）です。入眠しにくくなったり、睡眠の質が低下する可能性があります。';
           el.sleepAlert.classList.add('visible');
         } else {
           el.bedtimeSimCard.classList.remove('sleep-warn');
-          el.bedtimeStatusSub.textContent = '睡眠影響の目安: ' + SLEEP_WARN_THRESHOLD_MG + 'mg未満';
+          el.bedtimeStatusSub.textContent = '50mg以下（安心ライン）';
+          el.sleepAlert.textContent = '';
           el.sleepAlert.classList.remove('visible');
         }
 
-        // 今飲める許容量 & 今日のコーヒー門限目安
+        // 今飲める許容量（就寝時50mg以下基準）
         var allowedInfo = computeAllowedNowInfo(nowMs, bedtimeMs, limits.halfLifeHours, todayTotal, limits.dailyLimit);
-        var curfewInfo = computeCoffeeCurfewInfo(nowMs, bedtimeMs, limits.halfLifeHours);
-
         if (allowedInfo.isZero) {
-          el.allowedNowCard.classList.add('curfew-stop');
-          el.allowedNowValue.textContent = 'ノンカフェイン推奨';
-          el.allowedNowSub.textContent = allowedInfo.reason + '（許容 0mg）';
+          el.allowedNowCard.classList.add('allowed-zero');
+          el.allowedNowValue.textContent = '0 mg';
+          el.allowedNowSub.textContent = allowedInfo.reason + '（ノンカフェイン推奨）';
         } else {
-          el.allowedNowCard.classList.remove('curfew-stop');
+          el.allowedNowCard.classList.remove('allowed-zero');
           el.allowedNowValue.textContent = allowedInfo.allowedMg + ' mg';
           el.allowedNowSub.textContent = allowedInfo.reason;
-        }
-
-        el.curfewTimeValue.textContent = curfewInfo.curfewTimeStr;
-        if (curfewInfo.isPassed) {
-          el.curfewTimeCard.classList.add('curfew-stop');
-          el.curfewTimeSub.textContent = '120mg基準・門限経過済';
-        } else {
-          el.curfewTimeCard.classList.remove('curfew-stop');
-          el.curfewTimeSub.textContent = '120mg基準（' + formatDurationJp(curfewInfo.diffMinutes) + '）';
         }
 
         // 20mg未満になる推定時刻の表示
@@ -3008,10 +3327,10 @@
         } else {
           var clearTimeStr = formatClearDateTime(clearInfo.clearMs, now);
           var isAfterBedtime = clearInfo.clearMs > bedtimeMs;
-          el.clearTimeCard.classList.toggle('after-bedtime', isAfterBedtime);
+          el.clearTimeCard.classList.toggle('after-bedtime', isSleepWarn && isAfterBedtime);
           el.clearTimeValue.textContent = clearTimeStr;
           el.clearTimeSub.textContent = formatDurationJp(clearInfo.diffMinutes) + '（就寝' +
-            state.settings.bedtime + (isAfterBedtime ? 'より後 ⚠）' : 'より前 ✓）');
+            state.settings.bedtime + (isAfterBedtime ? 'より後）' : 'より前 ✓）');
           clearSummaryText = clearTimeStr;
         }
 
@@ -3019,11 +3338,10 @@
           triggerSimHighlight();
         }
 
-        // キャラクターカード連動更新（時間帯 × 残存量 × 上限超過 × 睡眠逆算値）
+        // キャラクターカード連動更新（時間帯 × 残存量 × 上限超過 × 北摂弁）
         var charMode = determineCharacterMode(now, todayTotal, limits.dailyLimit, currentRemain, bedtimeRemain, bedtimeMs);
         renderCharacterCard(charMode, {
           allowedNowMg: allowedInfo.allowedMg,
-          curfewTimeStr: curfewInfo.curfewTimeStr,
           bedtimeStr: state.settings.bedtime,
           bedtimeRemain: bedtimeRemain,
           clearSummaryText: clearSummaryText
@@ -3040,7 +3358,7 @@
           bedtimeRemain: bedtimeRemain,
           allowedNowMg: allowedInfo.allowedMg,
           clearSummaryText: clearSummaryText,
-          sleepWarn: bedtimeRemain >= SLEEP_WARN_THRESHOLD_MG,
+          sleepWarn: isSleepWarn,
           charMode: charMode
         };
       }
@@ -3075,7 +3393,9 @@
         var beforeBed = computeRemainingAt(bedtimeMs, limits.halfLifeHours);
         var afterBed = computeRemainingAt(bedtimeMs, limits.halfLifeHours, extraRec);
         var clearInfo = computeClearTimeInfo(nowMs, CLEAR_THRESHOLD_MG, limits.halfLifeHours, extraRec);
-        var clearText = clearInfo.alreadyClear ? '現在 20mg未満' : formatClearDateTime(clearInfo.clearMs, now);
+        var clearText = clearInfo.alreadyClear
+          ? '現在 20mg未満'
+          : formatClearDateTime(clearInfo.clearMs, now) + '（' + formatDurationJp(clearInfo.diffMinutes) + '）';
         var afterTotal = todayTotal + drink.mg;
 
         var titleLabel = (drink.chain ? drink.chain + ' ' : '') + drink.name + (drink.size ? ' (' + drink.size + ')' : '');
@@ -3090,17 +3410,11 @@
         if (afterTotal > limits.dailyLimit) {
           el.simPreviewPanel.classList.add('preview-danger');
           el.simPreviewNote.textContent = '🚨 1日の上限目安（' + limits.dailyLimit + 'mg）を超過します（計 ' + afterTotal + 'mg）。ノンカフェインをおすすめします。';
-        } else if (afterBed >= 50) {
+        } else if (afterBed > SLEEP_WARN_THRESHOLD_MG) {
           el.simPreviewPanel.classList.add('preview-danger');
-          el.simPreviewNote.textContent = '🚨 就寝（' + state.settings.bedtime + '）予測が ' + afterBed + 'mg（50mg以上）になり、睡眠への影響が大きいです。';
-        } else if (afterBed >= SLEEP_WARN_THRESHOLD_MG) {
-          el.simPreviewPanel.classList.add('preview-warn');
-          el.simPreviewNote.textContent = '⚠ 就寝（' + state.settings.bedtime + '）予測が ' + afterBed + 'mg（30mg以上）になり、寝つきに影響する可能性があります。';
-        } else if (afterBed >= CLEAR_THRESHOLD_MG) {
-          el.simPreviewPanel.classList.add('preview-warn');
-          el.simPreviewNote.textContent = '⚡ 就寝（' + state.settings.bedtime + '）予測は ' + afterBed + 'mg です。敏感な方は少し注意しましょう。';
+          el.simPreviewNote.textContent = '🚨 就寝（' + state.settings.bedtime + '）予測が ' + afterBed + 'mg（50mg超）になり、睡眠に影響が出る可能性があります。';
         } else {
-          el.simPreviewNote.textContent = '✓ 就寝（' + state.settings.bedtime + '）予測は ' + afterBed + 'mg（20mg未満）で、安眠ラインに収まります！';
+          el.simPreviewNote.textContent = '✓ 就寝（' + state.settings.bedtime + '）予測は ' + afterBed + 'mg（50mg以下）で安心ラインに収まります。';
         }
 
         el.simPreviewPanel.classList.add('open');
@@ -3259,9 +3573,45 @@
         }
       }
 
+      function switchMainTab(tabName) {
+        var target = tabName === 'record' ? 'record' : 'check';
+        state.activeMainTab = target;
+        var isRecord = target === 'record';
+        el.tabBtnRecord.classList.toggle('active', isRecord);
+        el.tabBtnRecord.setAttribute('aria-selected', String(isRecord));
+        el.tabBtnCheck.classList.toggle('active', !isRecord);
+        el.tabBtnCheck.setAttribute('aria-selected', String(!isRecord));
+        el.tabPanelRecord.classList.toggle('active', isRecord);
+        el.tabPanelCheck.classList.toggle('active', !isRecord);
+      }
+
+      function openSettingsModal() {
+        renderSettingsPanel();
+        el.settingsModal.classList.add('open');
+        el.settingsModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeSettingsModal() {
+        el.settingsModal.classList.remove('open');
+        el.settingsModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
       // イベント設定
-      el.jumpSettingsBtn.addEventListener('click', function () {
-        el.settingsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.tabBtnRecord.addEventListener('click', function () { switchMainTab('record'); });
+      el.tabBtnCheck.addEventListener('click', function () { switchMainTab('check'); });
+
+      el.openSettingsBtn.addEventListener('click', openSettingsModal);
+      el.closeSettingsXBtn.addEventListener('click', closeSettingsModal);
+      el.closeSettingsBtn.addEventListener('click', closeSettingsModal);
+      el.settingsModal.addEventListener('click', function (e) {
+        if (e.target === el.settingsModal) closeSettingsModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && el.settingsModal.classList.contains('open')) {
+          closeSettingsModal();
+        }
       });
 
       el.simModeToggle.addEventListener('change', function () {
