@@ -1909,6 +1909,137 @@
       background: var(--green-600);
     }
 
+    /* 夜間未記録チェックバナー（17:00〜翌4:59・2段階確認付き） */
+    .night-check-banner {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #EEF4FB 0%, #F7FAFE 100%);
+      border: 1.5px solid #B8CDE4;
+      box-shadow: 0 3px 12px rgba(27, 54, 93, 0.09);
+      transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .night-check-banner.visible {
+      display: flex;
+    }
+
+    .night-check-banner.step-doubt {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FEF3C7 100%);
+      border: 2px solid #F59E0B;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.18);
+    }
+
+    .night-check-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .night-check-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(27, 54, 93, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .night-check-banner.step-doubt .night-check-icon {
+      background: rgba(245, 158, 11, 0.22);
+    }
+
+    .night-check-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .night-check-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--navy-800);
+      color: #FFFFFF;
+      margin-bottom: 5px;
+    }
+
+    .night-check-banner.step-doubt .night-check-badge {
+      background: #D97706;
+      color: #FFFFFF;
+    }
+
+    .night-check-message {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.48;
+      word-break: break-word;
+    }
+
+    .night-check-banner.step-doubt .night-check-message {
+      color: #92400E;
+    }
+
+    .night-check-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .night-check-btn {
+      flex: 1 1 135px;
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .night-check-btn:active {
+      transform: scale(0.98);
+    }
+
+    .night-check-btn-primary {
+      background: var(--navy-800);
+      color: #FFFFFF;
+      border: 1.5px solid var(--navy-800);
+    }
+
+    .night-check-banner.step-doubt .night-check-btn-primary {
+      background: #D97706;
+      border-color: #B45309;
+      color: #FFFFFF;
+    }
+
+    .night-check-btn-secondary {
+      background: #FFFFFF;
+      color: var(--navy-800);
+      border: 1.5px solid #B8CDE4;
+    }
+
+    .night-check-banner.step-doubt .night-check-btn-secondary {
+      background: #FFFFFF;
+      color: #92400E;
+      border-color: #F59E0B;
+    }
+
+    .record-preset-section {
+      scroll-margin-top: calc(122px + env(safe-area-inset-top));
+    }
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -1959,6 +2090,21 @@
   </nav>
 
   <main class="main-container">
+    <!-- 夜間未記録チェックバナー（記録タブ・確認タブ共通上部） -->
+    <section class="night-check-banner" id="nightCheckBanner" role="region" aria-label="夜間カフェイン未記録チェック" aria-live="polite">
+      <div class="night-check-head">
+        <div class="night-check-icon" id="nightCheckIcon" aria-hidden="true">🌙</div>
+        <div class="night-check-body">
+          <span class="night-check-badge" id="nightCheckBadge">🌙 夜間チェック</span>
+          <p class="night-check-message" id="nightCheckMessage">夕方〜夜に何か飲んだ？記録し忘れてたら今のうちに入れておこね〜</p>
+        </div>
+      </div>
+      <div class="night-check-actions">
+        <button type="button" class="night-check-btn night-check-btn-primary" id="nightCheckPrimaryBtn">今すぐ記録する</button>
+        <button type="button" class="night-check-btn night-check-btn-secondary" id="nightCheckSecondaryBtn">飲んでない</button>
+      </div>
+    </section>
+
     <!-- 確認タブ -->
     <div class="tab-panel active" id="tabPanelCheck" role="tabpanel" aria-labelledby="tabBtnCheck">
       <section class="card dashboard-card level-safe" id="dashboardCard" aria-label="今日の就寝逆算ダッシュボード">
@@ -2089,7 +2235,7 @@
     <!-- 記録タブ -->
     <div class="tab-panel" id="tabPanelRecord" role="tabpanel" aria-labelledby="tabBtnRecord">
       <!-- 1. ワンタップ記録エリア -->
-      <section class="card" aria-label="定番メニューワンタップ記録">
+      <section class="card record-preset-section" id="recordPresetSection" aria-label="定番メニューワンタップ記録">
         <div class="section-head">
           <h2 class="section-title">☕ ワンタップ記録</h2>
           <span class="section-badge tabular" id="singleLimitHint">1回目安 195mg</span>
@@ -2272,6 +2418,8 @@
       var REMAIN_WINDOW_HOURS = 36;
       var SLEEP_WARN_THRESHOLD_MG = 50;
       var CLEAR_THRESHOLD_MG = 20;
+      var NIGHT_CHECK_START_HOUR = 17;
+      var NIGHT_CHECK_WINDOW_MS = 3 * 3600 * 1000;
 
       // 埋め込みアニメ風ドリンクアイコン（単一HTML完結 Base64 Data URI）
       var DRINK_ICONS = {
@@ -2491,7 +2639,9 @@
         charLineIndex: 0,
         charPopTimer: null,
         simHighlightTimer: null,
-        toastTimer: null
+        toastTimer: null,
+        nightCheckConfirmedCycle: null,
+        nightCheckStep: 1
       };
 
       CHAIN_PRESETS.forEach(function (chain) {
@@ -2506,6 +2656,13 @@
         tabBtnCheck: document.getElementById('tabBtnCheck'),
         tabPanelRecord: document.getElementById('tabPanelRecord'),
         tabPanelCheck: document.getElementById('tabPanelCheck'),
+        nightCheckBanner: document.getElementById('nightCheckBanner'),
+        nightCheckIcon: document.getElementById('nightCheckIcon'),
+        nightCheckBadge: document.getElementById('nightCheckBadge'),
+        nightCheckMessage: document.getElementById('nightCheckMessage'),
+        nightCheckPrimaryBtn: document.getElementById('nightCheckPrimaryBtn'),
+        nightCheckSecondaryBtn: document.getElementById('nightCheckSecondaryBtn'),
+        recordPresetSection: document.getElementById('recordPresetSection'),
         dashboardCard: document.getElementById('dashboardCard'),
         charCard: document.getElementById('charCard'),
         charAvatarBtn: document.getElementById('charAvatarBtn'),
@@ -3060,6 +3217,11 @@
           if (Array.isArray(parsed.favorites)) {
             state.favorites = parsed.favorites.map(sanitizeFavorite).filter(Boolean);
           }
+          if (typeof parsed.nightCheckConfirmedCycle === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(parsed.nightCheckConfirmedCycle)) {
+            state.nightCheckConfirmedCycle = parsed.nightCheckConfirmedCycle;
+          } else {
+            state.nightCheckConfirmedCycle = null;
+          }
         } catch (err) {
           console.error('保存データの読み込みに失敗しました:', err);
         }
@@ -3072,7 +3234,8 @@
             schemaVersion: '1.0',
             settings: state.settings,
             records: state.records,
-            favorites: state.favorites
+            favorites: state.favorites,
+            nightCheckConfirmedCycle: state.nightCheckConfirmedCycle
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch (err) {
@@ -3119,6 +3282,8 @@
 
         state.records.push(rec);
         state.lastAddedRecordId = rec.id;
+        state.nightCheckConfirmedCycle = null;
+        state.nightCheckStep = 1;
         saveState();
         renderAll();
 
@@ -3201,6 +3366,71 @@
             '<span class="drink-chip-mg tabular">' + rec.mg + 'mg</span>' +
           '</div>';
         }).join('');
+      }
+
+      // 夜間未記録チェックバナー（17:00〜翌4:59 かつ 直近3時間記録なし かつ 現サイクル未確定）
+      function isNightCheckTime(date) {
+        var h = date.getHours();
+        return h >= NIGHT_CHECK_START_HOUR || h < CYCLE_RESET_HOUR;
+      }
+
+      function hasRecentRecordWithinWindow(nowMs) {
+        var cutoff = nowMs - NIGHT_CHECK_WINDOW_MS;
+        for (var i = 0; i < state.records.length; i++) {
+          var ts = state.records[i].timestamp;
+          if (Number.isFinite(ts) && ts > cutoff && ts <= nowMs + 60000) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function shouldShowNightCheckBanner(now) {
+        var refDate = now || new Date();
+        if (!isNightCheckTime(refDate)) return false;
+        var currentCycleKey = getCycleDateKey(refDate);
+        if (state.nightCheckConfirmedCycle === currentCycleKey) return false;
+        if (hasRecentRecordWithinWindow(refDate.getTime())) return false;
+        return true;
+      }
+
+      function renderNightCheckBanner(now) {
+        var refDate = now || new Date();
+        var visible = shouldShowNightCheckBanner(refDate);
+        if (!visible) {
+          el.nightCheckBanner.classList.remove('visible', 'step-doubt');
+          if (state.nightCheckStep !== 1) {
+            state.nightCheckStep = 1;
+          }
+          return;
+        }
+
+        var isDoubt = state.nightCheckStep === 2;
+        el.nightCheckBanner.classList.add('visible');
+        el.nightCheckBanner.classList.toggle('step-doubt', isDoubt);
+
+        if (isDoubt) {
+          el.nightCheckIcon.textContent = '🤔';
+          el.nightCheckBadge.textContent = '🤔 ほんまかいな確認';
+          el.nightCheckMessage.textContent = 'ほんまかいな…？🤔 コーヒーも緑茶もチョコも、ほんまに口にしてへん？';
+          el.nightCheckPrimaryBtn.textContent = 'やっぱり記録する';
+          el.nightCheckSecondaryBtn.textContent = 'ほんまに飲んでない！（確定）';
+        } else {
+          el.nightCheckIcon.textContent = '🌙';
+          el.nightCheckBadge.textContent = '🌙 夜間未記録チェック';
+          el.nightCheckMessage.textContent = '夕方〜夜に何か飲んだ？記録し忘れてたら今のうちに入れておこね〜';
+          el.nightCheckPrimaryBtn.textContent = '今すぐ記録する';
+          el.nightCheckSecondaryBtn.textContent = '飲んでない';
+        }
+      }
+
+      function goToRecordPresets() {
+        state.nightCheckStep = 1;
+        switchMainTab('record');
+        renderNightCheckBanner();
+        if (el.recordPresetSection && typeof el.recordPresetSection.scrollIntoView === 'function') {
+          el.recordPresetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
 
       // 描画: ダッシュボード
@@ -3352,6 +3582,9 @@
 
         // 試算パネルが開いていれば最新状態へ同期更新
         renderSimulationPreview();
+
+        // 夜間未記録チェックバナーの表示・状態を更新
+        renderNightCheckBanner(now);
 
         return {
           currentRemain: currentRemain,
@@ -3602,6 +3835,23 @@
       el.tabBtnRecord.addEventListener('click', function () { switchMainTab('record'); });
       el.tabBtnCheck.addEventListener('click', function () { switchMainTab('check'); });
 
+      el.nightCheckPrimaryBtn.addEventListener('click', function () {
+        goToRecordPresets();
+      });
+
+      el.nightCheckSecondaryBtn.addEventListener('click', function () {
+        if (state.nightCheckStep === 1) {
+          state.nightCheckStep = 2;
+          renderNightCheckBanner();
+        } else {
+          state.nightCheckConfirmedCycle = getCycleDateKey(new Date());
+          state.nightCheckStep = 1;
+          saveState();
+          renderNightCheckBanner();
+          showToast('了解〜！ほな今夜は安心して眠れそうやね', { allowUndo: false, warn: false });
+        }
+      });
+
       el.openSettingsBtn.addEventListener('click', openSettingsModal);
       el.closeSettingsXBtn.addEventListener('click', closeSettingsModal);
       el.closeSettingsBtn.addEventListener('click', closeSettingsModal);
@@ -3805,6 +4055,8 @@
         if (!ok) return;
         state.records = state.records.filter(function (r) { return getRecordCycleKey(r) !== currentCycleKey; });
         state.lastAddedRecordId = null;
+        state.nightCheckConfirmedCycle = null;
+        state.nightCheckStep = 1;
         saveState();
         renderAll();
         showToast('今日のサイクルの記録をリセットしました', { allowUndo: false });
@@ -3864,6 +4116,8 @@
         state.favorites = [];
         state.simulatedDrink = null;
         state.lastAddedRecordId = null;
+        state.nightCheckConfirmedCycle = null;
+        state.nightCheckStep = 1;
         try {
           localStorage.removeItem(STORAGE_KEY);
         } catch (err) {
