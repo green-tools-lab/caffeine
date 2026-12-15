@@ -1909,135 +1909,134 @@
       background: var(--green-600);
     }
 
-    /* 夜間未記録チェックバナー（17:00〜翌4:59・2段階確認付き） */
-    .night-check-banner {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      padding: 13px 14px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, #EEF4FB 0%, #F7FAFE 100%);
-      border: 1.5px solid #B8CDE4;
-      box-shadow: 0 3px 12px rgba(27, 54, 93, 0.09);
-      transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    /* 量からカフェイン自動計算カード（mL / g） */
+    .amount-calc-card {
+      background: linear-gradient(180deg, #F9FBFD 0%, #FFFFFF 36%);
     }
 
-    .night-check-banner.visible {
-      display: flex;
-    }
-
-    .night-check-banner.step-doubt {
-      background: linear-gradient(135deg, #FFF7ED 0%, #FEF3C7 100%);
-      border: 2px solid #F59E0B;
-      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.18);
-    }
-
-    .night-check-head {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .night-check-icon {
-      width: 34px;
-      height: 34px;
+    .unit-toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #EDF2F7;
+      padding: 4px;
       border-radius: 10px;
-      background: rgba(27, 54, 93, 0.1);
+      margin-bottom: 10px;
+    }
+
+    .unit-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .unit-toggle-btn.active {
+      background: var(--navy-800);
+      color: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(27, 54, 93, 0.22);
+    }
+
+    .amount-chip-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .amount-chip-btn {
+      padding: 7px 4px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--navy-800);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .amount-chip-btn.active {
+      background: var(--green-500);
+      border-color: var(--green-600);
+      color: #FFFFFF;
+    }
+
+    .amount-chip-btn:active {
+      transform: scale(0.97);
+    }
+
+    .amount-mg-input {
+      font-weight: 700;
+      color: var(--navy-800);
+    }
+
+    .amount-formula-box {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: #F4F8FC;
+      border: 1px solid #D6E2EE;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy-800);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      line-height: 1.4;
+    }
+
+    .amount-formula-box.is-manual {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+      color: #92400E;
+    }
+
+    .amount-formula-box.is-over-single {
+      background: #FFF7ED;
+      border-color: #FDBA74;
+      color: #9A3412;
+    }
+
+    .btn-amount-reset-mg {
+      border: 1px solid currentColor;
+      background: #FFFFFF;
+      color: inherit;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .amount-record-btn {
+      margin-top: 10px;
+      width: 100%;
+      background: var(--green-500);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      font-size: 14px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
-      line-height: 1;
-      flex-shrink: 0;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(56, 142, 60, 0.22);
+      transition: background-color 0.15s ease, transform 0.1s ease;
     }
 
-    .night-check-banner.step-doubt .night-check-icon {
-      background: rgba(245, 158, 11, 0.22);
-    }
-
-    .night-check-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .night-check-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--navy-800);
-      color: #FFFFFF;
-      margin-bottom: 5px;
-    }
-
-    .night-check-banner.step-doubt .night-check-badge {
-      background: #D97706;
-      color: #FFFFFF;
-    }
-
-    .night-check-message {
-      margin: 0;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy-900);
-      line-height: 1.48;
-      word-break: break-word;
-    }
-
-    .night-check-banner.step-doubt .night-check-message {
-      color: #92400E;
-    }
-
-    .night-check-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .night-check-btn {
-      flex: 1 1 135px;
-      border-radius: var(--radius-sm);
-      padding: 9px 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      line-height: 1.3;
-      text-align: center;
-      transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
-    }
-
-    .night-check-btn:active {
+    .amount-record-btn:active {
+      background: var(--green-600);
       transform: scale(0.98);
-    }
-
-    .night-check-btn-primary {
-      background: var(--navy-800);
-      color: #FFFFFF;
-      border: 1.5px solid var(--navy-800);
-    }
-
-    .night-check-banner.step-doubt .night-check-btn-primary {
-      background: #D97706;
-      border-color: #B45309;
-      color: #FFFFFF;
-    }
-
-    .night-check-btn-secondary {
-      background: #FFFFFF;
-      color: var(--navy-800);
-      border: 1.5px solid #B8CDE4;
-    }
-
-    .night-check-banner.step-doubt .night-check-btn-secondary {
-      background: #FFFFFF;
-      color: #92400E;
-      border-color: #F59E0B;
-    }
-
-    .record-preset-section {
-      scroll-margin-top: calc(122px + env(safe-area-inset-top));
     }
 
     .sr-only {
@@ -2090,21 +2089,6 @@
   </nav>
 
   <main class="main-container">
-    <!-- 夜間未記録チェックバナー（記録タブ・確認タブ共通上部） -->
-    <section class="night-check-banner" id="nightCheckBanner" role="region" aria-label="夜間カフェイン未記録チェック" aria-live="polite">
-      <div class="night-check-head">
-        <div class="night-check-icon" id="nightCheckIcon" aria-hidden="true">🌙</div>
-        <div class="night-check-body">
-          <span class="night-check-badge" id="nightCheckBadge">🌙 夜間チェック</span>
-          <p class="night-check-message" id="nightCheckMessage">夕方〜夜に何か飲んだ？記録し忘れてたら今のうちに入れておこね〜</p>
-        </div>
-      </div>
-      <div class="night-check-actions">
-        <button type="button" class="night-check-btn night-check-btn-primary" id="nightCheckPrimaryBtn">今すぐ記録する</button>
-        <button type="button" class="night-check-btn night-check-btn-secondary" id="nightCheckSecondaryBtn">飲んでない</button>
-      </div>
-    </section>
-
     <!-- 確認タブ -->
     <div class="tab-panel active" id="tabPanelCheck" role="tabpanel" aria-labelledby="tabBtnCheck">
       <section class="card dashboard-card level-safe" id="dashboardCard" aria-label="今日の就寝逆算ダッシュボード">
@@ -2235,7 +2219,7 @@
     <!-- 記録タブ -->
     <div class="tab-panel" id="tabPanelRecord" role="tabpanel" aria-labelledby="tabBtnRecord">
       <!-- 1. ワンタップ記録エリア -->
-      <section class="card record-preset-section" id="recordPresetSection" aria-label="定番メニューワンタップ記録">
+      <section class="card" aria-label="定番メニューワンタップ記録">
         <div class="section-head">
           <h2 class="section-title">☕ ワンタップ記録</h2>
           <span class="section-badge tabular" id="singleLimitHint">1回目安 195mg</span>
@@ -2316,7 +2300,47 @@
         </form>
       </section>
 
-      <!-- 2. 今の体内残存量を計算 -->
+      <!-- 2. コーヒーの量からカフェイン自動計算＆記録 -->
+      <section class="card amount-calc-card" id="amountCalcCard" aria-label="コーヒーの量からカフェイン自動計算">
+        <div class="section-head">
+          <h2 class="section-title">📏 量からカフェイン自動計算</h2>
+          <span class="section-badge tabular" id="amountCalcFactorBadge">0.60 mg/mL</span>
+        </div>
+
+        <div class="unit-toggle-group" id="amountUnitToggle" role="group" aria-label="入力単位の切替">
+          <button type="button" class="unit-toggle-btn active" data-amount-unit="ml" aria-pressed="true">mL（液体量）</button>
+          <button type="button" class="unit-toggle-btn" data-amount-unit="g" aria-pressed="false">g（豆・粉）</button>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="amountCalcType">種類・抽出方法（カフェイン濃度目安）</label>
+          <select id="amountCalcType" class="form-select"></select>
+        </div>
+
+        <div class="amount-chip-row tabular" id="amountQuickChips" role="group" aria-label="よく使う量のクイック選択"></div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="amountCalcValue" id="amountCalcValueLabel">飲んだ量 (mL)</label>
+            <input type="number" id="amountCalcValue" class="form-input" value="200" min="1" max="3000" step="1" inputmode="decimal">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="amountCalcMg">カフェイン量 (mg・調整可)</label>
+            <input type="number" id="amountCalcMg" class="form-input amount-mg-input" value="120" min="0" max="2000" step="1" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="amount-formula-box tabular" id="amountFormulaBox" role="status">
+          <span id="amountFormulaText">計算目安: 200 mL × 0.60 mg/mL ＝ 120 mg</span>
+          <button type="button" class="btn-amount-reset-mg" id="amountResetMgBtn" style="display:none;">目安に戻す</button>
+        </div>
+
+        <button type="button" class="amount-record-btn tabular" id="amountRecordBtn">
+          <span>☕ この量で記録する（+120mg）</span>
+        </button>
+      </section>
+
+      <!-- 3. 今の体内残存量を計算 -->
       <section class="card record-calc-card" aria-label="現在の体内残存量計算">
         <div class="record-calc-summary">
           <span>⚡ 現在の残存チェック</span>
@@ -2418,8 +2442,6 @@
       var REMAIN_WINDOW_HOURS = 36;
       var SLEEP_WARN_THRESHOLD_MG = 50;
       var CLEAR_THRESHOLD_MG = 20;
-      var NIGHT_CHECK_START_HOUR = 17;
-      var NIGHT_CHECK_WINDOW_MS = 3 * 3600 * 1000;
 
       // 埋め込みアニメ風ドリンクアイコン（単一HTML完結 Base64 Data URI）
       var DRINK_ICONS = {
@@ -2624,6 +2646,42 @@
         }
       ];
 
+      // コーヒーの量（mL / g）からのカフェイン換算プリセット
+      var AMOUNT_CALC_CONFIG = {
+        ml: {
+          unitLabel: 'mL',
+          inputLabel: '飲んだ量 (mL)',
+          defaultAmount: 200,
+          step: '1',
+          min: 1,
+          max: 3000,
+          quickAmounts: [150, 200, 300, 350],
+          presets: [
+            { id: 'drip', label: 'ドリップコーヒー・レギュラー（0.60 mg/mL）', recordName: 'ドリップコーヒー', factor: 0.60, factorText: '0.60 mg/mL' },
+            { id: 'ice', label: 'アイスコーヒー・水出し（0.55 mg/mL）', recordName: 'アイスコーヒー', factor: 0.55, factorText: '0.55 mg/mL' },
+            { id: 'latte', label: 'カフェラテ・ミルク系（0.30 mg/mL）', recordName: 'カフェラテ', factor: 0.30, factorText: '0.30 mg/mL' },
+            { id: 'instant_ml', label: 'インスタントコーヒー（0.45 mg/mL）', recordName: 'インスタントコーヒー', factor: 0.45, factorText: '0.45 mg/mL' },
+            { id: 'espresso', label: 'エスプレッソ・ストレート（2.10 mg/mL）', recordName: 'エスプレッソ', factor: 2.10, factorText: '2.10 mg/mL' },
+            { id: 'decaf_ml', label: 'デカフェ・カフェインレス（0.04 mg/mL）', recordName: 'デカフェコーヒー', factor: 0.04, factorText: '0.04 mg/mL' }
+          ]
+        },
+        g: {
+          unitLabel: 'g',
+          inputLabel: '使った豆・粉の量 (g)',
+          defaultAmount: 15,
+          step: '0.5',
+          min: 0.5,
+          max: 500,
+          quickAmounts: [2, 10, 15, 20],
+          presets: [
+            { id: 'beans_regular', label: 'レギュラー豆・粉［ドリップ］（8.0 mg/g）', recordName: 'ドリップコーヒー(豆・粉)', factor: 8.0, factorText: '8.0 mg/g' },
+            { id: 'beans_dark', label: '深煎り・濃いめ豆・粉（10.0 mg/g）', recordName: '濃いめコーヒー(豆・粉)', factor: 10.0, factorText: '10.0 mg/g' },
+            { id: 'instant_g', label: 'インスタントコーヒー粉（40.0 mg/g）', recordName: 'インスタントコーヒー(粉)', factor: 40.0, factorText: '40.0 mg/g' },
+            { id: 'decaf_g', label: 'デカフェ豆・粉（0.5 mg/g）', recordName: 'デカフェ(豆・粉)', factor: 0.5, factorText: '0.5 mg/g' }
+          ]
+        }
+      };
+
       var state = {
         settings: Object.assign({}, DEFAULT_SETTINGS),
         records: [],
@@ -2640,8 +2698,12 @@
         charPopTimer: null,
         simHighlightTimer: null,
         toastTimer: null,
-        nightCheckConfirmedCycle: null,
-        nightCheckStep: 1
+        amountCalcUnit: 'ml',
+        amountCalcTypeId: 'drip',
+        amountCalcValue: 200,
+        amountCalcMg: 120,
+        amountCalcAutoMg: 120,
+        amountCalcManualEdited: false
       };
 
       CHAIN_PRESETS.forEach(function (chain) {
@@ -2656,13 +2718,17 @@
         tabBtnCheck: document.getElementById('tabBtnCheck'),
         tabPanelRecord: document.getElementById('tabPanelRecord'),
         tabPanelCheck: document.getElementById('tabPanelCheck'),
-        nightCheckBanner: document.getElementById('nightCheckBanner'),
-        nightCheckIcon: document.getElementById('nightCheckIcon'),
-        nightCheckBadge: document.getElementById('nightCheckBadge'),
-        nightCheckMessage: document.getElementById('nightCheckMessage'),
-        nightCheckPrimaryBtn: document.getElementById('nightCheckPrimaryBtn'),
-        nightCheckSecondaryBtn: document.getElementById('nightCheckSecondaryBtn'),
-        recordPresetSection: document.getElementById('recordPresetSection'),
+        amountCalcFactorBadge: document.getElementById('amountCalcFactorBadge'),
+        amountUnitToggle: document.getElementById('amountUnitToggle'),
+        amountCalcType: document.getElementById('amountCalcType'),
+        amountQuickChips: document.getElementById('amountQuickChips'),
+        amountCalcValueLabel: document.getElementById('amountCalcValueLabel'),
+        amountCalcValue: document.getElementById('amountCalcValue'),
+        amountCalcMg: document.getElementById('amountCalcMg'),
+        amountFormulaBox: document.getElementById('amountFormulaBox'),
+        amountFormulaText: document.getElementById('amountFormulaText'),
+        amountResetMgBtn: document.getElementById('amountResetMgBtn'),
+        amountRecordBtn: document.getElementById('amountRecordBtn'),
         dashboardCard: document.getElementById('dashboardCard'),
         charCard: document.getElementById('charCard'),
         charAvatarBtn: document.getElementById('charAvatarBtn'),
@@ -3217,11 +3283,6 @@
           if (Array.isArray(parsed.favorites)) {
             state.favorites = parsed.favorites.map(sanitizeFavorite).filter(Boolean);
           }
-          if (typeof parsed.nightCheckConfirmedCycle === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(parsed.nightCheckConfirmedCycle)) {
-            state.nightCheckConfirmedCycle = parsed.nightCheckConfirmedCycle;
-          } else {
-            state.nightCheckConfirmedCycle = null;
-          }
         } catch (err) {
           console.error('保存データの読み込みに失敗しました:', err);
         }
@@ -3234,8 +3295,7 @@
             schemaVersion: '1.0',
             settings: state.settings,
             records: state.records,
-            favorites: state.favorites,
-            nightCheckConfirmedCycle: state.nightCheckConfirmedCycle
+            favorites: state.favorites
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch (err) {
@@ -3282,8 +3342,6 @@
 
         state.records.push(rec);
         state.lastAddedRecordId = rec.id;
-        state.nightCheckConfirmedCycle = null;
-        state.nightCheckStep = 1;
         saveState();
         renderAll();
 
@@ -3368,69 +3426,102 @@
         }).join('');
       }
 
-      // 夜間未記録チェックバナー（17:00〜翌4:59 かつ 直近3時間記録なし かつ 現サイクル未確定）
-      function isNightCheckTime(date) {
-        var h = date.getHours();
-        return h >= NIGHT_CHECK_START_HOUR || h < CYCLE_RESET_HOUR;
+      // 量からカフェイン自動計算（mL / g）
+      function getAmountUnitConfig() {
+        return AMOUNT_CALC_CONFIG[state.amountCalcUnit] || AMOUNT_CALC_CONFIG.ml;
       }
 
-      function hasRecentRecordWithinWindow(nowMs) {
-        var cutoff = nowMs - NIGHT_CHECK_WINDOW_MS;
-        for (var i = 0; i < state.records.length; i++) {
-          var ts = state.records[i].timestamp;
-          if (Number.isFinite(ts) && ts > cutoff && ts <= nowMs + 60000) {
-            return true;
-          }
+      function getSelectedAmountPreset() {
+        var cfg = getAmountUnitConfig();
+        return cfg.presets.find(function (p) { return p.id === state.amountCalcTypeId; }) || cfg.presets[0];
+      }
+
+      function formatAmountDisplay(val) {
+        if (!Number.isFinite(val)) return '0';
+        return Number.isInteger(val) ? String(val) : String(Math.round(val * 10) / 10);
+      }
+
+      function recalcAmountAutoMg() {
+        var preset = getSelectedAmountPreset();
+        var rawAmt = Number(state.amountCalcValue);
+        var validAmt = Number.isFinite(rawAmt) && rawAmt > 0 ? rawAmt : 0;
+        var autoMg = Math.min(2000, Math.max(0, Math.round(validAmt * preset.factor)));
+        state.amountCalcAutoMg = autoMg;
+        if (!state.amountCalcManualEdited) {
+          state.amountCalcMg = autoMg;
         }
-        return false;
       }
 
-      function shouldShowNightCheckBanner(now) {
-        var refDate = now || new Date();
-        if (!isNightCheckTime(refDate)) return false;
-        var currentCycleKey = getCycleDateKey(refDate);
-        if (state.nightCheckConfirmedCycle === currentCycleKey) return false;
-        if (hasRecentRecordWithinWindow(refDate.getTime())) return false;
-        return true;
-      }
+      function renderAmountCalculator() {
+        var cfg = getAmountUnitConfig();
+        var preset = getSelectedAmountPreset();
+        state.amountCalcTypeId = preset.id;
+        recalcAmountAutoMg();
 
-      function renderNightCheckBanner(now) {
-        var refDate = now || new Date();
-        var visible = shouldShowNightCheckBanner(refDate);
-        if (!visible) {
-          el.nightCheckBanner.classList.remove('visible', 'step-doubt');
-          if (state.nightCheckStep !== 1) {
-            state.nightCheckStep = 1;
-          }
-          return;
+        var limits = computeLimits(state.settings);
+
+        // 単位切替ボタンの状態
+        var unitBtns = el.amountUnitToggle.querySelectorAll('[data-amount-unit]');
+        for (var i = 0; i < unitBtns.length; i++) {
+          var isUnitActive = unitBtns[i].getAttribute('data-amount-unit') === state.amountCalcUnit;
+          unitBtns[i].classList.toggle('active', isUnitActive);
+          unitBtns[i].setAttribute('aria-pressed', String(isUnitActive));
         }
 
-        var isDoubt = state.nightCheckStep === 2;
-        el.nightCheckBanner.classList.add('visible');
-        el.nightCheckBanner.classList.toggle('step-doubt', isDoubt);
+        // 係数バッジ・ラベル・入力属性
+        el.amountCalcFactorBadge.textContent = preset.factorText;
+        el.amountCalcValueLabel.textContent = cfg.inputLabel;
+        el.amountCalcValue.setAttribute('min', String(cfg.min));
+        el.amountCalcValue.setAttribute('max', String(cfg.max));
+        el.amountCalcValue.setAttribute('step', cfg.step);
 
-        if (isDoubt) {
-          el.nightCheckIcon.textContent = '🤔';
-          el.nightCheckBadge.textContent = '🤔 ほんまかいな確認';
-          el.nightCheckMessage.textContent = 'ほんまかいな…？🤔 コーヒーも緑茶もチョコも、ほんまに口にしてへん？';
-          el.nightCheckPrimaryBtn.textContent = 'やっぱり記録する';
-          el.nightCheckSecondaryBtn.textContent = 'ほんまに飲んでない！（確定）';
+        // 種類セレクトの構築（単位変更時や初回のみ再構築）
+        if (el.amountCalcType.getAttribute('data-rendered-unit') !== state.amountCalcUnit) {
+          el.amountCalcType.innerHTML = cfg.presets.map(function (p) {
+            return '<option value="' + escapeHtml(p.id) + '">' + escapeHtml(p.label) + '</option>';
+          }).join('');
+          el.amountCalcType.setAttribute('data-rendered-unit', state.amountCalcUnit);
+        }
+        el.amountCalcType.value = preset.id;
+
+        // クイックチップ描画
+        el.amountQuickChips.innerHTML = cfg.quickAmounts.map(function (amt) {
+          var isChipActive = Number(state.amountCalcValue) === amt;
+          return '<button type="button" class="amount-chip-btn' + (isChipActive ? ' active' : '') +
+            '" data-quick-amount="' + amt + '" aria-pressed="' + isChipActive + '">' +
+            amt + cfg.unitLabel + '</button>';
+        }).join('');
+
+        // 入力欄の同期（フォーカス中の入力は邪魔しない）
+        if (document.activeElement !== el.amountCalcValue) {
+          el.amountCalcValue.value = state.amountCalcValue === '' ? '' : formatAmountDisplay(Number(state.amountCalcValue));
+        }
+        if (document.activeElement !== el.amountCalcMg) {
+          el.amountCalcMg.value = state.amountCalcMg === '' ? '' : String(state.amountCalcMg);
+        }
+
+        // 計算式・手動調整ステータス表示
+        var amtNum = Number(state.amountCalcValue);
+        var amtDisp = Number.isFinite(amtNum) && amtNum > 0 ? formatAmountDisplay(amtNum) : '0';
+        var mgNum = Number(state.amountCalcMg);
+        var validMg = state.amountCalcMg !== '' && Number.isFinite(mgNum) && mgNum >= 0 ? Math.round(mgNum) : 0;
+        var isOverSingle = validMg > limits.singleLimit;
+
+        el.amountFormulaBox.classList.toggle('is-manual', state.amountCalcManualEdited && !isOverSingle);
+        el.amountFormulaBox.classList.toggle('is-over-single', isOverSingle);
+
+        if (state.amountCalcManualEdited) {
+          el.amountFormulaText.textContent = '手動調整中: ' + validMg + 'mg（自動目安: ' + state.amountCalcAutoMg + 'mg）' +
+            (isOverSingle ? ' ⚠ 1回目安超' : '');
+          el.amountResetMgBtn.style.display = 'inline-block';
         } else {
-          el.nightCheckIcon.textContent = '🌙';
-          el.nightCheckBadge.textContent = '🌙 夜間未記録チェック';
-          el.nightCheckMessage.textContent = '夕方〜夜に何か飲んだ？記録し忘れてたら今のうちに入れておこね〜';
-          el.nightCheckPrimaryBtn.textContent = '今すぐ記録する';
-          el.nightCheckSecondaryBtn.textContent = '飲んでない';
+          el.amountFormulaText.textContent = '計算目安: ' + amtDisp + ' ' + cfg.unitLabel + ' × ' +
+            preset.factorText + ' ＝ ' + state.amountCalcAutoMg + ' mg' +
+            (isOverSingle ? ' ⚠ 1回目安超' : '');
+          el.amountResetMgBtn.style.display = 'none';
         }
-      }
 
-      function goToRecordPresets() {
-        state.nightCheckStep = 1;
-        switchMainTab('record');
-        renderNightCheckBanner();
-        if (el.recordPresetSection && typeof el.recordPresetSection.scrollIntoView === 'function') {
-          el.recordPresetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        el.amountRecordBtn.textContent = (state.simulationMode ? '🔍 この量で試算する（+' : '☕ この量で記録する（+') + validMg + 'mg）';
       }
 
       // 描画: ダッシュボード
@@ -3582,9 +3673,6 @@
 
         // 試算パネルが開いていれば最新状態へ同期更新
         renderSimulationPreview();
-
-        // 夜間未記録チェックバナーの表示・状態を更新
-        renderNightCheckBanner(now);
 
         return {
           currentRemain: currentRemain,
@@ -3792,6 +3880,7 @@
         renderDashboard();
         renderChainTabs();
         renderSizesAndMenu();
+        renderAmountCalculator();
         renderHistory();
         renderSettingsPanel();
       }
@@ -3835,21 +3924,97 @@
       el.tabBtnRecord.addEventListener('click', function () { switchMainTab('record'); });
       el.tabBtnCheck.addEventListener('click', function () { switchMainTab('check'); });
 
-      el.nightCheckPrimaryBtn.addEventListener('click', function () {
-        goToRecordPresets();
+      // 量からカフェイン自動計算イベント
+      el.amountUnitToggle.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-amount-unit]');
+        if (!btn) return;
+        var nextUnit = btn.getAttribute('data-amount-unit');
+        if (nextUnit !== 'ml' && nextUnit !== 'g') return;
+        if (state.amountCalcUnit === nextUnit) return;
+        state.amountCalcUnit = nextUnit;
+        var cfg = getAmountUnitConfig();
+        state.amountCalcTypeId = cfg.presets[0].id;
+        state.amountCalcValue = cfg.defaultAmount;
+        state.amountCalcManualEdited = false;
+        renderAmountCalculator();
       });
 
-      el.nightCheckSecondaryBtn.addEventListener('click', function () {
-        if (state.nightCheckStep === 1) {
-          state.nightCheckStep = 2;
-          renderNightCheckBanner();
-        } else {
-          state.nightCheckConfirmedCycle = getCycleDateKey(new Date());
-          state.nightCheckStep = 1;
-          saveState();
-          renderNightCheckBanner();
-          showToast('了解〜！ほな今夜は安心して眠れそうやね', { allowUndo: false, warn: false });
+      el.amountCalcType.addEventListener('change', function () {
+        state.amountCalcTypeId = el.amountCalcType.value;
+        state.amountCalcManualEdited = false;
+        renderAmountCalculator();
+      });
+
+      el.amountQuickChips.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-quick-amount]');
+        if (!btn) return;
+        var amt = Number(btn.getAttribute('data-quick-amount'));
+        if (!Number.isFinite(amt)) return;
+        state.amountCalcValue = amt;
+        state.amountCalcManualEdited = false;
+        el.amountCalcValue.value = formatAmountDisplay(amt);
+        renderAmountCalculator();
+      });
+
+      el.amountCalcValue.addEventListener('input', function () {
+        var raw = el.amountCalcValue.value.trim();
+        if (raw === '') {
+          state.amountCalcValue = '';
+          state.amountCalcManualEdited = false;
+          renderAmountCalculator();
+          return;
         }
+        var num = Number(raw);
+        if (Number.isFinite(num) && num >= 0) {
+          state.amountCalcValue = num;
+          state.amountCalcManualEdited = false;
+          renderAmountCalculator();
+        }
+      });
+
+      el.amountCalcMg.addEventListener('input', function () {
+        var raw = el.amountCalcMg.value.trim();
+        if (raw === '') {
+          state.amountCalcMg = '';
+          state.amountCalcManualEdited = true;
+          renderAmountCalculator();
+          return;
+        }
+        var num = Number(raw);
+        if (Number.isFinite(num) && num >= 0) {
+          state.amountCalcMg = Math.round(num);
+          state.amountCalcManualEdited = (state.amountCalcMg !== state.amountCalcAutoMg);
+          renderAmountCalculator();
+        }
+      });
+
+      el.amountResetMgBtn.addEventListener('click', function () {
+        state.amountCalcManualEdited = false;
+        recalcAmountAutoMg();
+        el.amountCalcMg.value = String(state.amountCalcAutoMg);
+        renderAmountCalculator();
+      });
+
+      el.amountRecordBtn.addEventListener('click', function () {
+        var cfg = getAmountUnitConfig();
+        var preset = getSelectedAmountPreset();
+        var mgRaw = el.amountCalcMg.value.trim();
+        var mgNum = Number(mgRaw);
+        if (mgRaw === '' || !Number.isFinite(mgNum) || mgNum < 0 || mgNum > 2000) {
+          showToast('カフェイン量（0〜2000mg）を正しく入力してください', { warn: true });
+          el.amountCalcMg.focus();
+          return;
+        }
+        var amtNum = Number(el.amountCalcValue.value);
+        var sizeLabel = (Number.isFinite(amtNum) && amtNum > 0)
+          ? formatAmountDisplay(amtNum) + cfg.unitLabel
+          : '';
+        handleDrinkSelection({
+          chain: '量から計算',
+          name: preset.recordName,
+          size: sizeLabel,
+          mg: Math.round(mgNum)
+        });
       });
 
       el.openSettingsBtn.addEventListener('click', openSettingsModal);
@@ -3870,6 +4035,7 @@
           state.simulatedDrink = null;
         }
         renderSimulationPreview();
+        renderAmountCalculator();
         showToast(
           state.simulationMode
             ? '試算モードON：メニューをタップしても記録せず就寝影響を計算します'
@@ -4055,8 +4221,6 @@
         if (!ok) return;
         state.records = state.records.filter(function (r) { return getRecordCycleKey(r) !== currentCycleKey; });
         state.lastAddedRecordId = null;
-        state.nightCheckConfirmedCycle = null;
-        state.nightCheckStep = 1;
         saveState();
         renderAll();
         showToast('今日のサイクルの記録をリセットしました', { allowUndo: false });
@@ -4116,8 +4280,6 @@
         state.favorites = [];
         state.simulatedDrink = null;
         state.lastAddedRecordId = null;
-        state.nightCheckConfirmedCycle = null;
-        state.nightCheckStep = 1;
         try {
           localStorage.removeItem(STORAGE_KEY);
         } catch (err) {
