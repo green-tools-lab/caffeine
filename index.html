@@ -1943,18 +1943,18 @@
 
     .amount-chip-row {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+      gap: 5px;
       margin: 10px 0;
     }
 
     .amount-chip-btn {
-      padding: 7px 4px;
+      padding: 7px 2px;
       border-radius: 999px;
       border: 1.5px solid var(--border-light);
       background: #FFFFFF;
       color: var(--navy-800);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-align: center;
       white-space: nowrap;
@@ -2655,7 +2655,7 @@
           step: '1',
           min: 1,
           max: 3000,
-          quickAmounts: [150, 200, 300, 350],
+          quickAmounts: [100, 150, 200, 300, 350],
           presets: [
             { id: 'drip', label: 'ドリップコーヒー・レギュラー（0.60 mg/mL）', recordName: 'ドリップコーヒー', factor: 0.60, factorText: '0.60 mg/mL' },
             { id: 'ice', label: 'アイスコーヒー・水出し（0.55 mg/mL）', recordName: 'アイスコーヒー', factor: 0.55, factorText: '0.55 mg/mL' },
