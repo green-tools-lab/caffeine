@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ねむロースト">
@@ -44,6 +45,7 @@
       --radius-md: 12px;
       --radius-sm: 8px;
       --shadow-card: 0 2px 10px rgba(27, 54, 93, 0.07);
+      --container-max: 472px;
     }
 
     *, *::before, *::after {
@@ -58,12 +60,14 @@
     body {
       margin: 0;
       padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
       font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", Arial, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.5;
       overflow-x: hidden;
-      padding-bottom: calc(90px + env(safe-area-inset-bottom));
+      padding-bottom: calc(52px + env(safe-area-inset-bottom));
     }
 
     /* フォーム要素のiPhone Safari自動ズーム防止 */
@@ -84,22 +88,26 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* 上部固定ラッパー（ヘッダー＋2タブバー統合でノッチ・パンチホール環境でもズレ防止） */
+    .app-top-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
     /* ヘッダー */
     .app-header {
       background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 65%, #1E4D5C 100%);
       color: #FFFFFF;
       padding-top: calc(12px + env(safe-area-inset-top));
-      padding-bottom: 14px;
-      padding-left: max(16px, env(safe-area-inset-left));
-      padding-right: max(16px, env(safe-area-inset-right));
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: 0 2px 8px rgba(16, 36, 62, 0.22);
+      padding-bottom: 12px;
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+      box-shadow: 0 2px 8px rgba(16, 36, 62, 0.18);
     }
 
     .header-inner {
-      max-width: 480px;
+      max-width: var(--container-max);
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -151,8 +159,11 @@
 
     .header-date {
       margin: 2px 0 0;
-      font-size: 10.5px;
-      color: rgba(255, 255, 255, 0.8);
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.84);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
@@ -167,7 +178,8 @@
       color: #FFFFFF;
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
-      padding: 6px 11px;
+      min-height: 36px;
+      padding: 7px 12px;
       font-size: 12px;
       font-weight: 700;
       display: inline-flex;
@@ -184,15 +196,15 @@
     .main-tab-bar-wrap {
       background: #FFFFFF;
       border-bottom: 1px solid var(--border-light);
-      padding: 8px max(14px, env(safe-area-inset-left)) 8px max(14px, env(safe-area-inset-right));
-      position: sticky;
-      top: calc(60px + env(safe-area-inset-top));
-      z-index: 35;
-      box-shadow: 0 2px 6px rgba(16, 36, 62, 0.05);
+      padding-top: 8px;
+      padding-bottom: 8px;
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+      box-shadow: 0 2px 6px rgba(16, 36, 62, 0.06);
     }
 
     .main-tab-bar {
-      max-width: 480px;
+      max-width: var(--container-max);
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -207,6 +219,7 @@
       background: transparent;
       color: var(--text-sub);
       border-radius: 9px;
+      min-height: 42px;
       padding: 9px 10px;
       font-size: 13.5px;
       font-weight: 700;
@@ -365,7 +378,10 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
+      padding-top: calc(16px + env(safe-area-inset-top));
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
     }
 
     .modal-backdrop.open {
@@ -374,9 +390,11 @@
 
     .modal-dialog {
       width: 100%;
-      max-width: 440px;
+      max-width: 444px;
       max-height: 86vh;
+      max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: #FFFFFF;
       border-radius: var(--radius-lg);
       padding: 16px;
@@ -402,8 +420,8 @@
     }
 
     .modal-close-x {
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--border-light);
       background: #F8FAFC;
@@ -418,6 +436,7 @@
     .modal-footer-close {
       margin-top: 8px;
       width: 100%;
+      min-height: 44px;
       background: var(--navy-800);
       color: #FFFFFF;
       border: none;
@@ -429,9 +448,12 @@
 
     /* メインコンテナ */
     .main-container {
-      max-width: 480px;
+      max-width: var(--container-max);
       margin: 0 auto;
-      padding: 14px max(14px, env(safe-area-inset-left)) 20px max(14px, env(safe-area-inset-right));
+      padding-top: 14px;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -1858,8 +1880,8 @@
       left: 50%;
       bottom: calc(16px + env(safe-area-inset-bottom));
       transform: translateX(-50%) translateY(120%);
-      width: calc(100% - 28px);
-      max-width: 452px;
+      width: calc(100% - max(28px, env(safe-area-inset-left) + env(safe-area-inset-right)));
+      max-width: calc(var(--container-max) - 28px);
       background: var(--navy-900);
       color: #FFFFFF;
       border-radius: var(--radius-md);
@@ -1929,6 +1951,7 @@
       background: transparent;
       color: var(--text-sub);
       border-radius: 8px;
+      min-height: 38px;
       padding: 8px 6px;
       font-size: 12.5px;
       font-weight: 700;
@@ -1949,6 +1972,7 @@
     }
 
     .amount-chip-btn {
+      min-height: 36px;
       padding: 7px 2px;
       border-radius: 999px;
       border: 1.5px solid var(--border-light);
@@ -2019,6 +2043,7 @@
     .amount-record-btn {
       margin-top: 10px;
       width: 100%;
+      min-height: 44px;
       background: var(--green-500);
       color: #FFFFFF;
       border: none;
@@ -2039,6 +2064,186 @@
       transform: scale(0.98);
     }
 
+    /* 大画面モバイル最適化（Google Pixel 9 Pro XL: 448×997 等 430px以上） */
+    @media (min-width: 430px) {
+      .app-header {
+        padding-top: calc(14px + env(safe-area-inset-top));
+        padding-bottom: 14px;
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+      }
+
+      .header-title {
+        font-size: 17.5px;
+      }
+
+      .header-date {
+        font-size: 11px;
+      }
+
+      .main-tab-bar-wrap {
+        padding-top: 9px;
+        padding-bottom: 9px;
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+      }
+
+      .main-tab-btn {
+        min-height: 44px;
+        font-size: 14px;
+      }
+
+      .main-container {
+        padding-top: 16px;
+        padding-bottom: calc(26px + env(safe-area-inset-bottom));
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+        gap: 16px;
+      }
+
+      .tab-panel {
+        gap: 16px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .char-card {
+        height: 146px;
+        gap: 13px;
+        padding: 12px;
+      }
+
+      .char-avatar-btn {
+        width: 86px;
+        height: 86px;
+      }
+
+      .char-bubble {
+        height: 94px;
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .drink-strip-box {
+        padding: 11px 12px;
+      }
+
+      .drink-strip-scroll {
+        gap: 10px;
+      }
+
+      .drink-chip {
+        width: 82px;
+        padding: 7px 6px 6px;
+      }
+
+      .drink-chip-icon {
+        width: 48px;
+        height: 48px;
+      }
+
+      .drink-chip-time,
+      .drink-chip-name,
+      .drink-chip-mg {
+        font-size: 11px;
+      }
+
+      .metrics-3col {
+        gap: 10px;
+      }
+
+      .metric-box {
+        padding: 10px 9px;
+      }
+
+      .metric-box.metric-primary {
+        padding: 10px 11px;
+      }
+
+      .metric-label {
+        font-size: 11.5px;
+      }
+
+      .metric-val {
+        font-size: 22px;
+      }
+
+      .metric-primary .metric-val {
+        font-size: 31px;
+      }
+
+      .metric-sub {
+        font-size: 11px;
+      }
+
+      .sim-grid {
+        gap: 12px;
+      }
+
+      .sim-item {
+        padding: 12px;
+      }
+
+      .sim-item-value {
+        font-size: 22px;
+      }
+
+      .allowed-now-card,
+      .clear-time-card {
+        padding: 12px 14px;
+      }
+
+      .menu-grid {
+        gap: 11px;
+      }
+
+      .menu-card {
+        padding: 13px 13px 12px;
+        min-height: 84px;
+      }
+
+      .menu-name {
+        font-size: 13.5px;
+      }
+
+      .menu-mg {
+        font-size: 16px;
+      }
+
+      .amount-chip-row {
+        gap: 8px;
+        margin: 12px 0;
+      }
+
+      .amount-chip-btn {
+        min-height: 40px;
+        font-size: 12.5px;
+      }
+
+      .amount-formula-box {
+        font-size: 12px;
+        padding: 9px 12px;
+      }
+
+      .modal-dialog {
+        padding: 20px;
+      }
+    }
+
+    /* 縦長モバイル画面（900px以上）での下部余白バランス調整 */
+    @media (min-height: 900px) {
+      body {
+        padding-bottom: calc(36px + env(safe-area-inset-bottom));
+      }
+
+      .main-container {
+        padding-top: 16px;
+        padding-bottom: calc(28px + env(safe-area-inset-bottom));
+      }
+    }
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -2052,41 +2257,43 @@
   </style>
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="header-brand">
-        <div class="header-logo" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#81C784" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 8h1a4 4 0 0 1 0 8h-1"/>
-            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
-            <line x1="6" y1="2" x2="6" y2="4"/>
-            <line x1="10" y1="2" x2="10" y2="4"/>
-            <line x1="14" y1="2" x2="14" y2="4"/>
-          </svg>
+  <div class="app-top-sticky">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="header-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#81C784" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 0 1 0 8h-1"/>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+              <line x1="6" y1="2" x2="6" y2="4"/>
+              <line x1="10" y1="2" x2="10" y2="4"/>
+              <line x1="14" y1="2" x2="14" y2="4"/>
+            </svg>
+          </div>
+          <div class="header-title-wrap">
+            <h1 class="header-title">ねむロースト <span class="header-en">Nemu Roast</span></h1>
+            <p class="header-date" id="headerDateLabel">就寝逆算カフェイン管理</p>
+          </div>
         </div>
-        <div class="header-title-wrap">
-          <h1 class="header-title">ねむロースト <span class="header-en">Nemu Roast</span></h1>
-          <p class="header-date" id="headerDateLabel">就寝逆算カフェイン管理</p>
+        <div class="header-actions">
+          <button type="button" class="header-btn" id="openSettingsBtn" aria-label="プロフィールと設定を開く" aria-haspopup="dialog">
+            <span>⚙ 設定</span>
+          </button>
         </div>
       </div>
-      <div class="header-actions">
-        <button type="button" class="header-btn" id="openSettingsBtn" aria-label="プロフィールと設定を開く" aria-haspopup="dialog">
-          <span>⚙ 設定</span>
+    </header>
+
+    <nav class="main-tab-bar-wrap" aria-label="メインタブ切り替え">
+      <div class="main-tab-bar" role="tablist">
+        <button type="button" class="main-tab-btn" id="tabBtnRecord" role="tab" aria-selected="false" aria-controls="tabPanelRecord" data-main-tab="record">
+          <span>☕ 記録</span>
+        </button>
+        <button type="button" class="main-tab-btn active" id="tabBtnCheck" role="tab" aria-selected="true" aria-controls="tabPanelCheck" data-main-tab="check">
+          <span>🌙 確認</span>
         </button>
       </div>
-    </div>
-  </header>
-
-  <nav class="main-tab-bar-wrap" aria-label="メインタブ切り替え">
-    <div class="main-tab-bar" role="tablist">
-      <button type="button" class="main-tab-btn" id="tabBtnRecord" role="tab" aria-selected="false" aria-controls="tabPanelRecord" data-main-tab="record">
-        <span>☕ 記録</span>
-      </button>
-      <button type="button" class="main-tab-btn active" id="tabBtnCheck" role="tab" aria-selected="true" aria-controls="tabPanelCheck" data-main-tab="check">
-        <span>🌙 確認</span>
-      </button>
-    </div>
-  </nav>
+    </nav>
+  </div>
 
   <main class="main-container">
     <!-- 確認タブ -->
